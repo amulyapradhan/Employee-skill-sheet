@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org/">
+<head>
+  <title>Registration Page</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #246295;  
+      }
+
+    .button {
+      padding: 15px 30px;
+      background-color: #CBB870;
+      color: #333;
+      text-decoration: none;
+      font-size: 18px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+ <!--  <a class="button" href="empregist">Click Here For Registration</a> -->
+  
+  <form th:action="@{/add_Outemployee}" method="get" id="addEmployee">
+				<div>
+				<button class="button">Click Here For Registration</button>
+			</div>
+			</form>
+</body>
+</html>

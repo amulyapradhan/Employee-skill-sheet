@@ -1,0 +1,217 @@
+$("#btn-addEducationRow").click(function() {
+	var newRowContent = '<tr><td><div class="row mb-4 rowFirstDiv"><p class="row-p"><label for="bulletLabel" class="col-form-label"style="font-size: 20px;color: firebrick;"> »</label><label for="postal" class="col-sm-3 col-form-label">Name of Institute</label></p><p class="row-p"><input type="text" id="postal"  name="instituteName" maxlength="50"  th:field="*{workHistoryMaster[__${workStatus.index}__].instituteName}"/></p></div></td>';
+	newRowContent += '<td><div class="row mb-3"><p class="row-p"><label for="postal" class="col-sm-3 col-form-label">Degree</label></p><p class="row-p"><input type="text" name="degree" id="postal" maxlength="15" th:field="*{workHistoryMaster[__${workStatus.index}__].degree}"/></p></div></td><td><div class="row mb-3"><p class="row-p"><label for="postal" class="col-sm-3 col-form-label">Major</label></p><p class="row-p"><input type="text" name="major" id="postal" maxlength="50" th:field="*{workHistoryMaster[__${workStatus.index}__].major}"/></p></div></td><td><div class="row mb-3"><p class="row-p"><label for="postal" class="col-sm-3 col-form-label">Year of passing</label></p><p class="row-p"><input type="text"  placeholder="yyyy/mm/dd"  class="dobField datepicker-input"  name="yearOfPassing"  th:field="*{workHistoryMaster[__${workStatus.index}__].yearOfPassing}"/></p></div></td><td><div><button type="button" class="btn btn-primary btn-delete" style="background-color: #062d73; border: double;float: right;" id="btn-delete">delete</button></div></td></tr>';
+	$(".educationTable tbody").append(newRowContent);
+
+initializeDatepickersForNewRow()
+
+});
+
+
+$("#btn-addPastEmplyerRow").click(function() {
+	var newRowContent = '<tr> <td> <div class="row mb-4 rowFirstDiv"> <p class="row-p"><label for="bulletLabel" class="col-form-label"style="font-size: 20px;color: firebrick;"> »</label><label for="postal" class="col-sm-3 col-form-label">Company Name</label> </p> <p class="row-p"><input type="text" id="postal" name="pastCompanyName" maxlength="50" th:field="*{workHistoryMaster[__${workStatus.index}__].pastCompanyName}" /> </p> </div> </td><td><div class="row mb-3"> <p class="row-p"><label for="postal" class="col-sm-3 col-form-label">Department</label></p> <p class="row-p"><input type="text" id="postal" name="pastDepartment" maxlength="15" th:field="*{workHistoryMaster[__${workStatus.index}__].pastDepartment}" /> </p> </div> </td>';
+	newRowContent += ' <td> <div class="row mb-3"> <p class="row-p"><label for="postal" class="col-sm-3 col-form-label">Designation</label></p> <p class="row-p"><input type="text" id="postal" name="pastDesignation" th:field="*{workHistoryMaster[__${workStatus.index}__].pastDesignation}" maxlength="15" /> </p> </div> </td> <td> <div class="row mb-3"> <p class="row-p"><label for="pastDateOfJoining" class="col-sm-3 col-form-label">Date of Joining</label></p> <p class="row-p"><input type="text" placeholder="yyyy/mm/dd"  name="pastDateOfJoining" th:field="*{workHistoryMaster[__${workStatus.index}__].pastDateOfJoining}" class="pastDateOfJoining1 datepicker-input" onblur="addErrorList()"/> </p> </div> </td> <td> <div class="row mb-3"> <p class="row-p"><label for="pastReleaseDate" class="col-sm-3 col-form-label">Release Date</label></p> <p class="row-p"><input type="text"  placeholder="yyyy/mm/dd"   name="pastReleaseDate" th:field="*{workHistoryMaster[__${workStatus.index}__].pastReleaseDate}" class="pastReleaseDate1 datepicker-input" onblur="addErrorList()"/> </p> </div> </td><td><div><button type="button" class="btn btn-primary btn-delete" style="background-color: #062d73; border: double;float: right;" id="btn-delete">delete</button></div></td></tr>';
+	$(".pastEmployerTable tbody").append(newRowContent);
+	
+	initializeDatepickersForNewRow()
+
+});
+
+$("#btn-addProjectWorkExpRow").click(function() {
+    var salesManagers1 = document.getElementById('salesmanager-list').value.split(/[,[\]]+/);
+    var salesManagers = salesManagers1.filter(item => item.trim() !== '');
+    
+     var salesManagersids1 = document.getElementById('sales-ids').value.split(/[,[\]]+/);
+    var salesManagersids = salesManagersids1.filter(item => item.trim() !== '');
+    console.log(salesManagersids)
+    var clientsids1 = document.getElementById('client-ids').value.split(/[,[\]]+/);
+    var clientsids = clientsids1.filter(item => item.trim() !== '');
+    console.log(clientsids)
+    
+    var clients1 = document.getElementById('client-list').value.split(/[,[\]]+/);
+    var clients = clients1.filter(item => item.trim() !== '');
+    console.log("Sales Managers:", salesManagers);
+    console.log("Clients:", clients);
+
+    var newRowContent = `<tr><td><div class="row mb-4 rowFirstDiv"><p class="row-p"> <label for="bulletLabel" class="col-form-label" style=" font-size: 20px; color: firebrick;"> » </label> <label for="projectName" class="col-sm-3 col-form-label"> Project Name </label></p><p class="row-p"><input type="text" id="" name="projectName" maxlength="50" ></p></div></td><td><div class="row mb-3"><p class="row-p"><label for="clientName"class="col-sm-3 col-form-label">Client Name</label></p><p class="row-p"><select name="clientId"  class="selectField">`;
+    newRowContent += `<option value="">Select Client Name</option>`;
+    for (let i = 0; i < clients.length; i++) {
+        newRowContent += `<option value=${clientsids[i]}>${clients[i]} </option>`;
+    }
+    newRowContent += `</select></p></div></td><td><div class="row mb-3"><p class="row-p"><label for="domain"class="col-sm-3 col-form-label">Industry/Domain</label></p><p class="row-p"><input type="text" name="industry" id=""  maxlength="50"/></p></div></td>`;
+    newRowContent += `<td><div class="row mb-3"><p class="row-p"><label for="salesManager"class="col-sm-3 col-form-label">Sales Manager</label></p><p class="row-p"><select name = "salesManagerId" class="selectField">`;
+    newRowContent += `<option value="">Select Sales Manager</option>`;
+    for (let i = 0; i < salesManagers.length; i++) {
+        newRowContent += `<option value=${salesManagersids[i]}> ${salesManagers[i]} </option>`;
+    }
+    newRowContent += `</select></p></div></td><td><div class="" style="margin-top: 15px;"><p class="row-p"><label for="timePeriod"class="col-sm-3 col-form-label">Time Period</label></p><p class="row-p"><input type="text" class="dobField timePeriodFrom1 datepicker-input" placeholder="yyyy/mm/dd"   onblur="validateTimePeriod()" name="projectTimeFrom" /> ~<input type="text" class="dobField timePeriodTo1 datepicker-input" placeholder="yyyy/mm/dd" name="projectTimeTo"   onblur="addErrorList()"/></p></div></td><td><div><button type="button" class="btn btn-primary btn-prjExpdelete" style="background-color: #062d73; border: double;float: right;" id="btn-delete">delete</button></div></td></tr>`
+    newRowContent += `<tr><td><div class="row mb-3 rowFirstDiv"><p class="row-p"><label for="projectRole"class="col-sm-3 col-form-label">Role</label></p><p class="row-p"><input type="text" id="" name="role"  maxlength="50"></p></div></td><td><div class="row mb-3"><p class="row-p"><label for="noOfPeople"class="col-sm-3 col-form-label">No. of People</label></p><p class="row-p"><input type="text" id="" name="numberOfPeople" maxlength="10" ></p></div></td><td><div class="row mb-3"><p class="row-p"><label for="workPlace"class="col-sm-3 col-form-label">Work Place</label></p><p class="row-p"><input type="text" id="" name="workPlace" maxlength="30" ></p></div></td><td><div class="row mb-3"><p class="row-p" style="margin-top: 35px;"><label for="projectDetails"class="col-sm-3 col-form-label">Project Details</label></p><p class="row-p"><textarea id="prjDescription" rows="2" cols="" class=""style="height: 60px;width: 300px;" name="projectDetail"  maxlength="500"></textarea></p></div></td><td><div class="row mb-3"><p class="row-p" style="margin-top: 35px;"><label for="technicalDescri"class="col-sm-3 col-form-label">TechnicalDescription</label></p><p class="row-p"><textarea id="techDescription" name="technicalDescription" rows="4" cols="50" class=""style="height: 60px;width: 300px;"  maxlength="500"></textarea></p></div></td></tr>`;
+    $(".projectExpDetailsTable tbody").append(newRowContent);
+	initializeDatepickersForNewRow()
+});
+
+function initializeDatepickersForNewRow() {
+    $(".datepicker-input").datepicker({
+        dateFormat: "yy/mm/dd"
+    });
+}
+//added by Amulya[s] For technical Skills Row and Language skills row
+$("#btn-addTechnicalSkillsRow").click(function() {
+	var newRowContent = '<tr><td><div class="row mb-3 rowFirstDiv"><p class="row-p"><label for="postal" class="col-sm-3 col-form-label">Type</label></p><p class="row-p"><input type="text" name="techType" th:field="*{skillsMaster[__${skillStatus.index}__].techType}" /></p></div></td><td><div class="row mb-3"><p class="row-p"><label for="postal" class="col-sm-3 col-form-label">Skill Name</label></p><p class="row-p"><input type="text" name="techSkillName" th:field="*{skillsMaster[__${skillStatus.index}__].techSkillName}"/></p></div></td><td><div class="row mb-3"><p class="row-p"><label for="postal" class="col-sm-3 col-form-label">Level</label></p><p class="row-p"><select name="techLevel" th:field="*{skillsMaster[__${skillStatus.index}__].techLevel}" style="width: 198px; height: 30px;"><option value="0">Select level</option><option value="noWorkExperience">No Work Experience</option><option value="Beginner">Beginner</option><option value="Intermediate">Intermediate</option><option value="Advanced">Advanced</option></select></p></div></td><td><div class="row mb-3"><p class="row-p"><label for="postal" class="col-sm-3 col-form-label">Experience</label></p><p class="row-p"><input type="text" name="techExperience" th:field="*{skillsMaster[__${skillStatus.index}__].techExperience}"/></p></div></td><td><div class="row mb-3"><p class="row-p"><label for="postal" class="col-sm-3 col-form-label">Degree/Certification</label></p><p class="row-p"><input type="text" name="techDegree" th:field="*{skillsMaster[__${skillStatus.index}__].techDegree}"/></p></div></td><td><div><button type="button" class="btn btn-primary btn-delete" style="background-color: #062d73; border: double;float: right;" id="btn-delete">delete</button></div></td></tr>';
+	$(".technicalSkillsTable tbody").append(newRowContent);
+});
+
+$("#btn-addLanguageSkillsRow").click(function() {
+	var newRowContent = '<tr><td><div class="row mb-3 rowFirstDiv"><p class="row-p"><label for="postal" class="col-sm-3 col-form-label">Language</label></p><p class="row-p"><input type="text" name="langaugeType" th:field="*{skillsMaster[__${skillStatus.index}__].languageType}" maxlength="12" /></p></div></td><td><div class="row mb-3"><p class="row-p"><label for="postal" class="col-sm-3 col-form-label">Speaking</label></p><p class="row-p"><select id="speaking" name="speaking"><option value=0>Select Speaking skills</option><option value=0>NA</option><option value=1>Beginner</option><option value=2>Intermediate</option><option value=3>Advanced</option></select></p></div></td><td><div class="row mb-3"><p class="row-p"><label for="postal" class="col-sm-3 col-form-label" >Reading</label></p><p class="row-p"><select id="reading" name="reading"><option value=0>Select Reading skills</option><option value=0>NA</option><option value=1>Beginner</option><option value=2>Intermediate</option><option value=3>Advanced</option></select></p></div></td><td><div class="row mb-3"><p class="row-p"><label for="postal" class="col-sm-3 col-form-label">Writing</label></p><p class="row-p"><select id="writing" name="writing"><option value=0>Select writing skills</option><option value=0>NA</option><option value=1>Beginner</option><option value=2>Intermediate</option><option value=3>Advanced</option></select></p></div></td><td><div class="row mb-3"><p class="row-p"><label for="postal" class="col-sm-3 col-form-label">Degree/Certification</label></p><p class="row-p"><input type="text" name="degreeCertification" th:field="*{skillsMaster[__${skillStatus.index}__].degreeCertification}" maxlength="15"/></p></div></td><td><div class="row mb-3"><p class="row-p"><label for="postal" class="col-sm-3 col-form-label">Year Of Passing</label></p><p class="row-p"><input type="text" placeholder="yyyy/mm/dd" class="datepicker-input"  name="langYearOfpassing" th:field="*{skillsMaster[__${skillStatus.index}__].yearOfpassing}" style="width: 197px; height=32px;"/></p></div></td><td><div><button type="button" class="btn btn-primary btn-delete" style="background-color: #062d73; border: double;float: right;" id="btn-delete">delete</button></div></td></tr>';											
+		$(".languageSkillsTable tbody").append(newRowContent);
+	initializeDatepickersForNewRow()
+});
+//added by Amulya[E] For technical Skills Row and Language skills row
+
+function validateMobileNumberFormat(prop) {
+    var mobileNumberInputValue = document.getElementById("mobileNo");
+    var mobileNumber = mobileNumberInputValue.value;
+
+    if (mobileNumberInputValue.value != null && mobileNumberInputValue.value !== '' && !(/^\d{10}$/.test(mobileNumber))) {
+        prop.push('Invalid mobile number');
+    }
+}
+
+function validateEmailIdFormat(prop) {
+    var EmailInputValue = document.getElementById("emailId");   
+    var emailId = EmailInputValue.value;
+
+    if (EmailInputValue.value != null && EmailInputValue.value !== '' && !(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailId))) {
+        prop.push('Invalid Email Id');
+    }
+}
+
+
+const errorContainerValue = document.getElementById("mobileNumberError");
+const myForm = document.getElementById("myForm1");
+const timePeriodFromInputValue = document.getElementsByClassName("timePeriodFrom1");
+const timePeriodToInputValue = document.getElementsByClassName("timePeriodTo1");
+const pastDateOfJoiningInputValue = document.getElementsByClassName("pastDateOfJoining1");
+const pastReleaseDateInputValue = document.getElementsByClassName("pastReleaseDate1");
+const currentJoiningDateInputValue = document.getElementById("joiningDate1");
+const currentReleaseDateInputValue = document.getElementById("releaseDate1");
+
+function addErrorList() {
+    document.getElementById("mobileNumberError").textContent = '';
+    let errorMessages = [];
+    
+    validateMobileNumberFormat(errorMessages);
+    validateEmailIdFormat(errorMessages);
+    validateCurrentReleaseDateValue(errorMessages);
+    validatePastReleaseDateValue(errorMessages);   
+    validateTimePeriodValue(errorMessages);
+    
+    const errorMessageElement = document.getElementById("mobileNumberError");
+    errorMessageElement.innerHTML = ""; // Clear previous error messages
+    
+    errorMessages.forEach(message => {
+        let errorMessageLine = document.createElement('p');
+        errorMessageLine.textContent = message;
+        errorMessageElement.appendChild(errorMessageLine);
+    });
+}
+
+myForm.addEventListener("submit", function(event) {
+    event.preventDefault(); // Prevent the form submitting
+    
+    let errorMessages = [];
+    
+    validateMobileNumberFormat(errorMessages);
+    validateEmailIdFormat(errorMessages);
+    validateCurrentReleaseDateValue(errorMessages);
+    validatePastReleaseDateValue(errorMessages);
+    validateTimePeriodValue(errorMessages);
+    
+    const errorMessageElement = document.getElementById("mobileNumberError");
+    errorMessageElement.innerHTML = ""; // Clear previous error messages
+    
+    errorMessages.forEach(message => {
+        let errorMessageLine = document.createElement('p');
+        errorMessageLine.textContent = message;
+        errorMessageElement.appendChild(errorMessageLine);
+    });
+
+    if (errorMessages.length === 0) {
+        // If no errors, submit the form
+        myForm.submit();
+    }
+});
+
+// Add event listeners for other inputs as needed
+
+currentJoiningDateInputValue.addEventListener("blur", function() {
+    addErrorList();
+});
+
+currentReleaseDateInputValue.addEventListener("blur", function() {
+    addErrorList();
+});
+
+for(let x = 0; x < pastDateOfJoiningInputValue.length; x++){
+pastDateOfJoiningInputValue[x].addEventListener("blur", function() {
+    addErrorList();
+});
+}
+for(let y = 0; y < pastReleaseDateInputValue.length; y++){
+pastReleaseDateInputValue[y].addEventListener("blur", function() {
+    addErrorList();
+});
+}
+for(let i = 0; i < timePeriodFromInputValue.length; i++) {
+timePeriodFromInputValue[i].addEventListener("blur", function() {
+    addErrorList();
+});
+}
+
+for(let k = 0 ; k<timePeriodToInputValue.length;k++){
+timePeriodToInputValue[k].addEventListener("blur", function() {
+    addErrorList();
+});
+}
+
+function validateCurrentReleaseDateValue(prop) {
+    const currentJoiningDate1 = new Date(currentJoiningDateInputValue.value);
+    const currentReleaseDate1 = new Date(currentReleaseDateInputValue.value);
+
+    if (currentReleaseDate1 <= currentJoiningDate1) {
+        prop.push("\nThe 'joining' date must be earlier than 'Realease' date . Please adjust your date range.");
+    }     
+}
+
+function validatePastReleaseDateValue(prop) {
+    //const pastDateOfJoining1 = new Date(pastDateOfJoiningInputValue.value);
+    //const pastReleaseDate1 = new Date(pastReleaseDateInputValue.value);
+
+     for(let j = 0;j < pastDateOfJoiningInputValue.length;j++){
+	if (pastDateOfJoiningInputValue[j].value != null && pastReleaseDateInputValue[j].value != null && new Date (pastDateOfJoiningInputValue[j].value) > new Date(pastReleaseDateInputValue[j].value)) {
+		prop.push("The 'Pastjoining' date must be earlier than 'pastRealease' date . Please adjust your date range.");
+		break;
+	}
+}
+}
+
+function validateTimePeriodValue(prop) {
+  //  const timePeriodFrom1 = new Date(timePeriodFromInputValue.value);
+   // const timePeriodTo1 = new Date(timePeriodToInputValue.value);
+
+    for(let k = 0;k<timePeriodFromInputValue.length;k++){
+		console.log(timePeriodFromInputValue[k].value)
+	if (timePeriodFromInputValue[k].value != null && timePeriodToInputValue[k].value != null && new Date(timePeriodFromInputValue[k].value) 
+	> new Date(timePeriodToInputValue[k].value)) {
+		prop.push("The 'From' date must be earlier than 'To' date . Please adjust your date range.");
+		break;
+	}
+}
+}
+
+
+
+
+
+
+

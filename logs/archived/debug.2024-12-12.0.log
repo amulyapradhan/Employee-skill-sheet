@@ -1,0 +1,21 @@
+2024-12-12 15:39:21 [restartedMain] INFO  c.i.e.EmployeeSkillSheetApplication - Starting EmployeeSkillSheetApplication on Amulya-ISS0027 with PID 20448 (D:\employeeskill\target\classes started by Amulya in D:\employeeskill)
+2024-12-12 15:39:21 [restartedMain] DEBUG c.i.e.EmployeeSkillSheetApplication - Running with Spring Boot v2.1.5.RELEASE, Spring v5.1.7.RELEASE
+2024-12-12 15:39:21 [restartedMain] INFO  c.i.e.EmployeeSkillSheetApplication - The following profiles are active: local
+2024-12-12 15:39:27 [restartedMain] INFO  c.i.e.EmployeeSkillSheetApplication - Started EmployeeSkillSheetApplication in 6.393 seconds (JVM running for 7.447)
+2024-12-12 15:39:41 [http-nio-8080-exec-5] INFO  c.i.e.c.RegistrationController - Successfully logged in as HR
+2024-12-12 15:40:02 [http-nio-8080-exec-2] INFO  c.i.e.c.RegistrationController - Started Word report generation for inner employee
+2024-12-12 15:40:03 [http-nio-8080-exec-2] INFO  c.i.e.c.RegistrationController - Completed report generation for inner employee
+2024-12-12 15:41:47 [http-nio-8080-exec-7] INFO  c.i.e.c.RegistrationController - Outer employee details succesfully collected
+2024-12-12 15:41:56 [http-nio-8080-exec-2] INFO  c.i.e.c.RegistrationController - Started Word report generation for outer employee....
+2024-12-12 15:41:56 [http-nio-8080-exec-2] INFO  c.i.e.c.RegistrationController - Completed report generation for outer employee
+2024-12-12 15:48:34 [http-nio-8080-exec-3] INFO  c.i.e.c.RegistrationController - Outer employee details succesfully collected
+2024-12-12 15:48:52 [http-nio-8080-exec-2] INFO  c.i.e.c.RegistrationController - Started PDF report generation for inner employee
+2024-12-12 15:48:52 [http-nio-8080-exec-2] INFO  c.i.e.c.RegistrationController - Completed report generation for outer employee
+2024-12-12 15:51:00 [http-nio-8080-exec-8] INFO  c.i.e.c.RegistrationController - Started Excel report generation for all employees
+2024-12-12 15:51:01 [http-nio-8080-exec-8] ERROR c.i.e.s.impl.ResumeExcelServiceImpl - Joining date is null for employee: 119
+2024-12-12 15:51:01 [http-nio-8080-exec-8] ERROR c.i.e.s.impl.ResumeExcelServiceImpl - Joining date is null for employee: 1430
+2024-12-12 15:51:01 [http-nio-8080-exec-8] ERROR c.i.e.s.impl.ResumeExcelServiceImpl - Joining date is null for employee: 14321
+2024-12-12 15:51:01 [http-nio-8080-exec-8] ERROR c.i.e.s.impl.ResumeExcelServiceImpl - Joining date is null for employee: 235
+2024-12-12 15:51:02 [http-nio-8080-exec-8] INFO  c.i.e.c.RegistrationController - Completed report generation for all employees
+2024-12-12 16:27:49 [http-nio-8080-exec-5] INFO  c.i.e.c.RegistrationController - Successfully logged in as HR
+2024-12-12 16:28:11 [http-nio-8080-exec-7] INFO  c.i.e.c.RegistrationController - Employee successfully updated.

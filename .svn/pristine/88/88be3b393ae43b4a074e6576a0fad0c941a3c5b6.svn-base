@@ -1,0 +1,885 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.1.final using JasperReports Library version 6.20.1-7584acb244139816654f64e2fd57a00d3e31921e  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ResumeTemplete" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="a2cef6f3-ac06-4214-87a0-5fee398dc96f">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<style name="Table_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table 1_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table 1_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table 1_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table 2_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table 2_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table 2_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table 3_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table 3_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table 3_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<subDataset name="DSForEdu" uuid="a7857928-1eb6-4dcf-a3f0-7938f1f8d051">
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+		<queryString>
+			<![CDATA[]]>
+		</queryString>
+		<field name="instituteName" class="java.lang.String"/>
+		<field name="degree" class="java.lang.String"/>
+		<field name="major" class="java.lang.String"/>
+		<field name="yearOfPassing" class="java.lang.String"/>
+	</subDataset>
+	<subDataset name="DSForLanguage" uuid="af99e6b3-8d2e-4f03-b62d-10f49bf1c593">
+		<queryString>
+			<![CDATA[]]>
+		</queryString>
+		<field name="language" class="java.lang.String"/>
+		<field name="speaking" class="java.lang.String"/>
+		<field name="reading" class="java.lang.String"/>
+		<field name="writing" class="java.lang.String"/>
+		<field name="cert" class="java.lang.String"/>
+		<field name="yearOfPassing" class="java.lang.String"/>
+	</subDataset>
+	<subDataset name="DSforTech" uuid="8b1373c9-601e-4ab9-94aa-3ad408e72493">
+		<queryString>
+			<![CDATA[]]>
+		</queryString>
+		<field name="type" class="java.lang.String"/>
+		<field name="skillName" class="java.lang.String"/>
+		<field name="level" class="java.lang.String"/>
+		<field name="experience" class="java.lang.String"/>
+		<field name="yearOfPassing" class="java.lang.String"/>
+		<field name="cert" class="java.lang.String"/>
+	</subDataset>
+	<subDataset name="DSforWorkHistory" uuid="3c70a08b-96b8-4ca5-b699-9e959da02167">
+		<queryString>
+			<![CDATA[]]>
+		</queryString>
+		<field name="startTimePeriod" class="java.lang.String"/>
+		<field name="endTimePeriod" class="java.lang.String"/>
+		<field name="industry" class="java.lang.String"/>
+		<field name="technicalDesc" class="java.lang.String"/>
+		<field name="role" class="java.lang.String"/>
+		<field name="noOfPeople" class="java.lang.String"/>
+		<field name="workplace" class="java.lang.String"/>
+		<field name="clientName" class="java.lang.String"/>
+		<field name="projectDetails" class="java.lang.String"/>
+	</subDataset>
+	<parameter name="EducationDetailsDS" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="LanguageSkillsDS" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="TechnicalSkillDetailsDS" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="WorkHistoryDetailsDS" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="name" class="java.lang.String"/>
+	<field name="nameFurigana" class="java.lang.String"/>
+	<field name="gender" class="java.lang.String"/>
+	<field name="age" class="java.lang.Integer"/>
+	<field name="nationality" class="java.lang.String"/>
+	<field name="experience" class="java.lang.String"/>
+	<field name="inJapan" class="java.lang.String"/>
+	<field name="availableFrom" class="java.lang.String"/>
+	<field name="address" class="java.lang.String"/>
+	<field name="nearestStation" class="java.lang.String"/>
+	<field name="profileSummary" class="java.lang.String"/>
+	<field name="instituteName" class="java.lang.String"/>
+	<field name="degree" class="java.lang.String"/>
+	<field name="major" class="java.lang.String"/>
+	<field name="yearOfPassing" class="java.lang.String"/>
+	<field name="speaking" class="java.lang.Integer"/>
+	<field name="reading" class="java.lang.Integer"/>
+	<field name="writting" class="java.lang.Integer"/>
+	<field name="degreeCertification" class="java.lang.String"/>
+	<field name="skillName" class="java.lang.String"/>
+	<field name="level" class="java.lang.Integer"/>
+	<field name="totalExperience" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="60" splitType="Stretch">
+			<staticText>
+				<reportElement x="230" y="0" width="100" height="20" uuid="9be6d31d-cfce-47bf-b36b-1126c206dceb"/>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Profile View]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="-10" y="45" width="100" height="15" uuid="d14482c6-f242-4991-87ae-b24282ce51b2">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Basic Information]]></text>
+			</staticText>
+		</band>
+	</title>
+	<detail>
+		<band height="395" splitType="Stretch">
+			<staticText>
+				<reportElement mode="Opaque" x="-11" y="25" width="90" height="15" backcolor="#FFF0FF" uuid="bfb353cd-e968-4f55-be67-541b66a24eac">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Name]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="-11" y="40" width="90" height="15" backcolor="#FFF0FF" uuid="bd7b9b46-33f6-450b-bc9c-1402acd00b55">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Address]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="-11" y="10" width="90" height="15" backcolor="#FFF0FF" uuid="f7dc6369-50f2-4c1b-b902-bff2a2e5fa30">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Name(Furigana))]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="209" y="10" width="40" height="30" backcolor="#FFF0FF" uuid="2c475dec-8476-4943-8016-c4aaeb719d48">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Gender]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="209" y="40" width="80" height="15" backcolor="#FFF0FF" uuid="751e3aa3-d296-4f30-8822-51fe0de1d5b7">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Nearest Station]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="289" y="10" width="60" height="15" backcolor="#FFF0FF" uuid="c6906ede-6ba9-4c30-90e4-b677fea16407">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Age]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="289" y="25" width="60" height="15" backcolor="#FFF0FF" uuid="2d9aa9d7-df12-44cc-a7c2-fb59a93461a7">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Experience]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="399" y="40" width="80" height="15" backcolor="#FFF0FF" uuid="0c793cff-14b3-41a4-ba18-49f1cfe94e50">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Available From]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="399" y="25" width="80" height="15" backcolor="#FFF0FF" uuid="56cd6bf5-78ee-42ca-8b31-c46b0847b283">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[In Japan]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="399" y="10" width="80" height="15" backcolor="#FFF0FF" uuid="f05f4b16-fa4c-4d0b-972e-83939b2178ae">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Nationality]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="79" y="25" width="130" height="15" uuid="e0e2d800-28fc-418f-b95a-071ef7bb884f"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{name}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="79" y="10" width="130" height="15" uuid="496a3d70-f9de-404d-bc50-0963bacac7f1"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{nameFurigana}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="79" y="40" width="130" height="15" uuid="82cc7aaa-4a4d-4ddd-ac7d-4e9c2073ff3a"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{address}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="289" y="40" width="110" height="15" uuid="721573fc-e238-4ca9-ac80-573837b0b514"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{nearestStation}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="479" y="40" width="80" height="15" uuid="da0fdbba-5c14-4ca1-9159-4d01218b6eae"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{availableFrom}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="479" y="25" width="80" height="15" uuid="0aead3dc-4d93-493e-8fa8-0984fb38c383"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{inJapan}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="479" y="10" width="80" height="15" uuid="081c94e6-0ec2-4bfd-91aa-a00ecdb70827"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{nationality}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="349" y="10" width="50" height="15" uuid="357dd38d-e8ac-4fb6-9527-c6df93dbc2d1"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{age}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="249" y="10" width="40" height="30" uuid="76f4de64-7937-4809-badb-1af1ea96185b"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{gender}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="-10" y="70" width="100" height="15" uuid="5529a4b0-480d-4320-821c-cced592b56e1">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Profile Summary]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="-11" y="90" width="570" height="54" uuid="02ed36dd-a759-4211-9bec-3001a7ae8e45"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{profileSummary}]]></textFieldExpression>
+			</textField>
+			<componentElement>
+				<reportElement positionType="Float" x="-11" y="160" width="570" height="59" uuid="89349cfe-9571-46cb-9e3e-2e1e8bba7d59">
+					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+					<property name="com.jaspersoft.studio.table.style.table_header" value="Table_TH"/>
+					<property name="com.jaspersoft.studio.table.style.column_header" value="Table_CH"/>
+					<property name="com.jaspersoft.studio.table.style.detail" value="Table_TD"/>
+				</reportElement>
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+					<datasetRun subDataset="DSForEdu" uuid="a52cc95f-39f6-41ae-b267-fe7e3668bc3e">
+						<dataSourceExpression><![CDATA[$P{EducationDetailsDS}]]></dataSourceExpression>
+					</datasetRun>
+					<jr:column width="170" uuid="4364922a-f30d-4ae4-a6db-ed8494613174">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column1"/>
+						<jr:tableHeader style="Table_TH" height="15" rowSpan="1">
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="170" height="15" backcolor="#FFFFFF" uuid="3b3df96e-34a8-456e-bd46-b17a6575a62a"/>
+								<box leftPadding="3">
+									<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+									<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+								</box>
+								<textElement textAlignment="Left" verticalAlignment="Middle">
+									<font isBold="true"/>
+								</textElement>
+								<text><![CDATA[Educational Details]]></text>
+							</staticText>
+						</jr:tableHeader>
+						<jr:columnHeader style="Table_CH" height="15" rowSpan="1">
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="170" height="15" backcolor="#FFF0FF" uuid="59ed6820-c399-4a2c-a00e-2f49415fbc12">
+									<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+								</reportElement>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<text><![CDATA[Institute Name]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell style="Table_TD" height="15">
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							<textField>
+								<reportElement x="0" y="0" width="170" height="15" uuid="d4729d43-abf8-496a-ae83-1be2bbb14d66"/>
+								<box leftPadding="3"/>
+								<textFieldExpression><![CDATA[$F{instituteName}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="91" uuid="677611c7-be94-4b9a-99cc-367d43526dee">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column2"/>
+						<jr:columnHeader style="Table_CH" height="15" rowSpan="1">
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="91" height="15" backcolor="#FFF0FF" uuid="e829821d-7f3c-49d6-90a3-ae3dee28a75f"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<text><![CDATA[Degree]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell style="Table_TD" height="15">
+							<textField>
+								<reportElement x="0" y="0" width="91" height="15" uuid="bc1e9ca4-fd00-4188-8daf-1d62740eb834"/>
+								<box leftPadding="3"/>
+								<textFieldExpression><![CDATA[$F{degree}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="149" uuid="8bf1f65e-143a-4c08-9429-d669c5df13d3">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column3"/>
+						<jr:columnHeader style="Table_CH" height="15" rowSpan="1">
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="149" height="15" backcolor="#FFF0FF" uuid="273af7a8-bdbd-4c1d-b0b1-e28da18e04e2"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<text><![CDATA[Major]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell style="Table_TD" height="15">
+							<textField>
+								<reportElement x="0" y="0" width="149" height="15" uuid="db6fcbbf-09e1-43b0-8a40-3f910511e6b6"/>
+								<box leftPadding="3"/>
+								<textFieldExpression><![CDATA[$F{major}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="160" uuid="cd2d4ced-c84b-484d-acbb-1bcad1593540">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column4"/>
+						<jr:columnHeader style="Table_CH" height="15" rowSpan="1">
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="160" height="15" backcolor="#FFF0FF" uuid="16490d89-37a2-45db-84de-ba0436530cb2"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<text><![CDATA[Year Of Passing]]></text>
+							</staticText>
+						</jr:columnHeader>
+						<jr:detailCell style="Table_TD" height="15">
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							<textField>
+								<reportElement x="0" y="0" width="160" height="15" uuid="99364e83-8cde-44de-9b33-b575cbabccf8"/>
+								<box leftPadding="3"/>
+								<textFieldExpression><![CDATA[$F{yearOfPassing}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+				</jr:table>
+			</componentElement>
+			<componentElement>
+				<reportElement positionType="Float" x="-11" y="230" width="570" height="70" uuid="e6035c30-cd7c-468a-8e9c-f27289a4d0fd">
+					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+					<property name="com.jaspersoft.studio.table.style.table_header" value="Table 1_TH"/>
+					<property name="com.jaspersoft.studio.table.style.column_header" value="Table 1_CH"/>
+					<property name="com.jaspersoft.studio.table.style.detail" value="Table 1_TD"/>
+				</reportElement>
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+					<datasetRun subDataset="DSForLanguage" uuid="1c47f482-2d76-49ee-8431-da529e4bd72e">
+						<dataSourceExpression><![CDATA[$P{LanguageSkillsDS}]]></dataSourceExpression>
+					</datasetRun>
+					<jr:columnGroup width="570" uuid="40e308ae-2ec8-452c-91a3-fc66c9203b83">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Columns [6]"/>
+						<jr:tableFooter style="Table 1_TH" height="15" rowSpan="1">
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="570" height="15" backcolor="#FFF0FF" uuid="bd3e4f38-6269-4c54-859b-f75f703a0c54">
+									<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+								</reportElement>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<text><![CDATA[0-N.A、1-Beginner、2-Intermediate、3-Advanced]]></text>
+							</staticText>
+						</jr:tableFooter>
+						<jr:column width="82" uuid="6734c942-87bf-40e1-ae2a-aca85657b186">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column1"/>
+							<property name="com.jaspersoft.studio.layout"/>
+							<jr:tableHeader style="Table 1_TH" height="15" rowSpan="1">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<staticText>
+									<reportElement mode="Opaque" x="0" y="0" width="82" height="15" uuid="4db45694-a7ef-4105-ae07-d583037d1132"/>
+									<box leftPadding="3"/>
+									<textElement verticalAlignment="Middle">
+										<font isBold="true"/>
+									</textElement>
+									<text><![CDATA[Language Skills]]></text>
+								</staticText>
+							</jr:tableHeader>
+							<jr:columnHeader style="Table 1_CH" height="15" rowSpan="1">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<staticText>
+									<reportElement mode="Opaque" x="0" y="0" width="82" height="15" backcolor="#FFF0FF" uuid="6fa06870-a359-405e-b139-d20753f69773"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle"/>
+									<text><![CDATA[Language]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell style="Table 1_TD" height="15">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<textField>
+									<reportElement x="0" y="0" width="82" height="15" uuid="246f92c3-c308-4438-9312-0128e26d317a"/>
+									<box leftPadding="3"/>
+									<textFieldExpression><![CDATA[$F{language}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="82" uuid="a8779bc9-7367-4ca7-ac31-6ab25c17fefb">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column2"/>
+							<jr:columnHeader style="Table 1_CH" height="15" rowSpan="1">
+								<staticText>
+									<reportElement mode="Opaque" x="0" y="0" width="82" height="15" backcolor="#FFF0FF" uuid="be6efe79-07d1-4ff8-bc89-5617793f2591"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle"/>
+									<text><![CDATA[Speaking]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell style="Table 1_TD" height="15">
+								<textField>
+									<reportElement x="0" y="0" width="82" height="15" uuid="02c808ce-5ced-46f9-8936-1d7aa3576e3d"/>
+									<box topPadding="0" leftPadding="4" bottomPadding="0" rightPadding="0"/>
+									<textElement verticalAlignment="Middle"/>
+									<textFieldExpression><![CDATA[$F{speaking}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="71" uuid="fc3080de-6ea8-410f-925a-a9a781ebb2ac">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column3"/>
+							<jr:columnHeader style="Table 1_CH" height="15" rowSpan="1">
+								<staticText>
+									<reportElement mode="Opaque" x="0" y="0" width="71" height="15" backcolor="#FFF0FF" uuid="5bdbfa4f-c3b4-4094-abb8-f961c6d23f78"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle"/>
+									<text><![CDATA[Reading	]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell style="Table 1_TD" height="15">
+								<textField>
+									<reportElement x="0" y="0" width="71" height="15" uuid="3c9e2fa8-56e1-403e-9eff-274323847ca7"/>
+									<box topPadding="0" leftPadding="4" bottomPadding="0" rightPadding="0"/>
+									<textElement verticalAlignment="Middle"/>
+									<textFieldExpression><![CDATA[$F{reading}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="71" uuid="3ae8a06a-0637-4fc4-8b43-e2e228314374">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column4"/>
+							<jr:columnHeader style="Table 1_CH" height="15" rowSpan="1">
+								<staticText>
+									<reportElement mode="Opaque" x="0" y="0" width="71" height="15" backcolor="#FFF0FF" uuid="a8881991-21e8-4616-b31c-166330752de8"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle"/>
+									<text><![CDATA[Writing]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell style="Table 1_TD" height="15">
+								<textField>
+									<reportElement x="0" y="0" width="71" height="15" uuid="32640c6c-b1ae-45e0-9840-d1c6fdee02ee"/>
+									<box topPadding="0" leftPadding="4" bottomPadding="0" rightPadding="0"/>
+									<textElement verticalAlignment="Middle"/>
+									<textFieldExpression><![CDATA[$F{writing}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="122" uuid="886346ba-840b-4071-9d32-ef5bd37c801f">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column5"/>
+							<jr:columnHeader style="Table 1_CH" height="15" rowSpan="1">
+								<staticText>
+									<reportElement mode="Opaque" x="0" y="0" width="122" height="15" backcolor="#FFF0FF" uuid="4074b0c1-8b11-40f4-b713-cbcfd0c7ddb3"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle"/>
+									<text><![CDATA[Degree/Certifications]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell style="Table 1_TD" height="15">
+								<textField>
+									<reportElement x="0" y="0" width="122" height="15" uuid="5739508d-a721-4300-9e20-94458e664952"/>
+									<box topPadding="0" leftPadding="4" bottomPadding="0" rightPadding="0"/>
+									<textElement verticalAlignment="Middle"/>
+									<textFieldExpression><![CDATA[$F{cert}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="142" uuid="2aaf401b-80fc-47f1-bd37-a618ae28c994">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column6"/>
+							<jr:columnHeader style="Table 1_CH" height="15" rowSpan="1">
+								<staticText>
+									<reportElement mode="Opaque" x="0" y="0" width="142" height="15" backcolor="#FFF0FF" uuid="c10ec18c-7b35-408a-9e8d-5214cdd56486"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle"/>
+									<text><![CDATA[Year Of Passing]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell style="Table 1_TD" height="15">
+								<textField>
+									<reportElement x="0" y="0" width="142" height="15" uuid="263e49e5-c11e-41e9-8362-4d09bbc320e8"/>
+									<box topPadding="0" leftPadding="4" bottomPadding="0" rightPadding="0"/>
+									<textElement verticalAlignment="Middle"/>
+									<textFieldExpression><![CDATA[$F{yearOfPassing}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+					</jr:columnGroup>
+					<jr:tableFooter/>
+				</jr:table>
+			</componentElement>
+			<componentElement>
+				<reportElement positionType="Float" x="-11" y="310" width="570" height="70" uuid="831f0dfd-7e91-4056-a970-4ec5d7e3a0de">
+					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
+					<property name="com.jaspersoft.studio.table.style.table_header" value="Table 2_TH"/>
+					<property name="com.jaspersoft.studio.table.style.column_header" value="Table 2_CH"/>
+					<property name="com.jaspersoft.studio.table.style.detail" value="Table 2_TD"/>
+				</reportElement>
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+					<datasetRun subDataset="DSforTech" uuid="57c82560-f433-45d6-9678-feb95f6afb18">
+						<dataSourceExpression><![CDATA[$P{TechnicalSkillDetailsDS}]]></dataSourceExpression>
+					</datasetRun>
+					<jr:columnGroup width="570" uuid="ebe03b55-1e86-4f6c-8f3e-15c20f0c3ede">
+						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Columns [6]"/>
+						<jr:tableFooter style="Table 2_TH" height="15" rowSpan="1">
+							<property name="com.jaspersoft.studio.unit.height" value="px"/>
+							<staticText>
+								<reportElement mode="Opaque" x="0" y="0" width="570" height="15" backcolor="#FFF0FF" uuid="999ba5f2-fe4c-4041-bc8d-d30b620202a5"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<text><![CDATA[0-N.A、1-Beginner、2-Intermediate、3-Advanced]]></text>
+							</staticText>
+						</jr:tableFooter>
+						<jr:column width="92" uuid="3e327beb-f8bc-43d6-9bc0-5f834a92e6f4">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column1"/>
+							<jr:tableHeader style="Table 2_TH" height="15" rowSpan="1">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<staticText>
+									<reportElement mode="Opaque" x="0" y="0" width="92" height="15" uuid="f91063cf-0572-4b84-a124-8dfc35d7cacd"/>
+									<box leftPadding="3"/>
+									<textElement verticalAlignment="Middle" markup="styled">
+										<font isBold="true"/>
+									</textElement>
+									<text><![CDATA[Technical Skills]]></text>
+								</staticText>
+							</jr:tableHeader>
+							<jr:columnHeader style="Table 2_CH" height="15" rowSpan="1">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<staticText>
+									<reportElement mode="Opaque" x="0" y="0" width="92" height="15" backcolor="#FFF0FF" uuid="55c7fb91-5f02-4e35-93d8-82dec8df54fe"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle"/>
+									<text><![CDATA[Type]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell style="Table 2_TD" height="15">
+								<property name="com.jaspersoft.studio.unit.height" value="px"/>
+								<textField>
+									<reportElement x="0" y="0" width="92" height="15" uuid="bab75e9c-e7d4-425c-b7ac-e0551905b645"/>
+									<box leftPadding="3"/>
+									<textFieldExpression><![CDATA[$F{type}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="92" uuid="216040e6-0bb9-47be-bd3d-aaf967cc70b9">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column2"/>
+							<jr:columnHeader style="Table 2_CH" height="15" rowSpan="1">
+								<staticText>
+									<reportElement mode="Opaque" x="0" y="0" width="92" height="15" backcolor="#FFF0FF" uuid="01431e19-3efc-4c0b-af01-c7656bb40c22"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle"/>
+									<text><![CDATA[Skill Name]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell style="Table 2_TD" height="15">
+								<textField>
+									<reportElement x="0" y="0" width="92" height="15" uuid="e5b3d26f-6699-4b6a-8d89-cb48e748c8b2"/>
+									<box leftPadding="3"/>
+									<textFieldExpression><![CDATA[$F{skillName}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="82" uuid="fb4bbc96-c6e5-4a1c-9911-91fa42b4a40f">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column3"/>
+							<jr:columnHeader style="Table 2_CH" height="15" rowSpan="1">
+								<staticText>
+									<reportElement mode="Opaque" x="0" y="0" width="82" height="15" backcolor="#FFF0FF" uuid="4e85bb68-7660-463f-a865-b8a300d82d35"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle"/>
+									<text><![CDATA[Level	]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell style="Table 2_TD" height="15">
+								<textField>
+									<reportElement x="0" y="0" width="82" height="15" uuid="47927ec8-e909-4162-a5ad-5985f809fafd"/>
+									<box leftPadding="3"/>
+									<textFieldExpression><![CDATA[$F{level}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="81" uuid="8b55d505-a17c-48ee-8af7-a38bbc89ccc5">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column4"/>
+							<jr:columnHeader style="Table 2_CH" height="15" rowSpan="1">
+								<staticText>
+									<reportElement mode="Opaque" x="0" y="0" width="81" height="15" backcolor="#FFF0FF" uuid="cee9dbe1-df42-4099-958e-31c81cfe6a07"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle"/>
+									<text><![CDATA[Experience]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell style="Table 2_TD" height="15">
+								<textField>
+									<reportElement x="0" y="0" width="81" height="15" uuid="bb1a12a6-06e4-4332-b995-b5928def6f5f"/>
+									<box leftPadding="3"/>
+									<textFieldExpression><![CDATA[$F{experience}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="122" uuid="a802f486-2c75-40d4-a332-ddddc0a09248">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column5"/>
+							<jr:columnHeader style="Table 2_CH" height="15" rowSpan="1">
+								<staticText>
+									<reportElement mode="Opaque" x="0" y="0" width="122" height="15" backcolor="#FFF0FF" uuid="cc4b7d77-b094-4018-b174-1fca6c066717"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle"/>
+									<text><![CDATA[Year Of Passing]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell style="Table 2_TD" height="15">
+								<textField>
+									<reportElement x="0" y="0" width="122" height="15" uuid="0313129d-6845-4cd6-816c-c6cf817cfe32"/>
+									<box leftPadding="3"/>
+									<textFieldExpression><![CDATA[$F{yearOfPassing}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+						<jr:column width="101" uuid="b72302b1-a052-48af-b594-2d7061b9670f">
+							<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column6"/>
+							<jr:columnHeader style="Table 2_CH" height="15" rowSpan="1">
+								<staticText>
+									<reportElement mode="Opaque" x="0" y="0" width="101" height="15" backcolor="#FFF0FF" uuid="8a2f8950-3cb9-4abe-9361-7e352db423d0"/>
+									<textElement textAlignment="Center" verticalAlignment="Middle"/>
+									<text><![CDATA[Degree/Certification]]></text>
+								</staticText>
+							</jr:columnHeader>
+							<jr:detailCell style="Table 2_TD" height="15">
+								<textField>
+									<reportElement x="0" y="0" width="101" height="15" uuid="2a471925-fa25-46dd-af7f-c71a606847db"/>
+									<box leftPadding="3"/>
+									<textFieldExpression><![CDATA[$F{cert}]]></textFieldExpression>
+								</textField>
+							</jr:detailCell>
+						</jr:column>
+					</jr:columnGroup>
+				</jr:table>
+			</componentElement>
+			<textField>
+				<reportElement x="349" y="25" width="50" height="15" uuid="fad97f41-b30f-4154-8264-575505870fe3"/>
+				<box leftPadding="7"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{totalExperience}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

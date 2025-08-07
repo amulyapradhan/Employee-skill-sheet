@@ -1,0 +1,12 @@
+// run this line befor the the project project start
+CREATE DATABASE employeeskillsheetdb;
+
+// run the below lines for admin initial data 
+USE employeeskillsheetdb;
+
+INSERT INTO employee_master (
+    id, address, age, available_from, city, profile_pic_type, country, created_by, created_date, current_company, current_visa_status, current_experience, deleted_date, department, dob, email_id, employee_id, employee_role, employee_type, profile_pic_name, first_name, full_name_furigana, gender, in_japan, is_outer_employee, isworking, joining_date, last_name, marital_status, middle_name, mobile_number, nationality, nearest_station, pan_card_no, password, personal_email_id, postal_code, profile_pic, qualification, release_date, skype_id, state, updated_by, updated_date, visa_expiry, visa_type, visa_valid_from, visa_valid_to, outer_employee_id
+) VALUES (
+    '1', 'Bangalore', '31', NULL, '', NULL, '', '1', '2023-08-21 13:43:34.991000', NULL, NULL, '', '2023-08-21 13:43:34.991000', NULL, '2023-09-04', 'mailto:admin@gmail.com', 'Admin1001', 'ADMIN', 'ADMIN', NULL, 'ISS', 'Admin', 'male', '1', '0', '1', '2023-08-09', 'ADMIN', 'single', '', '', 'Indian', '', '', 'Indo@1', '', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL,null
+);
+SELECT * FROM employeeskillsheetdb.employee_master;

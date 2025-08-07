@@ -1,0 +1,6 @@
+To Run on Local PC
+  *** Run all the queries which are mentioned in "SQL_Queries.txt" file.
+  *** To Deploy on Server replace the contents which is mentioned in "applicationProp.tx" file.
+  *** Spring Boot Version used is 2.1.5.RELEASE
+  *** Java Version 11 is used.
+  

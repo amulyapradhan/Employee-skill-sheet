@@ -1,0 +1,2219 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org/">
+
+<head>
+<script th:src="@{/assets/js/jquery-3.6.0.js}"></script>
+
+<script
+	src="https://unpkg.com/paginationjs@2.6.0/dist/pagination.min.js"
+	crossorigin="anonymous">
+	console.log(true);
+</script>
+<script
+	src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+
+
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+<title>Profile</title>
+
+
+<meta content="" name="description">
+<meta content="" name="keywords">
+
+<!-- Favicons -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link th:href="@{/assets/img/favicons.png}" rel="icon">
+<link th:href="@{/assets/img/apple-touch-icon.png}"
+	rel="apple-touch-icon">
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.css">
+<!-- Google Fonts -->
+<link href="https://fonts.gstatic.com" rel="preconnect">
+<link
+	href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Nunito:300,300i,400,400i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i"
+	rel="stylesheet">
+<!-- Vendor CSS Files -->
+<link rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+<link th:href="@{/assets/vendor/bootstrap/css/bootstrap.min.css}"
+	rel="stylesheet">
+<link th:href="@{/assets/vendor/bootstrap-icons/bootstrap-icons.css}"
+	rel="stylesheet">
+<link th:href="@{/assets/vendor/boxicons/css/boxicons.min.css}"
+	rel="stylesheet">
+<link th:href="@{/assets/vendor/quill/quill.snow.css}" rel="stylesheet">
+<link th:href="@{/assets/vendor/quill/quill.bubble.css}"
+	rel="stylesheet">
+<link th:href="@{/assets/vendor/remixicon/remixicon.css}"
+	rel="stylesheet">
+<link th:href="@{/assets/vendor/simple-datatables/style.css}"
+	rel="stylesheet">
+
+
+<!-- Template Main CSS File -->
+<link th:href="@{/assets/css/style.css}" rel="stylesheet">
+<link th:href="@{/assets/css/pagination.css}" rel="stylesheet">
+
+<style>
+/* Adjust the size of the calendar */
+.ui-datepicker {
+	font-size: 12px;
+}
+
+.row .row-p {
+	max-width: 400px;
+}
+
+table {
+	width: 100%;
+}
+
+.centered-container {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+}
+
+.error {
+	border: 2px solid red;
+	color: black;
+}
+
+.education td {
+	width: 25%;
+	padding-top: 10px;
+	padding-bottom: 10px;
+	padding-right: 5px;
+}
+
+.languageTab td {
+	width: 17%;
+	padding-top: 10px;
+	padding-bottom: 10px;
+	padding-right: 5px;
+}
+
+.techSkillTab td {
+	width: 17%;
+	padding-top: 10px;
+	padding-bottom: 10px;
+	padding-right: 5px;
+}
+
+.pastEmpTab td {
+	width: 20%;
+	padding-top: 10px;
+	padding-bottom: 10px;
+	padding-right: 5px;
+}
+
+.projectExpTab td {
+	width: 20%;
+	padding-top: 10px;
+	padding-bottom: 10px;
+	padding-right: 5px;
+}
+
+.basicDetailTab td {
+	width: 25%;
+	padding-top: 5px;
+	padding-bottom: 5px;
+	padding-left: 15px;
+}
+</style>
+
+</head>
+
+<body onload="validateOnLoad();">
+	<input type="hidden" id="id" name="id" th:value="${id}" />
+	<script th:inline="javascript">
+	 /*<![CDATA[*/
+    var contextPath = /*[[${#httpServletRequest.contextPath}]]*/ '/';
+    /*]]>*/
+	</script>
+<body>
+	<input type="hidden" id="id" name="id" th:value="${id}" />
+	<input type="hidden" id="id1" name="id" th:value="${Employee_ID_For_Profile}" />
+	<script>
+fetch(contextPath+"/images/"+document.getElementById("id").value)
+.then(response => response.blob())  // Convert the fetched response to a blob
+.then(blob => {
+    // Convert the blob to an object URL
+    const objectUrl = URL.createObjectURL(blob);
+    console.log("successfulllllll");
+    // Get the img element and set its src to the object URL
+    const imgElement = document.getElementById('profilePic1');
+    imgElement.style.display = 'block';
+    imgElement.src = objectUrl;
+})
+.catch(error => {
+    console.error('Error fetching the image:', error);
+});
+
+fetch(contextPath+"/images/"+document.getElementById("id1").value)
+.then(response => response.blob())  // Convert the fetched response to a blob
+.then(blob => {
+    // Convert the blob to an object URL
+    const objectUrl = URL.createObjectURL(blob);
+    console.log("successfulllllll");
+    // Get the img element and set its src to the object URL
+    const imgElement = document.getElementById('profilePic2');
+    imgElement.style.display = 'block';
+    imgElement.src = objectUrl;
+})
+.catch(error => {
+    console.error('Error fetching the image:', error);
+});
+</script>
+	<header id="header" class="header fixed-top d-flex align-items-center">
+
+		<div class="d-flex align-items-center justify-content-between">
+			<i class="bi bi-list toggle-sidebar-btn"></i>
+			<div style="margin-left: 20px;">
+				<a th:href="@{/login_details}"
+					class="logo d-flex align-items-center"> <img
+					th:src="@{/assets/img/favicons.png}" alt="">
+				</a>
+			</div>
+		</div>
+		<!-- End Logo -->
+
+		<nav class="header-nav ms-auto">
+			<ul class="d-flex align-items-center">
+
+				<li class="nav-item d-block d-lg-none"><i class="bi bi-search"></i>
+				</li>
+				<!-- End Search Icon-->
+
+
+				<!-- End Notification Nav -->
+
+
+				<!-- End Messages Nav -->
+
+				<li class="nav-item dropdown pe-3"><a
+					class="nav-link nav-profile d-flex align-items-center pe-0"
+					href="#" data-bs-toggle="dropdown"> <img id="profilePic1"
+						alt="Profile" class="rounded-circle delayed-component">
+				</a> <!-- End Profile Iamge Icon -->
+
+					<ul
+						class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
+						<li>
+							<div class="dropdown-item d-flex align-items-center">
+								<h5 th:text="'Hello ' + ${userName}" style="color: #062d73;"></h5>
+							</div>
+						</li>
+
+						<li><a class="dropdown-item d-flex align-items-center"
+							th:href="@{/UpdateEmpScreen(id=${id})}"><i
+								class="bi bi-person"></i> <span>My Profile</span> </a></li>
+						<li><a class="dropdown-item d-flex align-items-center"
+							th:href="@{/login}"> <i class="bi bi-box-arrow-right"></i> <span>Sign
+									Out</span>
+						</a></li>
+
+					</ul> <!-- End Profile Dropdown Items --></li>
+				<!-- End Profile Nav -->
+
+			</ul>
+		</nav>
+		<!-- End Icons Navigation -->
+
+	</header>
+	<aside id="sidebar" class="sidebar">
+
+		<ul class="sidebar-nav" id="sidebar-nav">
+
+			<li class="nav-item"><a class="nav-link collapsed"
+				data-bs-target="#components-nav" data-bs-toggle="collapse" href="#">
+					<i class="bi bi-menu-button-wide"></i><span class="nav-font-size">DashBord</span><i
+					class="bi bi-chevron-down ms-auto"></i>
+			</a>
+				<ul id="components-nav" class="nav-content collapse "
+					data-bs-parent="#sidebar-nav">
+					<li><a href="components-alerts.html"
+						th:href="@{/hRSearch(id=${id})}"> <i class="bi bi-circle"></i><span>ISS
+								Employee</span>
+					</a></li>
+					<li><a href="components-accordion.html"
+						th:href="@{/OuteradminPage(id=${id})}"> <i
+							class="bi bi-circle"></i><span>Outer Employee</span>
+					</a>
+				</ul>
+			<li>
+			<li class="nav-item"><a class="nav-link "
+				th:href="@{/addnewemployee(id=${id})}"> <i
+					class="bi bi-person-fill"></i> <span class="nav-font-size">Add
+						Employee</span>
+			</a></li>
+			<li class="nav-item"><a class="nav-link "
+				th:href="@{/mergedHistory(id=${id})}"> <i
+					class="bi bi-clock-history"></i> <span class="nav-font-size">Merged
+						History</span>
+			</a></li>
+			<li class="nav-item"><a
+				class="nav-link nav-profile d-flex align-items-center pe-0" href="#"
+				data-bs-toggle="dropdown"> <img id="profilePic2" alt="Profile"
+					class="profileImg">
+			</a></li>
+		</ul>
+
+	</aside>
+	<main id="main" class="main">
+		<!-- <input type="hidden" id="id" th:field="${id}"></input> -->
+		<div class="col-md-12" style="text-align: center;">
+			<h3>Update Employee Profile</h3>
+		</div>
+
+
+		<form id="myForm" th:action="@{/update_employeeByHr}"
+			th:object="${employee}" method="post" enctype="multipart/form-data"
+			class="addEmployeeForm">
+			<input type="hidden" id="id" name="id" th:value="${id}" /> <input
+				type="hidden" id="emp_id" name="emp_id"
+				th:value="${employee.emp_id}" />
+			<div class="pagetitle">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-4 heads"></div>
+						<div class="col-md-4">
+							<div></div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- End Page Title -->
+			<p id="error-message1" style="color: red;" class="error-message"></p>
+			<p id="error-message2" style="color: red;" class="error-message"></p>
+			<p id="error-message3" style="color: red;" class="error-message"></p>
+			<p id="error-message4" style="color: red;" class="error-message"></p>
+			<p id="error-message5" style="color: red;" class="error-message"></p>
+			<p id="error-message6" style="color: red;" class="error-message"></p>
+			<p id="error-message7" style="color: red;" class="error-message"></p>
+			<p id="error-message8" style="color: red;" class="error-message"></p>
+			<p id="error-message9" style="color: red;" class="error-message"></p>
+			<p id="error-message10" style="color: red;" class="error-message"></p>
+			<p id="error-message11" style="color: red;" class="error-message"></p>
+			<p id="error-message12" style="color: red;" class="error-message"></p>
+			<p id="error-message13" style="color: red;" class="error-message"></p>
+			<p id="error-message14" style="color: red;" class="error-message"></p>
+			<p id="error-message15" style="color: red;" class="error-message"></p>
+			<p id="error-message16" style="color: red;" class="error-message"></p>
+			<p id="error-message17" style="color: red;" class="error-message"></p>
+			<p id="error-message21" style="color: red;" class="error-message"></p>
+			<p id="error-message24" style="color: red;" class="error-message"></p>
+			<p id="error-message23" style="color: red;" class="error-message"></p>
+			<p id="error-message22" style="color: red;" class="error-message"></p>
+			<p id="error-message25" style="color: red;" class="error-message"></p>
+			<p id="error-message26" style="color: red;" class="error-message"></p>
+			<p id="error-message27" style="color: red;" class="error-message"></p>
+			<p id="error-message28" style="color: red;" class="error-message"></p>
+			<p id="error-message29" style="color: red;" class="error-message"></p>
+			<p id="error-message30" style="color: red;" class="error-message"></p>
+			<p id="error-message31" style="color: red;" class="error-message"></p>
+			<p id="error-message32" style="color: red;" class="error-message"></p>
+			<p id="error-message33" style="color: red;" class="error-message"></p>
+			<p id="error-message34" style="color: red;" class="error-message"></p>
+			<p id="error-message35" style="color: red;" class="error-message"></p>
+			<p id="error-message36" style="color: red;" class="error-message"></p>
+			<p id="error-message37" style="color: red;" class="error-message"></p>
+			<p id="error-message38" style="color: red;" class="error-message"></p>
+			<p id="error-message39" style="color: red;" class="error-message"></p>
+			<p id="error-message100" style="color: red;" class="error-message"></p>
+			<p id="error-message101" style="color: red;" class="error-message"></p>
+			<p id="error-message-PrjValid" style="color: red;"
+				class="error-message"></p>
+			<p id="error-messageSkype" style="color: red;" class="error-message"></p>
+			<p id="error-messagePersonalEmail" style="color: red;"
+				class="error-message"></p>
+			<p id="error-messagePan" style="color: red;" class="error-message"></p>
+			<p id="error-message-password" style="color: red;"
+				class="error-message"></p>
+			<p id="error-message101" style="color: red;" class="error-message"></p>
+			<p id="errormessagevisa1" style="color: red;" class="error-message"></p>
+			<p id="errorMessageLog" style="color: red;"></p>
+			<p th:text="${successMessage}" class="success-message"
+				style="color: Green; font-weight: bold;"></p>
+
+			<div>
+				<ul class="nav nav-pills mb-3" id="pills-tab" role="tablist"
+					style="float: right;">
+					<li class="nav-item" role="presentation">
+						<button class="nav-link active" id="pills-home-tab"
+							data-bs-toggle="pill" data-bs-target="#pills-home" type="button"
+							role="tab" aria-controls="pills-home" aria-selected="true">Basic</button>
+					</li>
+					<li class="nav-item" role="presentation">
+						<button class="nav-link" id="pills-profile-tab"
+							data-bs-toggle="pill" data-bs-target="#pills-profile"
+							type="button" role="tab" aria-controls="pills-profile"
+							aria-selected="false">Employment</button>
+					</li>
+					<li class="nav-item" role="presentation">
+						<button class="nav-link" id="pills-contact-tab"
+							data-bs-toggle="pill" data-bs-target="#pills-contact"
+							type="button" role="tab" aria-controls="pills-contact"
+							aria-selected="false">Technical Skills</button>
+					</li>
+				</ul>
+				<div class="tab-content pt-5" id="myTabContent">
+					<div class="tab-pane fade show active" id="pills-home"
+						role="tabpanel" aria-labelledby="home-tab">
+						<div class="card">
+							<div class="card-body">
+								<p class="row-p">
+									<label for="Education Details" class="col-sm-3 col-form-label">Employee:</label>
+								</p>
+								<!-- <input type="hidden" th:value=${id} name="id" id="id"> -->
+
+								<table class="basicDetailsTable basicDetailTab">
+									<tbody>
+										<tr>
+
+											<td class="">
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="employeeId"
+															class="col-sm-3 col-form-label required">Employee
+															Id</label>
+													</p>
+													<p class="row-p">
+														<input type="text" id="employeeId" th:field="*{emp_id}"
+															disabled="disabled" />
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3" style="padding-top: 10px;">
+													<p class="row-p">
+														<label for="dob" class="col-sm-3 col-form-label">DOB</label>
+													</p>
+													<p class="row-p">
+														<input type="text" id="dateOfBirth" style="width: 170px;"
+															class="requiredatepicker-input" placeholder="yyyy/mm/dd"
+															th:value="${dob}?${#dates.format(dob, 'yyyy-mm-dd')}:''"
+															th:field="*{dob}"
+															onkeydown="validateInput(event, 'dateOfBirth', 'error-message6')"
+															onchange="validateInput(event, 'dateOfBirth', 'error-message6')"
+															maxlength="10" readonly="readonly" /> <input type="date"
+															id="dateInput" class="datef"
+															onchange="formatDate(event, 'dateInput', 'dateOfBirth');"
+															style="width: 22px; border: none">
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3" style="width: 330px;">
+													<p class="row-p">
+														<label for="" class="col-sm-3 col-form-label">Choose
+															a Profile Picture</label>
+													</p>
+													<p class="row-p">
+														<input type="file" id="profilePic" name="profilePic"
+															accept="image/png, image/jpeg,image/jpg">
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="firstName" class="col-sm-3 col-form-label">House
+															No/Street Name</label>
+													</p>
+													<p class="row-p">
+														<input type="text" id="HouseNo?StreetName" maxlength="30"
+															th:field="*{address}" />
+													</p>
+												</div>
+											</td>
+										</tr>
+										<tr>
+											<td class="">
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="password " class="col-sm-3 col-form-label">Password</label>
+													</p>
+													<p class="row-p">
+													<div style="display: flex;">
+														<div class="password-wrapper">
+															<input type="password" name="password"
+																class="password-validation" id="password"
+																style="width: 195px; padding-right: 40px;"
+																th:field="*{password}" th:value="${employee.password}"
+																required="required" maxlength="25" min="8"
+																onchange="validateInput(event, 'password', 'error-message-password')" />
+															<!-- Using FontAwesome icon here -->
+															<span id="togglePassword" style="cursor: pointer;"><i
+																class="fas fa-eye-slash"></i></span>
+														</div>
+													</div>
+
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="mobileNo" class="col-sm-3 col-form-label">Mobile
+															No</label>
+													</p>
+													<p class="row-p">
+														<input type="tel" id="mobileNo" maxlength="10"
+															th:field="*{mobileNumber}" pattern="[0-9]{10}"
+															title="Please enter a 10-digit mobile number"
+															onkeyup="validateInput(event, 'mobileNo', 'error-message7')"
+															onchange="validateInput(event, 'mobileNo', 'error-message7')"
+															onblur="validateInput(event, 'mobileNo', 'error-message7')" />
+														<!-- onblur="validatenumber('mobileNo','error-message7')"  -->
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="employeeType"
+															class="col-sm-3 col-form-label required">Employee
+															Type</label>
+													</p>
+													<p class="row-p">
+														<select name="employeeType" id="employeeType-select"
+															class="selectField" th:field="*{employeeType}"
+															onchange="validateInput(event, 'employeeType-select', 'error-message9')">
+															<option value="">Select employee type</option>
+															<option value="HR">HR</option>
+															<option value="Sales">Sales</option>
+															<option value="Engineer">Engineer</option>
+														</select>
+													</p>
+												</div>
+											</td>
+											<td>
+
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="city" class="col-sm-3 col-form-label">City</label>
+													</p>
+													<p class="row-p">
+														<input type="text" id="city" th:field="*{city}"
+															maxlength="30"
+															onkeyup="validateInput(event, 'city', 'error-message12')"
+															onchange="validateInput(event, 'city', 'error-message12')" />
+													</p>
+												</div>
+										</tr>
+										<tr>
+											<td class="">
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="firstName required"
+															class="col-sm-3 col-form-label required">First
+															Name</label>
+													</p>
+													<p class="row-p">
+														<input type="text" id="firstName" th:field="*{firstName}"
+															maxlength="30"
+															onkeyup="validateInput(event, 'firstName', 'error-message1')"
+															onchange="validateInput(event, 'firstName', 'error-message1')" />
+
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="" class="col-sm-3 col-form-label required">Marital
+															Status</label>
+													</p>
+													<p class="row-p">
+														<input type="radio" id="marital_status"
+															name="marital_status" value="single" checked
+															th:field="*{maritalStatus}" required> <label
+															for="single">Single</label> <input type="radio"
+															id="marital_status" name="marital_status" value="married"
+															th:field="*{maritalStatus}"> <label for="married">Married</label>
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="employeeRole"
+															class="col-sm-3 col-form-label required">Designation</label>
+													</p>
+													<p class="row-p">
+
+														<select name="employeeRole" id="employeeRole-select"
+															class="selectField" th:field="*{employeeRole}"
+															onchange="validateInput(event, 'employeeRole-select', 'error-message10')">
+															<option value="">Select employee role</option>
+															<option value="Accountant">Accountant</option>
+															<option value="Application Development, Sr. Analyst">Application
+																Development Sr,Analyst</option>
+															<option value="Bilingual Network Engineer">Bilingual
+																Network Engineer</option>
+															<option value="Bilingual Project Coordinator">Bilingual
+																Project Coordinator</option>
+															<option value="Bilingual Sap Consultant">Bilingual
+																Sap Consultant</option>
+															<option
+																value="Bilingual Sap Techno Functional Consultant">Bilingual
+																Sap Techno Functional Consultant</option>
+															<option value="Bilingual Software Engineer">Bilingual
+																Software Engineer</option>
+															<option value="Bilingual Sr. Software Engineer ">Bilingual
+																Sr .Software Engineer</option>
+															<option value="Business Development Executive">Business
+																Development Executive</option>
+															<option value="Data Scientist">Data Scientist</option>
+															<option value="HR Manager">HR Manager</option>
+															<option value="Java Developer">Java Developer</option>
+															<option value="Management">Management</option>
+															<option value="Operation Support">Operation
+																Support</option>
+															<option value="Project Leader">Project Leader</option>
+															<option value="Project Manager">Project Manager</option>
+															<option value="Sales">Sales</option>
+															<option value="Sales Executive">Sales Executive</option>
+															<option value="Sales Manager">Sales Manager</option>
+															<option value="Software Developer">Software
+																Developer</option>
+															<option value="Software Engineer">Software
+																Engineer</option>
+															<option value="Sr. Cloud Solution Architect">Sr.
+																Cloud Solution Architect</option>
+															<option value="Sr. Security Analyst">Sr.
+																Security Analyst</option>
+															<option value="Sr. Data Scientist">Sr.Data
+																Scientist</option>
+															<option value="Sr. Software Engineer">Sr.
+																Software Engineer</option>
+															<option value="Team Leader">Team Leader</option>
+															<option value="Technical Lead">Technical Lead</option>
+															<option value="Trainee Java Developer">Trainee
+																Java Developer</option>
+															<option value="Trainee Java Programmer">Trainee
+																Java Programmer</option>
+															<option value="Trainee Network & Security Engineer">Trainee
+																Network & Security Engineer</option>
+															<option value="Web Developer">Web Developer</option>
+														</select>
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="country" class="col-sm-3 col-form-label">State</label>
+													</p>
+													<p class="row-p">
+														<input type="text" id="state" maxlength="15"
+															th:field="*{state}"
+															onkeyup="validateInput(event, 'state', 'error-message13')"
+															onchange="validateInput(event, 'state', 'error-message13')" />
+													</p>
+												</div>
+											</td>
+
+										</tr>
+										<tr>
+											<td class="">
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="middleName" class="col-sm-3 col-form-label">Middle
+															Name</label>
+													</p>
+													<p class="row-p">
+														<input type="text" id="middleName"
+															th:field="*{middleName}" oninput="validateMiddleName()"
+															maxlength="30"
+															onkeyup="validateInput(event, 'middleName', 'error-message2')"
+															onchange="validateInput(event, 'middleName', 'error-message2')" />
+													</p>
+
+												</div>
+											</td>
+											<td>
+
+												<div class="row mb-3" style="padding-top: 7px;">
+													<p class="row-p">
+														<label for="" class="col-sm-3 col-form-label required">Gender</label>
+													</p>
+													<p class="row-p">
+														<input type="radio" id="gender" name="gender" value="male"
+															th:field="*{gender}" checked required> <label
+															for="male">Male</label> <input type="radio" id="gender"
+															name="gender" th:field="*{gender}" value="female">
+														<label for="female">Female</label>
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="department" class="col-sm-3 col-form-label">Visa
+															Type</label>
+													</p>
+													<p class="row-p">
+														<input type="text" id="visatype11" th:field="*{visaType}"
+															maxlength="15"
+															onkeyup="validateInput(event, 'visatype11', 'errormessagevisa1')"
+															onchange="validateInput(event, 'visatype11', 'errormessagevisa1')" />
+													</p>
+												</div>
+											</td>
+											<td>
+
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="postal" class="col-sm-3 col-form-label">〒
+															Postal Code</label>
+													</p>
+													<p class="row-p">
+														<input type="text" id="postal" th:field="*{postalCode}"
+															maxlength="7"
+															onkeyup="validateInput(event, 'postal', 'error-message14')"
+															onchange="validateInput(event, 'postal', 'error-message14')" />
+													</p>
+												</div>
+											</td>
+
+										</tr>
+										<tr>
+											<td class="">
+												<div class="row mb-3">
+
+													<p class="row-p">
+														<label for="lastName"
+															class="col-sm-3 col-form-label required">Last
+															Name</label>
+													</p>
+													<p class="row-p">
+														<input type="text" id="lastName" th:field="*{lastName}"
+															maxlength="30"
+															onkeyup="validateInput(event, 'lastName', 'error-message3')"
+															onchange="validateInput(event, 'lastName', 'error-message3')" />
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="isWorking"
+															class="col-sm-3 col-form-label required">IsWorking</label>
+													</p>
+													<p class="row-p">
+														<input type="radio" id="isWorking" name="isWorking"
+															value="1" th:field="*{isWorking}" checked><label
+															for="yes"> Yes</label> <input type="radio" id="isWorking"
+															name="isWorking" value="0" th:field="*{isWorking}"><label
+															for="no"> No</label>
+													</p>
+
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="department" class="col-sm-3 col-form-label">Expiry
+															Date</label>
+													</p>
+													<p class="row-p">
+														<input type="text" id="visaExpiry" style="width: 170px;"
+															placeholder="yyyy/mm/dd"
+															th:value="${visaExpiry}?${#dates.format(dob, 'yyyy-mm-dd')}:''"
+															th:field="*{visaExpiry}"
+															onchange="validateInput(event, 'visaExpiry', 'error-message11')"
+															onkeyup="validateInput(event, 'visaExpiry', 'error-message11')"
+															readonly="readonly" /> <input type="date"
+															id="dateInput2" class="datef"
+															onchange="formatDate(event, 'dateInput2','visaExpiry')"
+															style="width: 22px; border: none">
+
+
+													</p>
+												</div>
+											</td>
+											<td>
+
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="nearestStation"
+															class="col-sm-3 col-form-label">Nearest Station</label>
+													</p>
+													<p class="row-p">
+														<input type="text" id="nearestStn"
+															th:field="*{nearestStation}" maxlength="30"
+															onkeyup="validateInput(event, 'nearestStn', 'error-message15')"
+															onchange="validateInput(event, 'nearestStn', 'error-message15')" />
+													</p>
+												</div>
+											</td>
+
+
+										</tr>
+										<tr>
+											<td class="">
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="emailId"
+															class="col-sm-3 col-form-label required">Email-Id</label>
+													</p>
+													<p class="row-p">
+														<input type="email" id="emailId" maxlength="50"
+															th:field="*{emailId}"
+															onkeyup="validateInput(event, 'emailId', 'error-message5')"
+															onchange="validateInput(event, 'emailId', 'error-message5')" />
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="nationality" class="col-sm-3 col-form-label">Name
+															(Furgana)</label>
+													</p>
+													<p class="row-p">
+														<input type="text" id="nameFurgana" pattern="[a-zA-Z\s]*"
+															th:field="*{fullNameF}" maxlength="255"
+															onkeyup="validateInput(event, 'nameFurgana', 'error-message4')"
+															onchange="validateInput(event, 'nameFurgana', 'error-message4')" />
+													</p>
+												</div>
+											</td>
+
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="nationality" class="col-sm-3 col-form-label ">Nationality</label>
+													</p>
+													<p class="row-p">
+														<input type="text" id="nationality"
+															th:field="*{nationality}" maxlength="15"
+															onkeyup="validateInput(event, 'nationality', 'error-message8')"
+															onchange="validateInput(event, 'nationality', 'error-message8')" />
+													</p>
+												</div>
+											</td>
+
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="country" class="col-sm-3 col-form-label">Country</label>
+													</p>
+													<p class="row-p">
+														<input type="text" id="country" maxlength="15"
+															th:field="*{country}"
+															onkeyup="validateInput(event, 'country', 'error-message16')"
+															onchange="validateInput(event, 'country', 'error-message16')" />
+													</p>
+												</div>
+											</td>
+
+										</tr>
+										<tr>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="PersonalEmailId"
+															class="col-sm-3 col-form-label">Personal Email-Id</label>
+													</p>
+													<p class="row-p">
+														<input type="text" id="personalEmailId" maxlength="50"
+															th:field="*{personalEmailId}"
+															onkeyup="validateInput(event, 'personalEmailId', 'error-messagePersonalEmail')"
+															onchange="validateInput(event, 'personalEmailId', 'error-messagePersonalEmail')" />
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="PanCardNo" class="col-sm-3 col-form-label">PAN
+															Card No.</label>
+													</p>
+													<p class="row-p">
+														<input type="text" id="panCardNo" maxlength="10"
+															th:field="*{panCardNo}"
+															onkeydown="validateInput(event, 'panCardNo', 'error-messagePan')"
+															onchange="validateInput(event, 'panCardNo', 'error-messagePan')" />
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="inJapan" class="col-sm-3 col-form-label">In
+															Japan</label>
+													</p>
+													<p class="row-p">
+														<select id="inJapan" class="selectField"
+															th:field="*{inJapan}"><option value="2">Select
+																In Japan</option>
+															<option value="1">Yes</option>
+															<option value="0">No</option></select>
+													</p>
+												</div>
+
+											</td>
+											<td>
+												<div class="row mb-3">
+
+													<p class="row-p">
+														<label for="skypeId" class="col-sm-3 col-form-label">Skype
+															ID.</label>
+													</p>
+													<p class="row-p">
+														<input type="text" id="skypeId" maxlength="40"
+															th:field="*{skypeId}"
+															onkeydown="validateInput(event, 'skypeId', 'error-messageSkype')"
+															onchange="validateInput(event, 'skypeId', 'error-messageSkype')" />
+													</p>
+												</div>
+
+											</td>
+
+										</tr>
+									</tbody>
+
+								</table>
+								<hr />
+								<div>
+									<button type="button" class="btn btn-success"
+										style="background-color: #006400; border: double;"
+										id="regBtnRegister" onclick="validateAllFields()">
+										Update <i class="bi bi-arrow-bar-up"></i>
+									</button>
+
+									<button type="button" class="btn btn-primary"
+										style="background-color: #062d73; border: double; width: 50px;"
+										id="btn-homeTabNext" onclick="handleAddButtonClick()">&raquo;</button>
+
+									<a
+										style="background-color: #808080; border: double; float: right;"
+										class="btn btn-secondary"
+										th:href="@{/admin/update/{empid}(empid=${employee.emp_id},id=${id})}"><span
+										style="margin-right: 8px;">Clear</span> <i
+										class="bi bi-x-square"></i></a>
+								</div>
+
+								<!--</form>-->
+								<!-- End Horizontal Form -->
+							</div>
+						</div>
+					</div>
+					<div class="tab-pane fade" id="pills-profile" role="tabpanel"
+						aria-labelledby="profile-tab">
+						<div class="card">
+							<div class="card-body">
+								<p class="row-p" style="margin-top: 10px;">
+
+									<label for="Education Details" class="col-sm-3 col-form-label">Educational
+										Details :</label>
+
+									<button type="button" class="btn btn-primary addBtn"
+										style="background-color: #062d73; border: double; float: right; margin-top: 0px;"
+										id="btn-addEducationRowforUpdate">
+										<i class="bi bi-plus-lg"></i>
+									</button>
+
+
+								</p>
+								<table class="employmentTables education updateEducationTable"
+									id="updateEducationTable">
+									<tbody>
+										<th:block
+											th:each="employee,emp: ${employee.educationalDetails}">
+											<tr class="">
+												<td style="width: 30px;"><th:block
+														th:if="*{educationalDetails[__${emp.index}__].instituteName} !=null">
+														<label for="bulletLabe2" class="col-form-label"
+															style="font-size: 15px; color: #062d73; text-align: center; width: 30px;"
+															th:text='${emp.index}+1+.'> </label>
+													</th:block> <th:block
+														th:unless="*{educationalDetails[__${emp.index}__].instituteName} !=null ">
+														<label for="bulletLabe2" class="col-form-label"
+															style="font-size: 15px; color: #062d73; text-align: center; width: 30px;">
+														</label>
+													</th:block></td>
+												<td>
+													<div class="row mb-3">
+														<p class="row-p">
+															<label for="postal" class="col-sm-3 col-form-label">Name
+																of Institute</label>
+														</p>
+														<p class="row-p">
+															<input type="text" id="instituteNameForEdu"
+																maxlength="50" class="nameofInstituteData"
+																name="nameOfInstitute"
+																th:field="*{educationalDetails[__${emp.index}__].instituteName}"
+																onkeydown="validateInput(event, 'nameofInstituteData' , 'error-message24')"
+																onchange="validateInput(event, 'nameofInstituteData' , 'error-message24')" />
+														</p>
+													</div> <input type="hidden" id=""
+													th:field="*{educationalDetails[__${emp.index}__].id}" />
+												</td>
+												<td>
+													<div class="row mb-3">
+														<p class="row-p">
+															<label for="postal" class="col-sm-3 col-form-label">Degree</label>
+														</p>
+														<p class="row-p">
+															<input type="text" id="degreeForEdu" class="degreeData"
+																maxlength="40"
+																th:field="*{educationalDetails[__${emp.index}__].degree}"
+																onkeydown="validateInput(event, 'degreeData' , 'error-message23')"
+																onchange="validateInput(event, 'degreeData' , 'error-message23')" />
+														</p>
+													</div>
+
+												</td>
+												<td>
+													<div class="row mb-3">
+														<p class="row-p">
+															<label for="postal" class="col-sm-3 col-form-label">Major</label>
+														</p>
+														<p class="row-p">
+															<input type="text" id="majorForEdu" name="major"
+																maxlength="30" class="majorData"
+																th:field="*{educationalDetails[__${emp.index}__].major}"
+																onkeydown="validateInput(event, 'majorData' , 'error-message22')"
+																onchange="validateInput(event, 'majorData' , 'error-message22')" />
+														</p>
+													</div>
+
+												</td>
+												<td>
+													<div class="row mb-3">
+														<p class="row-p">
+															<label for="postal" class="col-sm-3 col-form-label">Year
+																of passing</label>
+														</p>
+														<p class="row-p" style="display: flex;">
+															<th:block
+																th:if="*{educationalDetails[__${emp.index}__].yearOfPassing} !=null">
+																<input type="text" class="datedata"
+																	style="width: 170px;" placeholder="yyyy/mm/dd"
+																	th:field="*{educationalDetails[__${emp.index}__].yearOfPassing}"
+																	onkeydown="validateInput(event, 'datedata' , 'error-message21')"
+																	readonly="readonly" />
+																<input type="date" class="datef"
+																	style="width: 22px; border: none">
+															</th:block>
+															<th:block
+																th:unless="*{educationalDetails[__${emp.index}__].yearOfPassing} !=null"
+																th:if="${emp.index} == 0">
+																<input type="text" class="datedata"
+																	style="width: 170px;" placeholder="yyyy/mm/dd"
+																	th:id="yearOfPassingForEdu"
+																	th:field="*{educationalDetails[__${emp.index}__].yearOfPassing}"
+																	onkeydown="validateInput(event, 'datedata' , 'error-message21')"
+																	readonly="readonly" />
+																<input type="date" id="dateInput3" class="datef"
+																	onchange="dateVald();formatDate(event, 'dateInput3','yearOfPassingForEdu');"
+																	style="width: 22px; border: none">
+															</th:block>
+															<th:block
+																th:unless="*{educationalDetails[__${emp.index}__].yearOfPassing} !=null"
+																th:if="${emp.index} != 0">
+																<input type="text" class="datedata"
+																	style="width: 170px;" placeholder="yyyy/mm/dd"
+																	th:field="*{educationalDetails[__${emp.index}__].yearOfPassing}"
+																	onkeydown="validateInput(event, 'datedata' , 'error-message21')"
+																	readonly="readonly" />
+																<input type="date" class="datef"
+																	style="width: 22px; border: none">
+															</th:block>
+														</p>
+
+													</div>
+												</td>
+												<td><th:block
+														th:if="*{educationalDetails[__${emp.index}__].instituteName}==null">
+														<div>
+															<button type="button" class="btn btn-secondary btn-list"
+																id="btn-clearEdu" onclick="clearEdu(0)">
+																<i class="bi bi-eraser-fill"></i>
+															</button>
+														</div>
+													</th:block></td>
+											</tr>
+										</th:block>
+									</tbody>
+								</table>
+								<p class="row-p tableHeading">
+									<label for="Education Details" class="col-sm-3 col-form-label">
+										Language Skills </label> <label for="projectWorkExperience"
+										class="col-sm-3 col-form-label" style="color: firebrick;">
+										(NA、Beginner、Intermediate、Advanced) </label>
+									<button type="button" class="btn btn-primary addBtn"
+										style="background-color: #062d73; border: double; float: right; margin-top: 0px;"
+										id="btn-addLanguageSkillsRowforUpdate">
+										<i class="bi bi-plus-lg"></i>
+									</button>
+
+								</p>
+								<table
+									class="employmentTables languageTab languageSkillsTableforUpdate"
+									id="languageSkillsTableforUpdate">
+									<tbody>
+										<th:block th:each="employee,emp: ${employee.languageSkills}">
+
+											<tr>
+												<td style="width: 30px;"><th:block
+														th:if="*{languageSkills[__${emp.index}__].language} !=null">
+														<label for="bulletLabel3" class="col-form-label"
+															style="font-size: 15px; color: #062d73; text-align: center; width: 30px;"
+															th:text='${emp.index}+1+.'> </label>
+													</th:block> <th:block
+														th:unless="*{languageSkills[__${emp.index}__].language} !=null ">
+														<label for="bulletLabel3" class="col-form-label"
+															style="font-size: 15px; color: #062d73; text-align: center; width: 30px;">
+														</label>
+													</th:block></td>
+												<td>
+													<div class="row mb-3">
+														<p class="row-p">
+															<label for="postal" class="col-sm-3 col-form-label">Language</label>
+														</p>
+														<p class="row-p">
+															<input type="text" id="languageName" class="languageDate"
+																maxlength="30"
+																th:field="*{languageSkills[__${emp.index}__].language}"
+																onkeydown="validateInput(event, 'languageDate' , 'error-message25')"
+																onchange="validateInput(event, 'languageDate' , 'error-message25')" />
+														</p>
+														<input type="hidden" id=""
+															th:field="*{languageSkills[__${emp.index}__].id}" />
+													</div>
+												</td>
+												<td>
+													<div class="row mb-3">
+														<p class="row-p">
+															<label for="postal" class="col-sm-3 col-form-label">Speaking</label>
+														</p>
+														<p class="row-p">
+															<select style="width: 190px; height: 30px;" id="speaking"
+																name="speaking"
+																th:field="*{languageSkills[__${emp.index}__].speaking}">
+																<option value=Select>Select Speaking skills</option>
+																<option value=NA>NA</option>
+																<option value=Beginner>Beginner</option>
+																<option value=Intermediate>Intermediate</option>
+																<option value=Advanced>Advanced</option>
+															</select>
+														</p>
+													</div>
+
+												</td>
+												<td>
+													<div class="row mb-3">
+														<p class="row-p">
+															<label for="postal" class="col-sm-3 col-form-label">Reading</label>
+														</p>
+														<p class="row-p">
+															<select style="width: 190px; height: 30px;" id="reading"
+																name="speaking"
+																th:field="*{languageSkills[__${emp.index}__].reading}">
+																<option value=Select>Select Speaking skills</option>
+																<option value=NA>NA</option>
+																<option value=Beginner>Beginner</option>
+																<option value=Intermediate>Intermediate</option>
+																<option value=Advanced>Advanced</option>
+															</select>
+														</p>
+													</div>
+												</td>
+												<td>
+													<div class="row mb-3">
+														<p class="row-p">
+															<label for="postal" class="col-sm-3 col-form-label">Writing</label>
+														</p>
+														<p class="row-p">
+															<select style="width: 190px; height: 30px;" id="writing"
+																name="writing"
+																th:field="*{languageSkills[__${emp.index}__].writing}">
+																<option value=Select>Select Speaking skills</option>
+																<option value=NA>NA</option>
+																<option value=Beginner>Beginner</option>
+																<option value=Intermediate>Intermediate</option>
+																<option value=Advanced>Advanced</option>
+															</select>
+														</p>
+													</div>
+												</td>
+												<td>
+													<div class="row mb-3">
+														<p class="row-p">
+															<label for="postal" class="col-sm-3 col-form-label">Degree/Certification</label>
+														</p>
+														<p class="row-p">
+															<input type="text" id="drgreeCert" class="degreeCertData"
+																th:field="*{languageSkills[__${emp.index}__].cert}"
+																maxlength="15"
+																onkeydown="validateInput(event, 'degreeCertData' , 'error-message26')" />
+														</p>
+													</div>
+												</td>
+												<td>
+													<div class="row mb-3">
+														<p class="row-p">
+															<label for="postal" class="col-sm-3 col-form-label">Year
+																of passing</label>
+														</p>
+														<p class="row-p" style="display: flex;">
+															<th:block
+																th:if="*{languageSkills[__${emp.index}__].yearOfPassing} !=null">
+																<input type="text" placeholder="yyyy/mm/dd"
+																	style="width: 170px;"
+																	th:field="*{languageSkills[__${emp.index}__].yearOfPassing}"
+																	class=" datedataforLanguage"
+																	onkeydown="validateInput(event, 'datedataforLanguage' , 'error-message27')"
+																	readonly="readonly" />
+																<input type="date" class="datef"
+																	style="width: 22px; border: none">
+															</th:block>
+															<th:block
+																th:unless="*{languageSkills[__${emp.index}__].yearOfPassing} !=null"
+																th:if="${emp.index} == 0">
+																<input type="text" placeholder="yyyy/mm/dd"
+																	style="width: 170px;" th:id="languageYOP"
+																	th:field="*{languageSkills[__${emp.index}__].yearOfPassing}"
+																	class=" datedataforLanguage"
+																	onkeydown="validateInput(event, 'datedataforLanguage' , 'error-message27')"
+																	readonly="readonly" />
+																<input type="date" id="dateInput4"
+																	onchange="formatDate(event, 'dateInput4','languageYOP')"
+																	style="width: 22px; border: none">
+															</th:block>
+															<th:block
+																th:unless="*{languageSkills[__${emp.index}__].yearOfPassing} !=null"
+																th:if="${emp.index} != 0">
+																<input type="text" placeholder="yyyy/mm/dd"
+																	style="width: 170px;"
+																	th:field="*{languageSkills[__${emp.index}__].yearOfPassing}"
+																	class=" datedataforLanguage"
+																	onkeydown="validateInput(event, 'datedataforLanguage' , 'error-message27')"
+																	readonly="readonly" />
+																<input type="date" class="datef"
+																	style="width: 22px; border: none">
+															</th:block>
+														</p>
+													</div>
+												</td>
+												<td><th:block
+														th:if="*{languageSkills[__${emp.index}__].language}==null">
+														<div>
+															<button type="button" class="btn btn-secondary btn-list"
+																id="btn-clearLanguage" onclick="clearLanguage(0)">
+																<i class="bi bi-eraser-fill"></i>
+															</button>
+														</div>
+													</th:block></td>
+											</tr>
+										</th:block>
+									</tbody>
+								</table>
+								<p class="row-p tableHeading">
+									<label for="Education Details" class="col-sm-3 col-form-label">
+										Technical Skills </label> <label for="projectWorkExperience"
+										class="col-sm-3 col-form-label" style="color: firebrick;">
+										(No Work Exp.、Beginner、Intermediate、Advanced) </label>
+									<button type="button" class="btn btn-primary addBtn"
+										style="background-color: #062d73; border: double; float: right; margin-top: 0px;"
+										id="btn-addTechnicalSkillsRowforUpdate">
+										<i class="bi bi-plus-lg"></i>
+									</button>
+								</p>
+								<table
+									class="employmentTables techSkillTab technicalSkillsTableforUpdate"
+									id="technicalSkillsTableforUpdate">
+
+									<tbody>
+										<th:block th:each="employee,emp: ${employee.technicalSkills}">
+											<tr>
+												<td style="width: 30px;"><th:block
+														th:if="*{technicalSkills[__${emp.index}__].type} !=null">
+														<label for="bulletLabel4" class="col-form-label"
+															style="font-size: 15px; color: #062d73; text-align: center; width: 30px;"
+															th:text='${emp.index}+1+.'> </label>
+													</th:block> <th:block
+														th:unless="*{technicalSkills[__${emp.index}__].type} !=null ">
+														<label for="bulletLabel4" class="col-form-label"
+															style="font-size: 15px; color: #062d73; text-align: center; width: 30px;">
+														</label>
+													</th:block></td>
+
+												<td>
+													<div class="row mb-3">
+														<p class="row-p">
+															<label for="postal" class="col-sm-3 col-form-label">Type</label>
+														</p>
+														<p class="row-p">
+															<select style="height: 30px; width: 197px;" id="techType"
+																th:field="*{technicalSkills[__${emp.index}__].type}">
+																<option value="">Select Technical Type</option>
+																<option value="Programming Language">Programming
+																	Language</option>
+																<option value="Operating System">Operating
+																	System</option>
+																<option value="Framework">Framework</option>
+																<option value="Server">Server</option>
+																<option value="Database">Database</option>
+																<option value="Web Services">Web Services</option>
+																<option value="IDE">IDE</option>
+																<option value="Management Tools">Management
+																	Tools</option>
+																<option value="Designing Tools">Designing Tools</option>
+																<option value="Others">Others</option>
+															</select>
+														</p>
+
+														<input type="hidden" id=""
+															th:field="*{technicalSkills[__${emp.index}__].id}" />
+													</div>
+												</td>
+												<td>
+													<div class="row mb-3">
+														<p class="row-p">
+															<label for="postal" class="col-sm-3 col-form-label">Skill
+																Name</label>
+														</p>
+														<p class="row-p">
+															<input type="text" id="skillsName" class="skillNameData"
+																maxlength="20"
+																th:field="*{technicalSkills[__${emp.index}__].skillName}"
+																onkeydown="validateInput(event, 'skillNameData' , 'error-message28')" />
+														</p>
+													</div>
+
+												</td>
+												<td>
+													<div class="row mb-3">
+														<p class="row-p">
+															<label for="postal" class="col-sm-3 col-form-label">Level</label>
+														</p>
+														<p class="row-p">
+															<select id="selectOption" name="selectedOption"
+																style="width: 198px; height: 30px;"
+																th:field="*{technicalSkills[__${emp.index}__].level}">
+																<option value="">Select level</option>
+																<option value="0">No Work Exp</option>
+																<option value="1">Begineer</option>
+																<option value="2">Intermediate</option>
+																<option value="3">Advanced</option>
+															</select>
+
+														</p>
+													</div>
+												</td>
+												<td>
+													<div class="row mb-3">
+														<p class="row-p">
+															<label for="postal" class="col-sm-3 col-form-label">Experience</label>
+														</p>
+														<p class="row-p">
+															<input type="text" id="techExperienece"
+																class="techExpData" maxlength="15"
+																th:field="*{technicalSkills[__${emp.index}__].experience}"
+																onkeydown="validateInput(event, 'techExpData' , 'error-message29')" />
+														</p>
+													</div>
+												</td>
+												<td>
+													<div class="row mb-3">
+														<p class="row-p">
+															<label for="" class="col-sm-3 col-form-label">Degree/Certification</label>
+														</p>
+														<p class="row-p">
+															<input type="text" id="degree/cert"
+																class="Degree/CertFortechData" maxlength="15"
+																th:field="*{technicalSkills[__${emp.index}__].cert}"
+																onkeydown="validateInput(event, 'Degree/CertFortechData' , 'error-message30')" />
+														</p>
+													</div>
+												</td>
+												<td>
+													<div class="row mb-3">
+														<p class="row-p">
+															<label for="" class="col-sm-3 col-form-label">Year
+																of passing</label>
+														</p>
+														<p class="row-p" style="display: flex;">
+															<th:block
+																th:if="*{technicalSkills[__${emp.index}__].yearOfPassingTech} !=null">
+																<input type="text" placeholder="yyyy/mm/dd"
+																	style="width: 170px;"
+																	th:field="*{technicalSkills[__${emp.index}__].yearOfPassingTech}"
+																	class="datedataforTechSkill"
+																	onkeydown="validateInput(event, 'datedataforTechSkill' , 'error-message101')"
+																	readonly="readonly" />
+																<input type="date" class="datef"
+																	style="width: 22px; border: none">
+															</th:block>
+															<th:block
+																th:unless="*{technicalSkills[__${emp.index}__].yearOfPassingTech} !=null"
+																th:if="${emp.index} == 0">
+																<input type="text" placeholder="yyyy/mm/dd"
+																	style="width: 170px;" th:id="techSkillYOP"
+																	th:field="*{technicalSkills[__${emp.index}__].yearOfPassingTech}"
+																	class="datedataforTechSkill"
+																	onkeydown="validateInput(event, 'datedataforTechSkill' , 'error-message101')"
+																	readonly="readonly" />
+																<input type="date" id="dateInput5"
+																	onchange="formatDate(event, 'dateInput5','techSkillYOP')"
+																	style="width: 22px; border: none">
+															</th:block>
+															<th:block
+																th:unless="*{technicalSkills[__${emp.index}__].yearOfPassingTech} !=null"
+																th:if="${emp.index} != 0">
+																<input type="text" placeholder="yyyy/mm/dd"
+																	style="width: 170px;"
+																	th:field="*{technicalSkills[__${emp.index}__].yearOfPassingTech}"
+																	class="datedataforTechSkill"
+																	onkeydown="validateInput(event, 'datedataforTechSkill' , 'error-message101')"
+																	readonly="readonly" />
+																<input type="date" class="datef"
+																	style="width: 22px; border: none">
+															</th:block>
+														</p>
+													</div>
+												</td>
+												<td><th:block
+														th:if="*{technicalSkills[__${emp.index}__].type}==null">
+														<div>
+															<button type="button" class="btn btn-secondary btn-list"
+																id="btn-clearTechenicalSkill"
+																onclick="clearTechenicalSkill(0)">
+																<i class="bi bi-eraser-fill"></i>
+															</button>
+														</div>
+													</th:block></td>
+											</tr>
+
+										</th:block>
+									</tbody>
+								</table>
+
+								<p class="row-p tableHeading">
+									<label for="Education Details" class="col-sm-3 col-form-label">Employment
+										History: (Enter Current Employment First)</label> <label
+										for="currentExperience" class="col-sm-3 col-form-label"
+										style="position: absolute; right: 298px; margin-top: 3px;">Total
+										years of experience:</label> <input type="text" id="totalExperience"
+										maxlength="50" readonly="readonly" placeholder="Auto Count"
+										th:field="*{current_experience}"
+										style="position: absolute; right: 100px; margin-top: 7px;" />
+
+									<button type="button" class="btn btn-primary addBtn"
+										style="background-color: #062d73; border: double; float: right; margin-top: 0px;"
+										id="btn-addPastEmplyerRowforUpdate">
+										<i class="bi bi-plus-lg"></i>
+									</button>
+
+								</p>
+
+								<table
+									class="employmentTables pastEmpTab pastEmployerTableforUpdate"
+									id="pastEmployerTableforUpdate">
+									<tbody>
+										<th:block>
+											<th:block th:each="employee,emp: ${employee.pastEmployeer}">
+												<tr>
+													<td style="width: 30px;"><th:block
+															th:if="*{pastEmployeer[__${emp.index}__].pastCompanyName} !=null">
+															<label for="bulletLabel5" class="col-form-label"
+																style="font-size: 15px; color: #062d73; text-align: center; width: 30px;"
+																th:text='${emp.index}+1+.'> </label>
+														</th:block> <th:block
+															th:unless="*{pastEmployeer[__${emp.index}__].pastCompanyName} !=null ">
+															<label for="bulletLabel5" class="col-form-label"
+																style="font-size: 15px; color: #062d73; text-align: center; width: 30px;">
+															</label>
+														</th:block></td>
+													<td>
+														<div class="row mb-3">
+															<p class="row-p">
+																<label for="postal" class="col-sm-3 col-form-label">Company
+																	Name</label>
+															</p>
+															<p class="row-p">
+																<input type="text" id="companyName"
+																	class="companyNameData" maxlength="50"
+																	th:field="*{pastEmployeer[__${emp.index}__].pastCompanyName}"
+																	onkeydown="validateInput(event, 'companyNameData' , 'error-message31')" />
+															</p>
+															<input type="hidden" id=""
+																th:field="*{pastEmployeer[__${emp.index}__].id}" />
+														</div>
+
+													</td>
+													<td>
+														<div class="row mb-3">
+															<p class="row-p">
+																<label for="" class="col-sm-3 col-form-label">Department</label>
+															</p>
+															<p class="row-p">
+																<input type="text" id="companyDept"
+																	class="companyDeptData" maxlength="20"
+																	th:field="*{pastEmployeer[__${emp.index}__].pastDepartment}"
+																	onkeydown="validateInput(event, 'companyDeptData' , 'error-message32')" />
+															</p>
+														</div>
+													</td>
+													<td>
+														<div class="row mb-3">
+															<p class="row-p">
+																<label for="" class="col-sm-3 col-form-label">Designation</label>
+															</p>
+															<p class="row-p">
+																<input type="text" id="companyDesignation"
+																	class="companyDesignationData"
+																	th:field="*{pastEmployeer[__${emp.index}__].pastDesignation}"
+																	maxlength="25"
+																	onkeydown="validateInput(event, 'companyDesignationData' , 'error-message33')" />
+															</p>
+														</div>
+													</td>
+													<td>
+														<div class="row mb-3">
+															<p class="row-p">
+																<label for="postal" class="col-sm-3 col-form-label">Date
+																	of Joining</label>
+															</p>
+															<p class="row-p" style="display: flex;">
+																<th:block
+																	th:if="*{pastEmployeer[__${emp.index}__].pastDateOfJoining} !=null">
+																	<input class=" pastDoj" style="width: 170px;"
+																		placeholder="yyyy/mm/dd" type="text"
+																		th:field="*{pastEmployeer[__${emp.index}__].pastDateOfJoining}"
+																		onchange="updateTotalExperience(); validateDates()"
+																		readonly="readonly" />
+																	<input type="date" class="datef"
+																		style="width: 22px; border: none">
+																</th:block>
+																<th:block
+																	th:unless="*{pastEmployeer[__${emp.index}__].pastDateOfJoining} !=null"
+																	th:if="${emp.index} == 0">
+																	<input class=" pastDoj" style="width: 170px;"
+																		th:id="pastDateOfJoining" placeholder="yyyy/mm/dd"
+																		type="text"
+																		th:field="*{pastEmployeer[__${emp.index}__].pastDateOfJoining}"
+																		onchange="updateTotalExperience(); validateDates()"
+																		readonly="readonly" />
+																	<input type="date" id="dateInput6"
+																		onchange="formatDate(event, 'dateInput6','pastDateOfJoining')"
+																		style="width: 22px; border: none">
+																</th:block>
+																<th:block
+																	th:unless="*{pastEmployeer[__${emp.index}__].pastDateOfJoining} !=null"
+																	th:if="${emp.index} != 0">
+																	<input class=" pastDoj" style="width: 170px;"
+																		placeholder="yyyy/mm/dd" type="text"
+																		th:field="*{pastEmployeer[__${emp.index}__].pastDateOfJoining}"
+																		onchange="updateTotalExperience(); validateDates()"
+																		readonly="readonly" />
+																	<input type="date" class="datef"
+																		style="width: 22px; border: none">
+																</th:block>
+															</p>
+														</div>
+													</td>
+													<td>
+														<div class="row mb-3">
+															<p class="row-p">
+																<label for="postal" class="col-sm-3 col-form-label">Release
+																	Date</label>
+															</p>
+															<p class="row-p" style="display: flex;">
+																<th:block
+																	th:if="*{pastEmployeer[__${emp.index}__].pastReleaseDate} !=null">
+																	<input type="text" class=" pastRel"
+																		placeholder="yyyy/mm/dd" style="width: 170px;"
+																		th:field="*{pastEmployeer[__${emp.index}__].pastReleaseDate}"
+																		onchange="updateTotalExperience(); validateDates()"
+																		readonly="readonly" />
+																	<input type="date" class="datef"
+																		style="width: 22px; border: none">
+																</th:block>
+																<th:block
+																	th:unless="*{pastEmployeer[__${emp.index}__].pastReleaseDate} !=null"
+																	th:if="${emp.index} == 0">
+																	<input type="text" class=" pastRel"
+																		style="width: 170px;" placeholder="yyyy/mm/dd"
+																		th:id="pastReleaseDate"
+																		th:field="*{pastEmployeer[__${emp.index}__].pastReleaseDate}"
+																		onchange="updateTotalExperience(); validateDates()"
+																		readonly="readonly" />
+																	<input type="date" id="dateInput7"
+																		onchange="formatDate(event, 'dateInput7','pastReleaseDate')"
+																		style="width: 22px; border: none">
+																</th:block>
+																<th:block
+																	th:unless="*{pastEmployeer[__${emp.index}__].pastReleaseDate} !=null"
+																	th:if="${emp.index} != 0">
+																	<input type="text" class=" pastRel"
+																		placeholder="yyyy/mm/dd" style="width: 170px;"
+																		th:field="*{pastEmployeer[__${emp.index}__].pastReleaseDate}"
+																		onchange="updateTotalExperience(); validateDates()"
+																		readonly="readonly" />
+																	<input type="date" class="datef"
+																		style="width: 22px; border: none">
+																</th:block>
+															</p>
+														</div>
+													</td>
+													<td><th:block
+															th:if="*{pastEmployeer[__${emp.index}__].pastCompanyName}==null">
+															<div>
+																<button type="button" class="btn btn-secondary btn-list"
+																	id="btn-clearPastEmployment"
+																	onclick="clearPastEmployment(0)">
+																	<i class="bi bi-eraser-fill"></i>
+																</button>
+															</div>
+														</th:block></td>
+												</tr>
+									</tbody>
+								</table>
+								<hr />
+								<div>
+									<button type="button" class="btn btn-success"
+										style="background-color: #006400; border: double;"
+										id="regBtnRegister" onclick="validateAllFields()">
+										Update <i class="bi bi-arrow-bar-up"></i>
+									</button>
+
+									<button type="button" class="btn btn-primary"
+										style="background-color: #062d73; border: double; width: 50px;"
+										id="btn-employmentTabprev">&laquo;</button>
+
+									<button type="button" class="btn btn-primary"
+										style="background-color: #062d73; border: double; width: 50px;"
+										id="btn-employmentTabNext">&raquo;</button>
+
+
+									<a
+										style="background-color: #808080; border: double; float: right; display: flex;"
+										class="btn btn-secondary"
+										th:href="@{/admin/update/{empid}(empid=${employee.emp_id},id=${id})}"><span
+										style="margin-right: 8px;">Clear</span> <i
+										class="bi bi-x-square"></i></a>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="tab-pane fade" id="pills-contact" role="tabpanel"
+						aria-labelledby="contact-tab">
+						<div class="card">
+							<div class="card-body">
+								<p class="row-p">
+									<label for="Education Details" class="col-sm-3 col-form-label">Profile
+										Summary:</label>
+								</p>
+								<p class="row-p">
+									<textarea id="profileSummaryArea" rows="4" cols="40"
+										th:field="*{profileSummary}" class="textAreaField"
+										maxlength="1000" style="border-color: #062d73;">
+									</textarea>
+								</p>
+
+
+								<p class="row-p tableHeading" style="display: flex">
+
+									<label for="projectWorkExperience"
+										class="col-sm-3 col-form-label"> Project work
+										Experience </label> <label for="projectWorkExperience"
+										class="col-sm-3 col-form-label" style="color: firebrick;">
+										(Listed in order from the newest in Top) </label>
+
+
+									<button type="button" class="btn btn-primary addBtn"
+										style="background-color: #062d73; border: double; margin-left: auto; margin-top: 0px;"
+										id="btn-addProjectWorkExpRowUpdate">
+										<i class="bi bi-plus-lg"></i>
+									</button>
+
+								</p>
+								<table
+									class="employmentTables projectExpTab projectExpDetailsTableUpdate"
+									id="projectExpDetailsTableUpdate">
+									<tbody th:each="employee,emp: ${employee.projectExp}">
+										<tr class="projectExpRow">
+											<td style="width: 30px;"><th:block
+													th:if="*{projectExp[__${emp.index}__].projectName} !=null">
+													<label for="bulletLabel" class="col-form-label"
+														style="font-size: 15px; color: #062d73; text-align: center; width: 30px;"
+														th:text='${emp.index}+1+.'> </label>
+												</th:block> <th:block
+													th:unless="*{projectExp[__${emp.index}__].projectName} !=null ">
+													<label for="bulletLabel" class="col-form-label"
+														style="font-size: 15px; color: #062d73; text-align: center; width: 30px;">
+													</label>
+												</th:block></td>
+											<td valign="top">
+												<div class="row mb-3 ">
+													<p class="row-p">
+														<label for="projectName" class="col-sm-3 col-form-label">
+															Project Name </label>
+													</p>
+													<p class="row-p">
+														<input type="text" id="projectName"
+															class="projectNameData"
+															th:field="*{projectExp[__${emp.index}__].projectName}"
+															maxlength="50"
+															onkeydown="validateInput(event, 'projectNameData' , 'error-message34')">
+													</p>
+													<input type="hidden" id=""
+														th:field="*{projectExp[__${emp.index}__].id}" />
+												</div>
+											</td>
+											<td valign="top">
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="clientName" class="col-sm-3 col-form-label">Client
+															Name</label>
+													</p>
+													<th:block
+														th:if="*{projectExp[__${emp.index}__].flageCheck == false}">
+														<p class="row-p" id="replaceElement">
+															<select
+																style="width: 190px; height: 30px; display: flex;"
+																class="branch-select replaceElement" id="client"
+																th:field="*{projectExp[__${emp.index}__].clientName}">
+																<option value="">Select Client</option>
+																<option th:each="client : ${c}"
+																	th:text="${client.clientname}" th:value="${client.id}"></option>
+
+															</select> <input type="checkbox" class="hasOthersCheckbox"
+																th:field="*{projectExp[__${emp.index}__].flageCheck}"
+																id="hasOthersCheckbox"><label
+																for="hasOthersCheckbox">Has Others</label>
+
+														</p>
+													</th:block>
+													<th:block
+														th:unless="*{projectExp[__${emp.index}__].flageCheck == false}">
+														<p class="row-p" id="replaceElement">
+															<input type="text"
+																style="width: 190px; height: 30px; display: flex;"
+																class="branch-select replaceElement" id="client"
+																placeholder='Enter Client Name'
+																th:field="*{projectExp[__${emp.index}__].clientName}">
+															<input type="checkbox" class="hasOthersCheckbox"
+																th:field="*{projectExp[__${emp.index}__].flageCheck}"
+																id="hasOthersCheckbox" checked><label
+																for="hasOthersCheckbox">Has Others</label>
+
+														</p>
+													</th:block>
+												</div>
+											</td>
+											<td valign="top">
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="domain" class="col-sm-3 col-form-label">Industry/Domain</label>
+													</p>
+													<p class="row-p">
+														<input type="text" id="industry" class="IndustryData"
+															th:field="*{projectExp[__${emp.index}__].industry}"
+															maxlength="30"
+															onkeyup="validateInput(event, 'IndustryData' , 'error-message35')"
+															onchange="validateInput(event, 'IndustryData' , 'error-message35')" />
+													</p>
+												</div>
+											</td>
+											<td valign="top">
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="salesManager" class="col-sm-3 col-form-label">Sales
+															Manager</label>
+													</p>
+													<p class="row-p">
+														<select name="selectSalesManager" id="salesManagerId"
+															class="selectField"
+															th:field="*{projectExp[__${emp.index}__].salesManagerId}">
+															<option value="">Select Sales Manager</option>
+															<option th:each="s : ${sales}"
+																th:text="${s.firstName + ' ' + s.middleName + ' ' + s.lastName}"
+																th:value="${s.id}"></option>
+															<option value="">Others</option>
+														</select>
+													</p>
+												</div>
+											</td>
+											<td valign="top">
+												<div class="">
+													<p class="row-p">
+														<label for="timePeriod" class="col-sm-3 col-form-label">Time
+															Period <span style="color: red;">*</span>
+														</label>
+													</p>
+
+													<p class="row-p" style="display: flex;">
+
+														<th:block
+															th:if="*{projectExp[__${emp.index}__].startTimePeriod} !=null">
+															<input type="text" placeholder="yyyy/mm/dd"
+																style="width: 170px;" class="dobField startDate"
+																th:field="*{projectExp[__${emp.index}__].startTimePeriod}"
+																onblur="validateProjectDates(1)" readonly="readonly" />
+															<input type="date" class="datef"
+																style="width: 22px; border: none">
+														</th:block>
+														<th:block
+															th:unless="*{projectExp[__${emp.index}__].startTimePeriod} !=null"
+															th:if="${emp.index} == 0">
+
+															<input type="text" placeholder="yyyy/mm/dd"
+																style="width: 170px;" class="dobField startDate"
+																th:id="timePeriodFrom"
+																th:field="*{projectExp[__${emp.index}__].startTimePeriod}"
+																onblur="validateProjectDates(1)" readonly="readonly" />
+															<input type="date" id="dateInput8" class="datef"
+																onchange="formatDate(event, 'dateInput8','timePeriodFrom')"
+																style="width: 22px; border: none">
+
+														</th:block>
+														<th:block
+															th:unless="*{projectExp[__${emp.index}__].startTimePeriod} !=null"
+															th:if="${emp.index} != 0">
+															<input type="text" placeholder="yyyy/mm/dd"
+																style="width: 170px;" class="dobField startDate"
+																th:field="*{projectExp[__${emp.index}__].startTimePeriod}"
+																onblur="validateProjectDates(1)" readonly="readonly" />
+															<input type="date" class="datef"
+																style="width: 22px; border: none">
+
+														</th:block>
+														~
+													</p>
+
+													<p class="row-p" style="display: flex;">
+														<th:block
+															th:if="*{projectExp[__${emp.index}__].endTimePeriod} !=null">
+															<input type="text" placeholder="yyyy/mm/dd"
+																class="dobField endDate" style="width: 170px;"
+																th:field="*{projectExp[__${emp.index}__].endTimePeriod}"
+																onblur="validateProjectDates(1)" readonly="readonly" />
+															<input type="date" id="dateInput11 " class="datef"
+																onchange="formatDate(event, 'dateInput11','endDate')"
+																style="width: 22px; border: none">
+														</th:block>
+														<th:block
+															th:unless="*{projectExp[__${emp.index}__].endTimePeriod} !=null"
+															th:if="${emp.index} == 0">
+															<input type="text" placeholder="yyyy/mm/dd"
+																style="width: 170px;"
+																class="dobField datepicker-input endDate"
+																th:id="timePeriodTo"
+																th:field="*{projectExp[__${emp.index}__].endTimePeriod}"
+																onblur="validateProjectDates(1)" readonly="readonly" />
+															<input type="date" id="dateInput9" class="datef"
+																onchange="formatDate(event, 'dateInput9','timePeriodTo')"
+																style="width: 22px; border: none">
+
+														</th:block>
+														<th:block
+															th:unless="*{projectExp[__${emp.index}__].endTimePeriod} !=null"
+															th:if="${emp.index} != 0">
+															<input type="text" placeholder="yyyy/mm/dd"
+																style="width: 170px;"
+																class="dobField datepicker-input endDate"
+																th:field="*{projectExp[__${emp.index}__].endTimePeriod}"
+																onblur="validateProjectDates(1)" readonly="readonly" />
+															<input type="date" id="dateInput11" class="datef"
+																onchange="formatDate(event, 'dateInput11','endDate')"
+																style="width: 22px; border: none">
+														</th:block>
+
+													</p>
+												</div>
+											</td>
+											<td valign="top"><th:block
+													th:if="*{projectExp[__${emp.index}__].projectName}==null">
+													<div>
+														<button type="button" class="btn btn-secondary btn-list"
+															id="btn-clear1" onclick="clearIndi(0)">
+															<i class="bi bi-eraser-fill"></i>
+														</button>
+													</div>
+												</th:block></td>
+										</tr>
+										<tr>
+											<td style="width: 30px"></td>
+											<td valign="top">
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="projectRole" class="col-sm-3 col-form-label">Role</label>
+													</p>
+													<p class="row-p">
+														<input type="text" id="role" class="projectRoleData"
+															th:field="*{projectExp[__${emp.index}__].role}"
+															maxlength="30"
+															onkeyup="validateInput(event, 'projectRoleData' , 'error-message36')" />
+													</p>
+												</div>
+											</td>
+											<td valign="top">
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="noOfPeople" class="col-sm-3 col-form-label">No.
+															of People</label>
+													</p>
+													<p class="row-p">
+														<input type="text" id="" class="noOfPeopleData"
+															th:field="*{projectExp[__${emp.index}__].noOfPeople}"
+															maxlength="6"
+															onkeyup="validateInput(event, 'noOfPeopleData' , 'error-message37')" />
+													</p>
+												</div>
+											</td>
+											<td valign="top">
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="workPlace" class="col-sm-3 col-form-label">Work
+															Place <span style="color: red;">*</span>
+														</label>
+													</p>
+													<p class="row-p">
+														<select class="workPlaceData selectField"
+															onchange="validateInput(event, 'workPlaceData' , 'error-message38')"
+															th:field="*{projectExp[__${emp.index}__].workplace}">
+															<option value="">Select Work Location</option>
+															<option value="India">India</option>
+															<option value="Japan">Japan</option>
+														</select>
+														<!-- <input type="text" id="" class="workPlaceData"
+															th:field="*{projectExp[__${emp.index}__].workplace}"
+															maxlength="30"
+															onkeydown="validateInput(event, 'workPlaceData' , 'error-message38')" /> -->
+													</p>
+												</div>
+											</td>
+											<td valign="top">
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="projectDetails"
+															class="col-sm-3 col-form-label">Project Details</label>
+													</p>
+													<p class="row-p">
+														<textarea id="prjDescription" rows="2" cols="" class=""
+															style="height: 60px; width: 300px;" maxlength="500"
+															th:field="*{projectExp[__${emp.index}__].projectDetails}"></textarea>
+													</p>
+												</div>
+											</td>
+
+											<td valign="top">
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="technicalDescri"
+															class="col-sm-3 col-form-label">Technical
+															Description</label>
+													</p>
+													<p class="row-p">
+														<textarea id="techDescription" rows="4" cols="50" class=""
+															style="height: 60px; width: 300px;" maxlength="500"
+															th:field="*{projectExp[__${emp.index}__].techDesc}">
+													</textarea>
+													</p>
+												</div>
+											</td>
+										</tr>
+
+
+										</th:each>
+									</tbody>
+								</table>
+								<div>
+
+									<hr />
+									<div>
+										<button type="button" class="btn btn-success"
+											style="background-color: #006400; border: double;"
+											id="regBtnRegister" onclick="validateAllFields()">
+											Update <i class="bi bi-arrow-bar-up"></i>
+										</button>
+
+										<button type="button" class="btn btn-primary"
+											style="background-color: #062d73; border: double; width: 50px;"
+											id="btn-skillsTabprev">&laquo;</button>
+
+
+										<a
+											style="background-color: #808080; border: double; float: right;"
+											class="btn btn-secondary" id="skillsTabBtnClear"
+											th:href="@{/admin/update/{empid}(empid=${employee.emp_id},id=${id})}"><span
+											style="margin-right: 8px;">Clear</span> <i
+											class="bi bi-x-square"></i></a>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<input type="hidden" id="employeeRole1" th:value="${employeeRole}" />
+			<input type="hidden" id="employeeType1" th:value="${employeeType}" />
+			<input type="hidden" th:value=${message} /> <input type="hidden"
+				id="client-ids" th:value='${listClientIds}'> <input
+				type="hidden" id="sales-ids" th:value='${salesIds}'> <input
+				type="hidden" id="client-list" th:value='${listClient}' /> <input
+				type="hidden" id="salesmanager-list" th:value='${salesmanager}' />
+		</form>
+	</main>
+	<!-- End #main -->
+
+	<!-- ======= Footer ======= -->
+	<footer id="footer" class="footer">
+		<div class="credits">
+			<!-- All the links in the footer should remain intact. -->
+			<!-- You can delete the links only if you purchased the pro version. -->
+			<!-- Licensing information: https://bootstrapmade.com/license/ -->
+			<!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/nice-admin-bootstrap-admin-html-template/ -->
+			<!-- Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> -->
+		</div>
+	</footer>
+	<!-- End Footer -->
+
+	<a href="#"
+		class="back-to-top d-flex align-items-center justify-content-center"><i
+		class="bi bi-arrow-up-short"></i></a>
+
+	<!-- Vendor JS Files -->
+	<script th:src="@{/assets/vendor/apexcharts/apexcharts.min.js}"></script>
+	<!-- <script th:src="@{/assets/vendor/bootstrap/js/bootstrap.bundle.min.js}"></script> -->
+	<script th:src="@{/assets/vendor/chart.js/chart.min.js}"></script>
+	<script th:src="@{/assets/vendor/echarts/echarts.min.js}"></script>
+	<script th:src="@{/assets/vendor/quill/quill.min.js}"></script>
+	<script
+		th:src="@{/assets/vendor/simple-datatables/simple-datatables.js}"></script>
+	<script th:src="@{/assets/vendor/tinymce/tinymce.min.js}"></script>
+	<script th:src="@{/assets/vendor/php-email-form/validate.js}"></script>
+	<script th:src="@{/assets/js/main.js}"></script>
+
+
+	<script th:src="@{/assets/js/eployeeUpdate.js}"></script>
+
+
+	<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const checkbox = document.getElementsByClassName('hasOthersCheckbox');
+        const replaceElement = document.getElementsByClassName('replaceElement');
+        const selectHTML = replaceElement.innerHTML;
+
+       
+    });
+    
+</script>
+	<!-- <script th:src="@{/assets/js/employeeUpdate.js"></script>  -->
+
+	<!-- <script>
+		document.addEventListener('DOMContentLoaded', function() {
+			console.log(document.getElementById("id").value)
+			// Get the select element
+			var selectElementemployeeRole = document
+					.getElementById('employeeRole-select');
+			var selectElementemployeeType = document
+					.getElementById('employeeType-select');
+			console.log(selectElementemployeeRole.value)
+			console.log(selectElementemployeeType.value)
+			// Loop through the options and find the matching one
+			for (var i = 0; i < selectElementemployeeRole.options.length; i++) {
+				if (selectElementemployeeRole.options[i].value === document
+						.getElementById('employeeRole1').value) {
+					// Remove the matching option and add it at the beginning
+					var option = selectElementemployeeRole.options[i];
+					selectElementemployeeRole.removeChild(option);
+					selectElementemployeeRole.insertBefore(option,
+							selectElementemployeeRole.options[1]);
+					break; // Stop the loop once the matching option is found
+				}
+
+			}
+			for (var i = 0; i < selectElementemployeeType.options.length; i++) {
+				if (selectElementemployeeType.options[i].value === document
+						.getElementById('employeeType1').value) {
+					// Remove the matching option and add it at the beginning
+					var option = selectElementemployeeType.options[i];
+					selectElementemployeeType.removeChild(option);
+					selectElementemployeeType.insertBefore(option,
+							selectElementemployeeType.options[1]);
+					break; // Stop the loop once the matching option is found
+				}
+
+			}
+		});
+	</script> -->
+	<script th:inline="javascript">
+		$(document).ready(function() {
+			$('#homeTabBtnClear').click(function() {
+				$('.success-message').remove();
+			});
+		});
+		
+		
+	</script>
+
+	<script>
+	$(document).ready(function() {
+	    var successMessageElement = $(".success-message");
+	    function removeTextAfter5Seconds() {
+	      successMessageElement.text("");
+	    }
+
+	    setTimeout(removeTextAfter5Seconds, 5000);
+	  });
+	</script>
+
+	<script th:inline="javascript">
+		$(document).ready(function() {
+			$('#homeTabBtnClear').click(function() {
+				$('.success-message').remove();
+			});
+		});
+	/* 	document.addEventListener('DOMContentLoaded', (event) => { */
+		async function checkDuplicate(){
+		let mobilenum = document.getElementById("mobileNo");
+		let email = document.getElementById("emailId");
+		let empid = /*[[${employee.emp_id}]]*/'0'
+		let x = await fetch(contextPath+"/checkduplicates?mobileNumber="+mobilenum.value+"&personalEmail="+email.value+"&empid="+empid+"&type=0")
+		.then(response => response.json())  // Convert the fetched response to a blob
+		.then(response => {
+			const errorMessagemobile = document.getElementById("error-message7");
+			const errorMessageemail = document.getElementById("error-message5");
+			console.log('response '+response)
+		    if(response=="1"){
+		    	errorMessagemobile.textContent = "Mobile Number is already exists";
+		    	errorMessageemail.textContent =  "Email Id already exists";
+		    	errorMessagemobile.style.color = "red";
+		    	errorMessageemail.style.color = "red";
+				mobilenum.classList.add("error");
+				email.classList.add("error");
+			
+		    }else if(response=="2"){
+		    	errorMessagemobile.textContent = "Mobile Number already exists";
+		    	errorMessageemail.textContent = "";
+		    	errorMessagemobile.style.color = "red";
+				mobilenum.classList.add("error");
+				if(email.classList.contains("error"))
+				email.classList.remove("error");
+		    }else if(response=="3"){
+		    	errorMessageemail.textContent = "Email Id already exists";
+		    	
+		    	errorMessageemail.style.color = "red";
+				email.classList.add("error");
+				if(mobilenum.classList.contains("error") && (/^\d{10}$/.test(mobilenum.value)) ){
+				mobilenum.classList.remove("error");
+				errorMessagemobile.textContent = "";
+				}
+		    }else if(response=="0"){
+		    	console.log('error of the mobile and email ------------------ ')
+		    	//errorMessagemobile.textContent = "Mobile Number must contain only 10 Digit numbers.";
+		    	errorMessageemail.textContent = "";
+		    		if(email.classList.contains("error"))
+						email.classList.remove("error");
+		    		if(mobilenum.classList.contains("error") && (/^\d{10}$/.test(mobilenum.value))){
+						mobilenum.classList.remove("error");
+		    			errorMessagemobile.textContent = "";
+		    		}
+		    	}
+		
+		    });
+		
+		}
+	/* 	checkDuplicate();
+	 }); */
+	</script>
+
+	<!-- <script>
+		const employeeTypeSelect = document
+				.getElementById('employeeType-select');
+		const employeeRoleSelect = document
+				.getElementById('employeeRole-select');
+		const myForm = document.getElementById('myForm');
+
+		employeeTypeSelect.addEventListener('change', function() {
+			if (employeeTypeSelect.value === '') {
+				employeeTypeSelect
+						.setCustomValidity('Please select an employee type.'); // Set custom error message
+			} else {
+				employeeTypeSelect.setCustomValidity(''); // Clear custom error message
+			}
+		});
+
+		employeeRoleSelect.addEventListener('change', function() {
+			if (employeeRoleSelect.value === '') {
+				employeeRoleSelect
+						.setCustomValidity('Please select an employee role.'); // Set custom error message
+			} else {
+				employeeRoleSelect.setCustomValidity(''); // Clear custom error message
+			}
+		});
+
+		myForm.addEventListener('submit', function(event) {
+			if (!myForm.checkValidity()) {
+				event.preventDefault(); // Prevent form submission if validation fails
+			}
+		});
+	</script> -->
+
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+
+	<script th:inline="javascript">
+		var pastEmployeerList = /*[[${employee.pastEmployeer}]]*/'[]';
+		console.log(pastEmployeerList);
+	</script>
+
+	<script>
+		document
+				.addEventListener(
+						'DOMContentLoaded',
+						function() {
+							var passwordField = document
+									.getElementById('password');
+							var togglePassword = document
+									.getElementById('togglePassword');
+							togglePassword
+									.addEventListener(
+											'click',
+											function(e) {
+												// toggle the type attribute
+												var type = passwordField
+														.getAttribute('type') === 'password' ? 'text'
+														: 'password';
+												passwordField.setAttribute(
+														'type', type);
+
+												// reference to the <i> element
+												var icon = this.firstChild;
+
+												// toggle the eye icon
+												if (icon.classList
+														.contains('fa-eye-slash')) {
+													icon.classList
+															.remove('fa-eye-slash');
+													icon.classList
+															.add('fa-eye');
+												} else {
+													icon.classList
+															.remove('fa-eye');
+													icon.classList
+															.add('fa-eye-slash');
+												}
+											});
+
+						});
+	</script>
+
+</body>
+</html>

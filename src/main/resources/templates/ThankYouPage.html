@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Thank You!</title>
+<style>
+.div1 {
+	background-color: white;
+	font-family: Arial, sans-serif;
+	text-align: center;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	height: 100vh;
+	margin: 0;
+}
+
+.tick {
+	color: green;
+	font-size: 50px;
+}
+
+.thank-you {
+	color: black;
+	font-size: 24px;
+	font-weight: bold;
+	margin-top: 20px;
+}
+
+.contact-info {
+	color: black;
+	font-size: 16px;
+	margin-top: 20px;
+}
+</style>
+</head>
+<body>
+	<div class="d-flex justify-content-between">
+		<a th:href="@{/login_details}" class="logo d-flex "> <img
+			th:src="@{/assets/img/favicons.png}" alt="">
+		</a>
+
+	</div>
+	<div class="div1">
+		<div class="tick">&#10004;</div>
+		<div class="thank-you">Thanks for registering!</div>
+		<div class="contact-info">
+			We will contact you soon. For any queries or questions, please reach
+			us at <a href="mailto:info@indosakura.com">info@indosakura.com</a>.
+		</div>
+	</div>
+</body>
+</html>

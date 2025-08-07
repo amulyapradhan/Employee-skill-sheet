@@ -1,0 +1,1986 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org/">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script th:src="@{/assets/js/jquery-3.6.0.js}"></script>
+
+<title>Profile</title>
+<meta content="" name="description">
+<meta content="" name="keywords">
+
+<!-- Favicons -->
+<link th:href="@{/assets/img/favicons.png}" rel="icon">
+<link th:href="@{/assets/img/apple-touch-icon.png}"
+	rel="apple-touch-icon">
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.css">
+<!-- Google Fonts -->
+<link href="https://fonts.gstatic.com" rel="preconnect">
+<link
+	href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Nunito:300,300i,400,400i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i"
+	rel="stylesheet">
+
+<!-- Vendor CSS Files -->
+<link th:href="@{/assets/vendor/bootstrap/css/bootstrap.min.css}"
+	rel="stylesheet">
+<link th:href="@{/assets/vendor/bootstrap-icons/bootstrap-icons.css}"
+	rel="stylesheet">
+<link th:href="@{/assets/vendor/boxicons/css/boxicons.min.css}"
+	rel="stylesheet">
+<link th:href="@{/assets/vendor/quill/quill.snow.css}" rel="stylesheet">
+<link th:href="@{/assets/vendor/quill/quill.bubble.css}"
+	rel="stylesheet">
+<link th:href="@{/assets/vendor/remixicon/remixicon.css}"
+	rel="stylesheet">
+<link th:href="@{/assets/vendor/simple-datatables/style.css}"
+	rel="stylesheet">
+
+<!-- Template Main CSS File -->
+<link th:href="@{/assets/css/style.css}" rel="stylesheet">
+
+
+<style type="text/css">
+#mainDiv {
+	margin-left: 20px;
+	margin-top: 70px;
+	margin-right: 20px;
+}
+
+.ui-datepicker {
+	font-size: 12px;
+}
+
+.form-container {
+	display: flex;
+	align-items: flex-start;
+	justify-content: flex-end;
+}
+
+.form-group {
+	display: flex;
+	align-items: center;
+	margin-right: 10px;
+}
+
+.form-group select, .form-group button {
+	margin-left: 0px;
+	border-radius: 0px;
+}
+</style>
+
+
+</head>
+<body>
+	<header id="header" class="header fixed-top d-flex align-items-center">
+
+		<div class="d-flex align-items-center justify-content-between">
+			<a th:href="@{/login_details}" class="logo d-flex align-items-center">
+				<img th:src="@{/assets/img/favicons.png}" alt="">
+			</a>
+
+		</div>
+		<!-- End Logo -->
+
+		<nav class="header-nav ms-auto">
+			<ul class="d-flex align-items-center">
+
+				<li class="nav-item d-block d-lg-none"><a
+					class="nav-link nav-icon search-bar-toggle " href="#"> <i
+						class="bi bi-search"></i>
+				</a></li>
+				<!-- End Search Icon-->
+
+
+				<!-- End Notification Nav -->
+
+
+				<!-- End Messages Nav -->
+
+
+			</ul>
+			<!-- End Profile Dropdown Items -->
+			</li>
+			<!-- End Profile Nav -->
+
+
+		</nav>
+		<!-- End Icons Navigation -->
+
+	</header>
+
+	<main id="mainDiv" class="main">
+		<div class="col-md-12"
+			style="text-align: center; font-weight: bold; color: black;">
+			<h3>Basic Information</h3>
+		</div>
+
+		<form th:action="@{/add_Outemployee}" th:object="${outemployee}"
+			method="post" enctype="multipart/form-data" class="addEmployeeForm"
+			id="myForm">
+			<div class="pagetitle">
+				<div class="container">
+					<div class="row">
+						<div class="col-md-4 heads"></div>
+						<div class="col-md-4">
+							<div></div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="error-message" id="mobileNumberError"
+				style="color: red; overflow: hidden; resize: none;"></div>
+			<div>
+
+				<div th:if="${errorMessage}" class="error-message1"
+					style="color: red;">
+					<p th:text="${errorMessage}"></p>
+				</div>
+
+				<ul class="nav nav-pills mb-3" id="pills-tab" role="tablist"
+					style="float: right;">
+					<li class="nav-item" role="presentation">
+						<button class="nav-link active" id="pills-home-tab"
+							data-bs-toggle="pill" data-bs-target="#pills-home" type="button"
+							role="tab" aria-controls="pills-home" aria-selected="true">Basic</button>
+					</li>
+					<li class="nav-item" role="presentation">
+						<button class="nav-link" id="pills-profile-tab"
+							data-bs-toggle="pill" data-bs-target="#pills-profile"
+							type="button" role="tab" aria-controls="pills-profile"
+							aria-selected="false">Education/Employement</button>
+					</li>
+					<li class="nav-item" role="presentation">
+						<button class="nav-link" id="pills-contact-tab"
+							data-bs-toggle="pill" data-bs-target="#pills-contact"
+							type="button" role="tab" aria-controls="pills-contact"
+							aria-selected="false">Skills</button>
+					</li>
+				</ul>
+
+				<!--    <textarea class="error-message" id = "mobileNumberError" style="color: red;" ></textarea> -->
+
+				<div id="errorMessage2" style="color: red;"></div>
+				<div id="age-error" style="color: red;"></div>
+				<div class="tab-content pt-1" id="myTabContent">
+					<div class="tab-pane fade show active" id="pills-home"
+						role="tabpanel" aria-labelledby="home-tab">
+						<div class="card">
+							<div class="card-body">
+								<p class="row-p">
+									<label for="Education Details" class="col-sm-3 col-form-label">Personal
+										Information:</label>
+								</p>
+								<table class="basicDetailsTable">
+									<tbody>
+										<tr style="margin: 10px;">
+											<td>
+												<div class="row mb-3 rowFirstDiv  ">
+													<p class="row-p">
+														<label for="instituteName"
+															class="col-sm-3 col-form-label required text-nowrap ">Name:</label>
+													</p>
+												</div>
+											</td>
+											<td>
+												<div>
+													<p class="row-p">
+														<input type="text" id="instituteName" required="required"
+															class="required  requiredname"
+															th:field="*{employeeMaster.firstName}" maxlength="30"
+															onblur="multierror()" />
+													</p>
+												</div>
+
+											</td>
+
+											<td>
+												<div class="row mb-3 rowFirstDiv">
+													<p class="row-p">
+														<label for="instituteName"
+															class="col-sm-3 col-form-label text-nowrap required">Gender
+															:</label>
+													</p>
+												</div>
+
+											</td>
+											<td>
+												<div style="margin-bottom: 15px">
+													<p class="row-p">
+														<input type="radio" id="male" name="gender" value="male"
+															th:field="${outemployee.employeeMaster.gender}">
+														<label for="male">Male</label> <input type="radio"
+															id="gender " name="gender" required="required"
+															th:field="${outemployee.employeeMaster.gender}"
+															value="female"> <label for="female">Female</label>
+													</p>
+												</div>
+											</td>
+
+											<td>
+
+												<div class="row mb-3 rowFirstDiv">
+													<p class="row-p">
+														<label for="instituteName"
+															class="col-sm-3 col-form-label text-nowrap">Referred
+															By:</label>
+													</p>
+												</div>
+
+											</td>
+											<td>
+												<div>
+													<p class="row-p">
+														<input type="text" id="firstName" th:field="*{referredBy}"
+															maxlength="20 " class="name" onblur="multierror()" />
+													</p>
+												</div>
+											</td>
+
+
+											<td>
+												<div class="row mb-3 rowFirstDiv">
+													<p class="row-p">
+														<label for="instituteName"
+															class="col-sm-3 col-form-label text-nowrap required">Age
+															:</label>
+													</p>
+												</div>
+
+											</td>
+											<td>
+												<div class="rowFirstDiv">
+													<p class="row-p">
+														<input type="text" class="Age-validation"
+															required="required"
+															th:field="${outemployee.employeeMaster.age}"
+															maxlength="15" onblur="multierror()" />
+
+													</p>
+												</div>
+											</td>
+
+
+										</tr>
+										<tr>
+											<td>
+												<div class="row mb-3 rowFirstDiv">
+													<p class="row-p">
+														<label for="instituteName"
+															class="col-sm-2 col-form-label text-nowrap">Current
+															Location:</label>
+													</p>
+												</div>
+											</td>
+											<td>
+												<div>
+													<p class="row-p">
+														<input type="text" id="instituteName"
+															th:field="*{location}" maxlength="30" class="name"
+															onblur="multierror()" />
+													</p>
+												</div>
+
+											</td>
+
+											<td>
+												<div class="row mb-3 rowFirstDiv">
+													<p class="row-p">
+														<label for="instituteName"
+															class="col-sm-3 col-form-label required text-nowrap">Date
+															Of Birth :</label>
+													</p>
+												</div>
+
+											</td>
+											<td>
+												<p class="row-p">
+												<div>
+													<p class="row-p">
+														<input type="text" id="" style="width: 170px;"
+															class="dateo requiredatepicker-input"
+															placeholder="yyyy/mm/dd"
+															th:field="${outemployee.employeeMaster.dob}"
+															required="required" onblur="multierror()" maxlength="10"
+															readonly="readonly" /> <input type="date" class="datef"
+															onchange="" id="" style="width: 22px; border: none" />
+													</p>
+												</div>
+											</td>
+
+											<td>
+												<div class="row mb-3 rowFirstDiv">
+													<p class="row-p">
+														<label for="instituteName"
+															class="col-sm-3 col-form-label text-nowrap">Marital
+															Status:</label>
+													</p>
+												</div>
+
+											</td>
+											<td>
+												<div style="margin-bottom: 15px">
+													<p class="row-p">
+														<input type="radio" id="single" value="single"
+															th:field="${outemployee.employeeMaster.maritalStatus}"
+															maxlength="10"><label for="single">Single</label>
+														<input type="radio" value="married"
+															th:field="${outemployee.employeeMaster.maritalStatus}"
+															maxlength="10"><label for="single">Married</label>
+													</p>
+												</div>
+											</td>
+
+											<td>
+												<div class="row mb-3 rowFirstDiv">
+													<p class="row-p">
+														<label for="instituteName"
+															class="col-sm-3 col-form-label text-nowrap">No Of
+															Kids:</label>
+													</p>
+												</div>
+
+											</td>
+											<td>
+												<div class="rowFirstDiv">
+													<p class="row-p">
+														<input type="text" class="numbers-validation"
+															th:field="*{ageOfKids}" onblur="multierror()"
+															maxlength="15" />
+													</p>
+												</div>
+											</td>
+
+
+
+										</tr>
+
+										<tr>
+											<td>
+												<div class="row mb-3 rowFirstDiv">
+													<p class="row-p">
+														<label for="instituteName"
+															class="col-sm-2 col-form-label text-nowrap">Address
+															:</label>
+													</p>
+												</div>
+											</td>
+											<td>
+												<div>
+													<p class="row-p">
+														<input type="text" id="instituteName"
+															th:field="${outemployee.employeeMaster.address}"
+															maxlength="150" />
+													</p>
+												</div>
+
+											</td>
+
+											<td>
+												<div class="row mb-3 rowFirstDiv">
+													<p class="row-p">
+														<label for="instituteName"
+															class="col-sm-2 col-form-label text-nowrap">Available
+															From:</label>
+													</p>
+												</div>
+											</td>
+
+											<td>
+												<p class="row-p">
+												<div>
+													<p class="row-p">
+
+														<input type="text" placeholder="yyyy/mm/dd"
+															class="dateo datepicker-input-available"
+															style="width: 170px;"
+															th:field="${outemployee.employeeMaster.availableFrom}"
+															maxlength="10" onblur="multierror()" readonly="readonly" />
+														<input type="date" class="datef" onchange="" id=""
+															style="width: 22px; border: none" />
+
+
+													</p>
+												</div>
+											</td>
+
+
+
+											<td>
+												<div class="row mb-3 rowFirstDiv">
+													<p class="row-p">
+														<label for="instituteName"
+															class="col-sm-2 col-form-label text-nowrap">Nearest
+															Station:</label>
+													</p>
+												</div>
+											</td>
+											<td>
+												<div>
+													<p class="row-p">
+														<input type="text" id="instituteName"
+															th:field="${outemployee.employeeMaster.nearestStation}"
+															maxlength="30" class="station" onblur="multierror()" />
+													</p>
+												</div>
+
+											</td>
+
+
+											<td>
+												<div class="row mb-3 rowFirstDiv">
+													<p class="row-p">
+														<label for="instituteName"
+															class="col-sm-3 col-form-label text-nowrap">In
+															Japan :</label>
+													</p>
+												</div>
+
+											</td>
+											<td>
+												<div class="rowFirstDiv">
+													<p class="row-p">
+														<select id="instituteName" class="injapan"
+															style="width: 185px; height: 30px;"
+															th:field="${outemployee.employeeMaster.inJapan}"><option
+																value="2">Select In Japan</option>
+															<option value="1">Yes</option>
+															<option value="0">No</option></select>
+													</p>
+												</div>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+								<p class="row-p">
+									<label for="Education Details" class="col-sm-3 col-form-label ">Professional
+										Information:</label>
+								</p>
+								<table class="basicDetailsTable">
+									<tbody>
+										<tr>
+											<td>
+												<div class="row mb-3 rowFirstDiv">
+													<p class="row-p">
+														<label for="instituteName"
+															class="col-sm-3 col-form-label text-nowrap">Total
+															Experience:</label>
+													</p>
+												</div>
+
+											</td>
+											<td>
+												<div>
+													<p class="row-p">
+														<input type="text" id="instituteName" class="experience"
+															maxlength="15" onblur="multierror()" />
+
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3 rowFirstDiv">
+													<p class="row-p">
+														<label for="instituteName"
+															class="col-sm-3 col-form-label text-nowrap">Exp.
+															In Japan:</label>
+													</p>
+												</div>
+
+											</td>
+											<td>
+												<div>
+													<p class="row-p">
+														<input type="text" id="instituteName" class="experience"
+															th:field="*{experienceInJapan}" maxlength="20"
+															onblur="multierror()" />
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3 rowFirstDiv">
+													<p class="row-p">
+														<label for="instituteName"
+															class="col-sm-3 col-form-label text-nowrap">Education:</label>
+													</p>
+												</div>
+
+											</td>
+											<td>
+												<div>
+													<p class="row-p">
+														<input type="text" id="instituteName" class="employer"
+															th:field="${outemployee.employeeMaster.qualification}"
+															maxlength="30" onblur="multierror()" />
+
+													</p>
+												</div>
+											</td>
+
+											<td>
+												<div class="row mb-3 rowFirstDiv">
+													<p class="row-p">
+														<label for="instituteName"
+															class="col-sm-3 col-form-label required text-nowrap">Mobile
+															No:</label>
+													</p>
+												</div>
+
+											</td>
+											<td>
+												<div class="rowFirstDiv">
+													<p class="row-p">
+														<input type="text" required="required" id="mobileNumber"
+															th:field="${outemployee.employeeMaster.mobileNumber}"
+															onblur="multierror()" maxlength="10" />
+														<!--  <span id="mobileNumberError" style="color: red;"></span> -->
+													</p>
+												</div>
+											</td>
+
+										</tr>
+										<tr>
+											<td>
+												<div class="row mb-3 rowFirstDiv">
+
+													<p class="row-p">
+														<label for="instituteName"
+															class="col-sm-3 col-form-label text-nowrap">Preferred
+															Work Location:</label>
+													</p>
+
+												</div>
+											</td>
+											<td>
+												<div>
+													<p class="row-p">
+														<input type="text" id="instituteName" class="name"
+															th:field="*{prefWorkLocation}" maxlength="20"
+															onblur="multierror()" />
+													</p>
+												</div>
+
+											</td>
+
+											<td>
+												<div class="row mb-3 rowFirstDiv">
+													<p class="row-p">
+														<label for="instituteName"
+															class="col-sm-3 col-form-label text-nowrap">Specialization:</label>
+													</p>
+												</div>
+
+											</td>
+											<td>
+
+												<div>
+													<p class="row-p">
+														<input type="text" id="instituteName" class="employer"
+															th:field="*{specialization}" maxlength="50"
+															onblur="multierror()" />
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3 rowFirstDiv">
+													<p class="row-p">
+														<label for="instituteName"
+															class="col-sm-3 col-form-label required text-nowrap">Email
+															Id:</label>
+													</p>
+												</div>
+
+											</td>
+											<td>
+												<div>
+													<p class="row-p">
+														<input type="email" id="EmailId" required="required"
+															maxlength="50" th:field="*{personalEmail}"
+															onblur="multierror()" />
+
+													</p>
+												</div>
+											</td>
+
+
+											<td>
+												<div class="row mb-3 rowFirstDiv">
+													<p class="row-p">
+														<label for="instituteName"
+															class="col-sm-3 col-form-label text-nowrap">Skype
+															Id:</label>
+													</p>
+												</div>
+
+											</td>
+											<td>
+												<div class="row mb-3 rowFirstDiv">
+													<p class="row-p">
+														<input type="text" id="skypeId" onblur="multierror()"
+															th:field="*{skypeId}" maxlength="40" />
+													</p>
+												</div>
+											</td>
+
+										</tr>
+								</table>
+
+
+
+								<p class="row-p">
+									<label for="Education Details" class="col-sm-3 col-form-label"></label>
+								</p>
+								<table class="basicDetailsTable">
+									<tr>
+										<td>
+											<div class="row mb-3 rowFirstDiv">
+												<p class="row-p">
+													<label for="instituteName"
+														class="col-sm-3 col-form-label text-nowrap">Your
+														Current Employer:</label>
+												</p>
+											</div>
+
+										</td>
+										<td>
+											<div>
+												<p class="row-p">
+													<input type="text" id="instituteName"
+														class="alphabets-space-dot-number"
+														th:field="*{currentEmployerName}" maxlength="50"
+														onblur="multierror()" />
+
+												</p>
+											</div>
+										</td>
+										<td>
+											<div class="row mb-3 rowFirstDiv">
+												<p class="row-p">
+													<label for="instituteName"
+														class="col-sm-3 col-form-label text-nowrap">You
+														Likes in Current job :</label>
+												</p>
+											</div>
+
+										</td>
+										<td>
+											<div>
+												<p class="row-p">
+													<input type="text" id="instituteName" class="Aspiration"
+														th:field="*{likeInCurrentJob}" maxlength="50"
+														onblur="multierror()" />
+												</p>
+											</div>
+										</td>
+										<td>
+											<div class="row mb-3 rowFirstDiv">
+												<p class="row-p">
+													<label for="instituteName"
+														class="col-sm-3 col-form-label text-nowrap">ECTC(japan):</label>
+												</p>
+											</div>
+
+										</td>
+										<td>
+											<div class="row mb-3 rowFirstDiv">
+												<p class="row-p">
+													<input type="text" id="instituteName" class="experience"
+														th:field="*{expectedCtcInJapan}" maxlength="30"
+														onblur="multierror()" />
+												</p>
+											</div>
+										</td>
+
+									</tr>
+									<tr>
+										<td>
+											<div class="row mb-3 rowFirstDiv">
+												<p class="row-p">
+													<label for="instituteName"
+														class="col-sm-3 col-form-label text-nowrap">Your
+														Current Aspiration:</label>
+												</p>
+											</div>
+
+										</td>
+										<td>
+											<div>
+												<p class="row-p">
+													<input type="text" id="instituteName" class="Aspiration"
+														th:field="*{careerAspiration}" maxlength="50"
+														onblur="multierror()" />
+
+												</p>
+											</div>
+										</td>
+										<td>
+											<div class="row mb-3 rowFirstDiv">
+												<p class="row-p">
+													<label for="instituteName"
+														class="col-sm-3 col-form-label text-nowrap">Dislikes
+														in Current job :</label>
+												</p>
+											</div>
+
+										</td>
+										<td>
+											<div>
+												<p class="row-p">
+													<input type="text" id="instituteName" class="Aspiration"
+														th:field="*{dislikeInCurrentJob}" maxlength="50"
+														onblur="multierror()" />
+												</p>
+											</div>
+										</td>
+
+										<td>
+											<div class="row mb-3 rowFirstDiv">
+												<p class="row-p">
+													<label for="instituteName"
+														class="col-sm-3 col-form-label text-nowrap required">Nationality
+														:</label>
+												</p>
+											</div>
+
+										</td>
+										<td>
+											<div class="row mb-3 rowFirstDiv">
+												<p class="row-p">
+													<input type="text" id="instituteName" required="required"
+														class="nationality"
+														th:field="${outemployee.employeeMaster.nationality}"
+														maxlength="15" onblur="multierror()" />
+												</p>
+											</div>
+										</td>
+
+
+
+									</tr>
+									<tr>
+										<td>
+											<div class="row mb-3 rowFirstDiv">
+												<p class="row-p">
+													<label for="instituteName"
+														class="col-sm-3 col-form-label text-nowrap">Your
+														Notice Period:</label>
+												</p>
+											</div>
+
+										</td>
+										<td>
+											<div>
+												<p class="row-p">
+													<input type="text" id="instituteName" class="experience"
+														th:field="*{noticePeriod}" maxlength="10"
+														onblur="multierror()" />
+
+												</p>
+											</div>
+										</td>
+										<td>
+											<div class="row mb-3 rowFirstDiv">
+												<p class="row-p">
+													<label for="instituteName"
+														class="col-sm-3 col-form-label text-nowrap">Future
+														job Profile :</label>
+												</p>
+											</div>
+
+										</td>
+										<td>
+											<div>
+												<p class="row-p">
+													<input type="text" id="instituteName" class="Aspiration"
+														th:field="*{futureJobProfile}" maxlength="50"
+														onblur="multierror()" />
+												</p>
+											</div>
+										</td>
+										<td>
+											<div class="row mb-3 rowFirstDiv">
+												<p class="row-p">
+													<label for="instituteName"
+														class="col-sm-3 col-form-label text-nowrap">Choose
+														a Profile Picture :</label>
+												</p>
+											</div>
+
+										</td>
+										<td>
+											<div class="row mb-3 rowFirstDiv">
+												<p class="row-p" style="width: 200px;">
+													<input type="file" id="profilePic" name="profilePic"
+														accept="image/png, image/jpeg,image/jpg">
+												</p>
+											</div>
+										</td>
+
+									</tr>
+									<tr>
+										<td>
+											<div class="row mb-3 rowFirstDiv">
+												<p class="row-p">
+													<label for="instituteName"
+														class="col-sm-3 col-form-label text-nowrap">Current
+														Visa (if any):</label>
+												</p>
+											</div>
+
+										</td>
+										<td>
+											<div>
+												<p class="row-p">
+													<input type="text" id="instituteName" class="name"
+														th:field="${outemployee.employeeMaster.currentVisaStatus}"
+														maxlength="30" onblur="multierror()" />
+
+												</p>
+											</div>
+										</td>
+										<td>
+											<div class="row mb-3 rowFirstDiv">
+												<p class="row-p">
+													<label for="instituteName"
+														class="col-sm-3 col-form-label text-nowrap">Buyout
+														Option:</label>
+												</p>
+											</div>
+
+										</td>
+										<td>
+											<div>
+												<p class="row-p">
+													<input type="text" id="instituteName" class="name"
+														th:field="*{buyoutOption}" maxlength="3"
+														onblur="multierror()" />
+												</p>
+											</div>
+										</td>
+										<td>
+											<div class="row mb-3 rowFirstDiv">
+												<p class="row-p">
+													<label for="instituteName"
+														class="col-sm-3 col-form-label text-nowrap text-nowrap">Valid
+														From:</label>
+												</p>
+											</div>
+
+										</td>
+										<td>
+											<div class="row mb-3 rowFirstDiv">
+												<p class="row-p">
+
+													<input type="text" placeholder="yyyy/mm/dd" id="validFrom"
+														class="dateo datepicker-input" onclick=""
+														onblur="multierror()"
+														th:field="${outemployee.employeeMaster.visaValidFrom}"
+														maxlength="10" style="width: 170px;" readonly="readonly" />
+													<input type="date" class="datef" id=""
+														style="width: 22px; border: none" />
+												</p>
+											</div>
+										</td>
+
+									</tr>
+
+									<tr>
+										<td>
+											<div class="row mb-3 rowFirstDiv">
+												<p class="row-p">
+													<label for="instituteName"
+														class="col-sm-3 col-form-label text-nowrap">Current
+														CTC(Japan):</label>
+												</p>
+											</div>
+
+										</td>
+										<td>
+											<div>
+												<p class="row-p">
+													<input type="text" id="instituteName" class="experience"
+														th:field="*{currentCtcInJapan}" maxlength="30"
+														onblur="multierror()" />
+
+												</p>
+											</div>
+										</td>
+										<td>
+											<div class="row mb-3 rowFirstDiv">
+												<p class="row-p">
+													<label for="instituteName"
+														class="col-sm-3 col-form-label text-nowrap">Visa
+														Type :</label>
+												</p>
+											</div>
+
+										</td>
+										<td>
+											<div>
+												<p class="row-p">
+													<input type="text" id="instituteName" class="type"
+														th:field="${outemployee.employeeMaster.visaType}"
+														maxlength="15" onblur="multierror()" />
+												</p>
+											</div>
+										</td>
+										<td>
+											<div class="row mb-3 rowFirstDiv">
+												<p class="row-p">
+													<label for="instituteName"
+														class="col-sm-3 col-form-label text-nowrap">Valid
+														Upto:</label>
+												</p>
+											</div>
+
+										</td>
+										<td>
+											<div class="row mb-3 rowFirstDiv">
+												<p class="row-p">
+													<!-- <input type="date" class="dobField" id="validTo" th:field="${outemployee.employeeMaster.visaValidTo}" /> -->
+													<input type="text" placeholder="yyyy/mm/dd" id="validTo"
+														class="dateo datepicker-input" onblur="multierror()"
+														th:field="${outemployee.employeeMaster.visaValidTo}"
+														maxlength="10" style="width: 170px;" readonly="readonly" />
+													<input type="date" class="datef" onchange="validatevisa()"
+														id="" style="width: 22px; border: none" />
+												</p>
+											</div>
+										</td>
+
+									</tr>
+
+									<tr>
+										<td>
+											<div class="row mb-3 rowFirstDiv">
+												<p class="row-p">
+													<label for="instituteName"
+														class="col-sm-3 col-form-label text-nowrap">Current
+														CTC (india):</label>
+												</p>
+											</div>
+
+										</td>
+										<td>
+											<div>
+												<p class="row-p">
+													<input type="text" id="instituteName" class="experience"
+														th:field="*{currentCtcInIndia}" maxlength="30"
+														onblur="multierror()" />
+
+												</p>
+											</div>
+										</td>
+										<td>
+											<div class="row mb-3 rowFirstDiv">
+												<p class="row-p">
+													<label for="instituteName"
+														class="col-sm-3 col-form-label text-nowrap">ECTC(india)
+														:</label>
+												</p>
+											</div>
+
+										</td>
+										<td>
+											<div>
+												<p class="row-p">
+													<input type="text" class="experience" id="instituteName"
+														onblur="multierror()" th:field="*{expectedCtcInIndia}"
+														maxlength="30" />
+												</p>
+											</div>
+										</td>
+										<td>
+											<div class="row mb-3 rowFirstDiv">
+												<p class="row-p">
+													<label for="instituteName"
+														class="col-sm-3 col-form-label text-nowrap">Offer
+														in Hand:</label>
+												</p>
+											</div>
+
+										</td>
+										<td>
+											<div class="row mb-3 rowFirstDiv">
+												<p class="row-p">
+													<input type="text" id="instituteName" class="Aspiration"
+														th:field="*{offersInHand}" maxlength="3"
+														onblur="multierror()" />
+												</p>
+											</div>
+										</td>
+
+									</tr>
+									</tbody>
+
+
+								</table>
+								<div>
+
+
+									<button type="button" class="btn btn-primary"
+										style="background-color: #062d73; border: double; width: 50px;"
+										id="btn-homeTabNext">&raquo;</button>
+
+									<button type="button"
+										style="background-color: #808080; border: double; float: right; display: flex;"
+										class="btn btn-secondary" id="homeTabBtnClear">
+										<span style="margin-right: 8px;">Clear</span> <i
+											class="bi bi-x-square"></i>
+									</button>
+								</div>
+							</div>
+
+
+						</div>
+					</div>
+
+					<div class="tab-pane fade" id="pills-profile" role="tabpanel"
+						aria-labelledby="profile-tab">
+						<div class="card">
+							<div class="card-body">
+								<p class="row-p">
+									<label for="Education Details" class="col-sm-3 col-form-label">Educational
+										Details :</label>
+								</p>
+								<table class="employmentTables outereducationTable">
+									<tbody>
+										<tr
+											th:each="workHistory, workStatus : ${outemployee.workHistoryMaster}">
+
+											<td style="width: 30px;"><label for="bulletLabel"
+												class="col-form-label"
+												style="font-size: 15px; color: #062d73; text-align: center; width: 30px;">
+											</label></td>
+											<td>
+												<div class="row mb-3 rowFirstDiv">
+													<p class="row-p">
+
+														<label for="postal" class="col-sm-3 col-form-label">Name
+															of Institute</label>
+													</p>
+													<p class="row-p">
+
+														<input type="text" class="employer"
+															th:field="*{workHistoryMaster[__${workStatus.index}__].instituteName}"
+															maxlength="50" onblur="multierror()" />
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="postal" class="col-sm-3 col-form-label">Degree</label>
+													</p>
+													<p class="row-p">
+														<input type="text" id="degree" class="employer"
+															th:field="*{workHistoryMaster[__${workStatus.index}__].degree}"
+															maxlength="40" onblur="multierror()" />
+
+													</p>
+												</div>
+
+											</td>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="postal" class="col-sm-3 col-form-label">Major</label>
+													</p>
+													<p class="row-p">
+														<input type="text" id="major" name="major"
+															class="employer"
+															th:field="*{workHistoryMaster[__${workStatus.index}__].major}"
+															maxlength="30" onblur="multierror()" />
+													</p>
+												</div>
+
+											</td>
+
+
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="postal"
+															class="col-sm-3 col-form-label text-nowrap"
+															style="margin-right: 100px">Year of passing</label>
+													</p>
+													<p class="row-p">
+														<input type="text" placeholder="yyyy/mm/dd"
+															class="dateo datepicker-input"
+															th:field="*{workHistoryMaster[__${workStatus.index}__].yearOfPassing}"
+															onblur="multierror()" style="width: 170px;"
+															readonly="readonly" /> <input type="date" class="datef"
+															onchange="" id="" style="width: 22px; border: none" />
+													</p>
+
+												</div>
+											</td>
+											<td>
+												<div>
+													<button type="button"
+														class="btn btn-primary addBtn btn-list-add"
+														style="background-color: #062d73; border: double; float: right;"
+														id="btn-addEducationRow">
+														<i class="bi bi-plus-lg"></i>
+													</button>
+												</div>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+								<p class="row-p tableHeading">
+									<label for="Education Details" class="col-sm-3 col-form-label">
+										Language Skills </label> <label for="projectWorkExperience"
+										class="col-sm-3 col-form-label" style="color: firebrick;">
+										(0-NA、1-Beginner、2-Intermediate、3-Advanced) </label>
+								</p>
+								<table class="employmentTables outerlanguageSkillsTable">
+									<tbody>
+										<tr th:each="skill, skillStatus : ${outemployee.skillsMaster}">
+
+											<td style="width: 30px;"><label for="bulletLabel"
+												class="col-form-label"
+												style="font-size: 15px; color: #062d73; text-align: center; width: 30px;">
+											</label></td>
+											<td>
+												<div class="row mb-3 rowFirstDiv">
+													<p class="row-p">
+
+														<label for="postal"
+															class="col-sm-3 col-form-label text-nowrap">Language</label>
+													</p>
+													<p class="row-p">
+
+														<input type="text" id="" value="English" class="name"
+															placeholder="English"
+															th:field="*{skillsMaster[__${skillStatus.index}__].languageType}"
+															maxlength="30" onblur="multierror()" />
+
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="postal"
+															class="col-sm-3 col-form-label text-nowrap">Speaking</label>
+													</p>
+													<!-- <p class="row-p">
+														<input type="text" id=""
+															th:field="*{skillsMaster[__${skillStatus.index}__].speaking}" maxlength="1"/>
+													</p> -->
+
+													<p class="row-p">
+														<select class="speaking" name="selectedOption"
+															th:field="*{skillsMaster[__${skillStatus.index}__].speaking}"
+															style="width: 198px; height: 30px;">
+															<option value=5>Select speaking skills</option>
+															<option value=0>NA</option>
+															<option value=1>Beginner</option>
+															<option value=2>Intermediate</option>
+															<option value=3>Advanced</option>
+														</select>
+
+													</p>
+												</div>
+
+											</td>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="postal"
+															class="col-sm-3 col-form-label text-nowrap">Reading</label>
+													</p>
+
+
+													<p class="row-p">
+														<select class="reading" name="selectedOption"
+															th:field="*{skillsMaster[__${skillStatus.index}__].reading}"
+															style="width: 198px; height: 30px;">
+															<option value=5>Select reading skills</option>
+															<option value=0>NA</option>
+															<option value=1>Beginner</option>
+															<option value=2>Intermediate</option>
+															<option value=3>Advanced</option>
+														</select>
+
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="postal"
+															class="col-sm-3 col-form-label text-nowrap">Writing</label>
+													</p>
+
+													<p class="row-p">
+														<select class="writing" name="selectedOption"
+															th:field="*{skillsMaster[__${skillStatus.index}__].writing}"
+															style="width: 198px; height: 30px;">
+															<option value=5>Select writing skills</option>
+															<option value=0>NA</option>
+															<option value=1>Beginner</option>
+															<option value=2>Intermediate</option>
+															<option value=3>Advanced</option>
+														</select>
+
+													</p>
+
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="postal"
+															class="col-sm-3 col-form-label text-nowrap">Degree/Certification</label>
+													</p>
+													<p class="row-p">
+														<input type="text" id=""
+															class="alphabets-space-dot-number"
+															th:field="*{skillsMaster[__${skillStatus.index}__].degreeCertification}"
+															maxlength="15" onblur="multierror()" />
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="postal"
+															class="col-sm-3 col-form-label text-nowrap">Year
+															of passing</label>
+													</p>
+													<p class="row-p">
+														<!-- <input type="date" class="dobField" id="yearOfPassing"
+															th:field="*{skillsMaster[__${skillStatus.index}__].yearOfpassing}" /> -->
+
+														<input type="text" placeholder="yyyy/mm/dd"
+															class="dateo datepicker-input"
+															th:field="*{skillsMaster[__${skillStatus.index}__].yearOfpassing}"
+															onblur="multierror()" style="width: 170px;"
+															readonly="readonly" /> <input type="date" class="datef"
+															onchange="" id="" style="width: 22px; border: none" />
+													</p>
+												</div>
+											</td>
+
+											<td>
+												<div>
+													<button type="button"
+														class="btn btn-primary addBtn btn-list-add"
+														style="background-color: #062d73; border: double; float: right;"
+														id="btn-addLanguageSkillsRow">
+														<i class="bi bi-plus-lg"></i>
+													</button>
+												</div>
+											</td>
+										</tr>
+
+									</tbody>
+								</table>
+								<p class="row-p tableHeading">
+									<label for="Education Details" class="col-sm-3 col-form-label">
+										Technicals Skills </label> <label for="projectWorkExperience"
+										class="col-sm-3 col-form-label" style="color: firebrick;">
+										(0-No Work Exp.、1-Beginner、2-Intermediate、3-Advanced) </label>
+								</p>
+								<table class="employmentTables outerSkills">
+									<tbody>
+										<tr th:each="skill, skillStatus : ${outemployee.skillsMaster}">
+
+											<td style="width: 30px;"><label for="bulletLabel"
+												class="col-form-label"
+												style="font-size: 15px; color: #062d73; text-align: center; width: 30px;">
+											</label></td>
+											<td>
+												<div class="row mb-3 rowFirstDiv">
+													<p class="row-p">
+														<label for="postal"
+															class="col-sm-3 col-form-label text-nowrap">Type</label>
+													</p>
+													<p class="row-p">
+														<select id="writing" name="type"
+															style="width: 198px; height: 30px;"
+															th:field="*{skillsMaster[__${skillStatus.index}__].techType}">
+															<option value="">Select Technical Type</option>
+															<option value="Programming Language">Programming
+																Language</option>
+															<option value="Operating System">Operating
+																System</option>
+															<option value="Framework">Framework</option>
+															<option value="Server">Server</option>
+															<option value="Database">Database</option>
+															<option value="Web Services">Web Services</option>
+															<option value="IDE">IDE</option>
+															<option value="Management Tools">Management
+																Tools</option>
+															<option value="Designing Tools">Designing Tools</option>
+															<option value="Others">Others</option>
+														</select>
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="postal"
+															class="col-sm-3 col-form-label text-nowrap">Skill
+															Name</label>
+													</p>
+													<p class="row-p">
+														<input type="text" id="skillsName" class="employer"
+															th:field="*{skillsMaster[__${skillStatus.index}__].techSkillName}"
+															maxlength="20" onblur="multierror()" />
+													</p>
+												</div>
+
+											</td>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="postal"
+															class="col-sm-3 col-form-label text-nowrap">Level</label>
+													</p>
+													<p class="row-p">
+														<select id="selectOption" name="selectedOption"
+															th:field="*{skillsMaster[__${skillStatus.index}__].techLevel}"
+															style="width: 198px; height: 30px;">
+															<option value="">Select level</option>
+															<option value="1">No Work Exp</option>
+															<option value="2">Begineer</option>
+															<option value="3">Intermediate</option>
+															<option value="4">Advanced</option>
+														</select>
+
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="postal"
+															class="col-sm-3 col-form-label text-nowrap">Experience</label>
+													</p>
+													<p class="row-p">
+														<input type="text" id="techExperienece" class="experience"
+															th:field="*{skillsMaster[__${skillStatus.index}__].techExperienece}"
+															maxlength="15" onblur="multierror()" />
+
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="postal"
+															class="col-sm-3 col-form-label text-nowrap">Degree/Certification</label>
+													</p>
+													<p class="row-p">
+														<input type="text" id="techDegree"
+															class="alphabets-space-dot-number"
+															th:field="*{skillsMaster[__${skillStatus.index}__].techDegree}"
+															maxlength="15" onblur="multierror()" />
+													</p>
+												</div>
+											</td>
+
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="postal"
+															class="col-sm-3 col-form-label text-nowrap">Year
+															Of Passing</label>
+													</p>
+													<p class="row-p">
+														<!-- <input type="date" class="dobField" id="yearOfPassing"
+															th:field="*{skillsMaster[__${skillStatus.index}__].techYearOfpassing}" /> -->
+
+														<input type="text" placeholder="yyyy/mm/dd"
+															class="dateo  dobField datepicker-input"
+															th:field="*{skillsMaster[__${skillStatus.index}__].techYearOfpassing}"
+															onblur="multierror()" style="width: 170px;"
+															readonly="readonly" /> <input type="date" class="datef"
+															onchange="" id="" style="width: 22px; border: none" />
+													</p>
+												</div>
+											</td>
+
+											<td>
+												<div>
+													<button type="button"
+														class="btn btn-primary addBtn btn-list-add"
+														style="background-color: #062d73; border: double; float: right;"
+														id="btn-addSkills">
+														<i class="bi bi-plus-lg"></i>
+													</button>
+												</div>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+
+
+								<p class="row-p tableHeading">
+									<label for="Education Details"
+										class="col-sm-3 col-form-label text-nowrap">Employment
+										History:</label> <label for="currentExperience"
+										class="col-sm-3 col-form-label"
+										style="position: absolute; right: 230px;">Total years
+										of experience :</label> <input type="text" id="totalExperience"
+										th:field="${outemployee.employeeMaster.current_experience}"
+										maxlength="50" readonly="readonly" placeholder="Auto Count"
+										style="position: absolute; right: 20px;" />
+								</p>
+
+
+
+
+								<table class="employmentTables outerpastEmployerTable">
+									<tbody>
+										<tr
+											th:each="workHistory, workStatus : ${outemployee.workHistoryMaster}">
+
+											<td style="width: 30px;"><label for="bulletLabel"
+												class="col-form-label"
+												style="font-size: 15px; color: #062d73; text-align: center; width: 30px;">
+											</label></td>
+
+											<td>
+												<div class="row mb-3 rowFirstDiv">
+													<p class="row-p">
+
+														<label for="postal"
+															class="col-sm-3 col-form-label text-nowrap">Company
+															Name</label>
+													</p>
+													<p class="row-p">
+
+														<input type="text" id="postal"
+															class="alphabets-space-dot-number"
+															th:field="*{workHistoryMaster[__${workStatus.index}__].pastCompanyName}"
+															maxlength="50" onblur="multierror()" />
+													</p>
+												</div>
+
+											</td>
+											<td>
+												<div class="row mb-3 ">
+													<p class="row-p">
+														<label for="postal"
+															class="col-sm-3 col-form-label text-nowrap">Department</label>
+													</p>
+													<p class="row-p">
+														<input type="text" id="postal" class="name"
+															th:field="*{workHistoryMaster[__${workStatus.index}__].pastDepartment}"
+															maxlength="20" onblur="multierror()" />
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="postal"
+															class="col-sm-3 col-form-label text-nowrap">Designation</label>
+													</p>
+													<p class="row-p">
+														<input type="text" id="postal"
+															class="alphabets-space-dot-number"
+															th:field="*{workHistoryMaster[__${workStatus.index}__].pastDesignation}"
+															maxlength="25" onblur="multierror()" />
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="postal"
+															class="col-sm-3 col-form-label text-nowrap">Date
+															of Joining</label>
+													</p>
+													<p class="row-p">
+														<!-- <input type="date"  class="pastDateOfJoining"
+															th:field="*{workHistoryMaster[__${workStatus.index}__].pastDateOfJoining}" /> -->
+
+														<input type="text" placeholder="yyyy/mm/dd"
+															class="dateo  pastDateOfJoining datepicker-input"
+															id="pastDateOfJoining"
+															th:field="*{workHistoryMaster[__${workStatus.index}__].pastDateOfJoining}"
+															onchange="updateTotalExperience()"
+															onclick="validatePastReleaseDate()" onblur="multierror()"
+															style="width: 170px;" readonly="readonly" /> <input
+															type="date" class="datef" onchange="" id=""
+															style="width: 22px; border: none" />
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="postal"
+															class="col-sm-3 col-form-label text-nowrap">Release
+															Date</label>
+													</p>
+													<p class="row-p">
+														<!-- <input type="date"  class="pastReleaseDate"
+															th:field="*{workHistoryMaster[__${workStatus.index}__].pastReleaseDate}"/> -->
+
+														<input type="text" placeholder="yyyy/mm/dd"
+															class="dateo  pastReleaseDate datepicker-input"
+															id="pastReleaseDate"
+															th:field="*{workHistoryMaster[__${workStatus.index}__].pastReleaseDate}"
+															onchange="updateTotalExperience()"
+															onclick="validatePastReleaseDate()" onblur="multierror()"
+															style="width: 170px;" readonly="readonly" /> <input
+															type="date" class="datef" onchange="" id=""
+															style="width: 22px; border: none" />
+													</p>
+												</div>
+											</td>
+											<td>
+												<div>
+													<button type="button"
+														class="btn btn-primary addBtn btn-list-add"
+														style="background-color: #062d73; border: double; float: right;"
+														id="btn-addPastEmplyerRow">
+														<i class="bi bi-plus-lg"></i>
+													</button>
+												</div>
+											</td>
+										</tr>
+
+									</tbody>
+								</table>
+								<hr />
+								<div>
+									<button type="button" class="btn btn-primary"
+										style="background-color: #062d73; border: double; width: 50px;"
+										id="btn-employmentTabprev">&laquo;</button>
+
+									<button type="button" class="btn btn-primary"
+										style="background-color: #062d73; border: double; width: 50px"
+										id="btn-employmentTabNext">&raquo;</button>
+									<button type="button"
+										style="background-color: #808080; border: double; float: right;"
+										class="btn btn-secondary" id="employmentTabBtnClear">
+										<span style="margin-right: 8px;">Clear</span> <i
+											class="bi bi-x-square"></i>
+									</button>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="tab-pane fade" id="pills-contact" role="tabpanel"
+						aria-labelledby="contact-tab">
+						<div class="card">
+							<div class="card-body">
+								<p class="row-p">
+									<label for="Education Details"
+										class="col-sm-3 col-form-label text-nowrap">Profile
+										Summary:</label>
+								</p>
+
+
+								<p class="row-p">
+									<textarea id="profileSummaryArea" rows="4" cols="40"
+										class="textAreaField"
+										style="border-color: #062d73; width: 100%"
+										th:field="*{workHistoryMaster[0].profileSummery}"
+										maxlength="1000">
+									</textarea>
+								</p>
+
+
+								<p class="row-p tableHeading">
+									<label for="projectWorkExperience"
+										class="col-sm-3 col-form-label"> Project work
+										Experience </label> <label for="projectWorkExperience"
+										class="col-sm-3 col-form-label" style="color: firebrick;">
+										(Listed in order from the newest in Top) </label>
+								</p>
+
+								<table class=" employmentTables outerproject">
+									<tbody>
+										<tr
+											th:each="workHistory, workStatus : ${outemployee.workHistoryMaster}">
+
+											<td style="width: 30px;"><label for="bulletLabel"
+												class="col-form-label"
+												style="font-size: 15px; color: #062d73; text-align: center; width: 30px;">
+											</label></td>
+
+
+											<td>
+												<div class="row mb-3 rowFirstDiv">
+													<p class="row-p">
+
+														<label for="projectName"
+															class="col-sm-3 col-form-label text-nowrap">
+															Project Name </label>
+													</p>
+													<p class="row-p">
+
+														<input type="text" id=""
+															class="alphabets-space-dot-number projectName"
+															th:field="*{workHistoryMaster[__${workStatus.index}__].projectName}"
+															maxlength="50" onblur="multierror()">
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="clientName"
+															class="col-sm-3 col-form-label text-nowrap">Client
+															Name</label>
+													</p>
+													<p class="row-p">
+														<input type="text" id="" class="employer"
+															th:field="*{workHistoryMaster[__${workStatus.index}__].clientName}"
+															maxlength="50" onblur="multierror()" />
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3">
+													<div style="margin-left: 10px">
+														<p class="row-p">
+															<label for="domain"
+																class="col-sm-3 col-form-label text-nowrap">Industry/Domain</label>
+														</p>
+														<p class="row-p">
+															<input type="text" id="" class="name"
+																th:field="*{workHistoryMaster[__${workStatus.index}__].industry}"
+																maxlength="50" onblur="multierror()" />
+
+														</p>
+													</div>
+												</div>
+											</td>
+
+											<td>
+												<div class="row mb-3">
+
+													<p class="row-p">
+														<label for="timePeriod"
+															class="col-sm-3 col-form-label text-nowrap">Time
+															Period</label>
+													</p>
+													<p class="row-p">
+														<!-- <input type="date" class="dobField timePeriodFrom" id="timePeriodFrom"
+															th:field="*{workHistoryMaster[__${workStatus.index}__].projectTimeFrom}" /> -->
+
+														<input type="text" placeholder="yyyy/mm/dd"
+															class="dateo  timePeriodFrom datepicker-input"
+															th:field="*{workHistoryMaster[__${workStatus.index}__].projectTimeFrom}"
+															onclick="validateTimePeriod()" onblur="multierror()"
+															style="width: 170px;" readonly="readonly" /> <input
+															type="date" class="datef" onchange="" id=""
+															style="width: 22px; border: none" /> ~ <input
+															type="text" placeholder="yyyy/mm/dd"
+															class="dateo  timePeriodTo datepicker-input"
+															th:field="*{workHistoryMaster[__${workStatus.index}__].projectTimeTo}"
+															onclick="validateTimePeriod()" onblur="multierror()"
+															style="width: 170px;" readonly="readonly" /> <input
+															type="date" class="datef" onchange="" id=""
+															style="width: 22px; border: none" />
+
+
+														<!-- ~ <input type="date" class="dobField timePeriodTo" id="timePeriodTo"
+															th:field="*{workHistoryMaster[__${workStatus.index}__].projectTimeTo}" /> -->
+													</p>
+
+												</div>
+
+											</td>
+											<td>
+												<div>
+													<button type="button"
+														class="btn btn-primary addBtn btn-list-add"
+														style="background-color: #062d73; border: double; float: right;"
+														id="btn-addProjectWorkExpRow">
+														<i class="bi bi-plus-lg"></i>
+													</button>
+												</div>
+											</td>
+										</tr>
+										<tr
+											th:each="workHistory, workStatus : ${outemployee.workHistoryMaster}">
+											<td></td>
+											<td>
+												<div class="row mb-3 rowFirstDiv">
+													<p class="row-p">
+
+														<label for="projectRole"
+															class="col-sm-3 col-form-label text-nowrap">Role</label>
+													</p>
+													<p class="row-p">
+
+														<input type="text" id="role" class="name"
+															th:field="*{workHistoryMaster[__${workStatus.index}__].role}"
+															maxlength="50" onblur="multierror()" />
+
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+
+														<label for="noOfPeople"
+															class="col-sm-3 col-form-label text-nowrap">No.
+															of People</label>
+													</p>
+													<p class="row-p">
+														<input type="text" class="numbers-validation"
+															th:field="*{workHistoryMaster[__${workStatus.index}__].numberOfPeople}"
+															maxlength="10" onblur="multierror()" />
+
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3">
+
+													<p class="row-p">
+														<label for="workPlace"
+															class="col-sm-3 col-form-label text-nowrap">Work
+															Place</label>
+													</p>
+													<p class="row-p">
+														<select class="name selectField workLocation"
+															th:field="*{workHistoryMaster[__${workStatus.index}__].workPlace}"
+															onblur="multierror()">
+															<option value="">Select Work Location</option>
+															<option value="India">India</option>
+															<option value="Japan">Japan</option>
+														</select>
+														<!-- <input type="text" id="" class="name"
+															th:field="*{workHistoryMaster[__${workStatus.index}__].workPlace}"
+															maxlength="30" onblur="multierror()" /> -->
+
+													</p>
+												</div>
+
+											</td>
+											<td>
+												<div class="row mb-3">
+
+													<p class="row-p" style="margin-top: 35px;">
+														<label for="projectDetails"
+															class="col-sm-3 col-form-label text-nowrap">Project
+															Details</label>
+													</p>
+													<p class="row-p">
+														<textarea id="prjDescription" rows="2" cols="" class=""
+															style="height: 60px; width: 300px;"
+															th:field="*{workHistoryMaster[__${workStatus.index}__].projectDetail}"
+															maxlength="500"></textarea>
+
+
+													</p>
+												</div>
+
+											</td>
+											<td>
+												<div class="row mb-3">
+
+													<p class="row-p" style="margin-top: 35px;">
+														<label for="technicalDescri"
+															class="col-sm-3 col-form-label text-nowrap">Technical
+															Description</label>
+													</p>
+													<p class="row-p">
+														<textarea id="techDescription" rows="4" cols="50" class=""
+															style="height: 60px; width: 300px;"
+															th:field="*{workHistoryMaster[__${workStatus.index}__].technicalDescription}"
+															maxlength="500"></textarea>
+
+
+
+													</p>
+												</div>
+
+											</td>
+
+										</tr>
+
+									</tbody>
+								</table>
+								<div>
+									<button type="button" class="btn btn-success"
+										style="background-color: #006400; border: double;"
+										id="regBtnRegister">Submit</button>
+
+									<button type="button" class="btn btn-primary"
+										style="background-color: #062d73; border: double; width: 50px;"
+										id="btn-skillsTabprev">&laquo;</button>
+
+
+									<button type="button"
+										style="background-color: #808080; border: double; float: right; display: flex;"
+										class="btn btn-secondary" id="skillsTabBtnClear">
+										<span style="margin-right: 8px;">Clear</span> <i
+											class="bi bi-x-square"></i>
+									</button>
+								</div>
+
+							</div>
+						</div>
+					</div>
+
+				</div>
+
+				<p id="error-message">Please fill out all required fields before
+					submitting the form.</p>
+			</div>
+		</form>
+	</main>
+
+
+	<script>
+		function addRow() {
+			// Get the table body element
+			var tableBody = document.querySelector('table:last-of-type tbody');
+
+			// Create a new row element
+			var newRow = document.createElement('tr');
+
+			// Create the cells for the new row
+			var cells = '';
+
+			cells += '<td><div class="row mb-3"><p class="row-p"><label for="projectName" class="col-sm-3 col-form-label">Project Name</label></p><p class="row-p"><input type="text" id="projectName" /></p></div></td>';
+			cells += '<td><div class="row mb-3"><p class="row-p"><label for="clientName" class="col-sm-3 col-form-label">Client Name</label></p><p class="row-p"><input type="text" id="clientName" /></p></div></td>';
+			cells += '<td><div class="row mb-3"><p class="row-p"><label for="industry/Domain" class="col-sm-3 col-form-label">Industry/Domain</label></p><p class="row-p"><input type="text" id="industry/Domain" /></p></div></td>';
+			cells += '<td><div class="row mb-3"><p class="row-p"><label for="salesManager" class="col-sm-3 col-form-label">Sales Manager</label></p><p class="row-p"><input type="text" id="salesManager" /></p></div></td>';
+			cells += '<td><div style="margin-top: 16px;"><div class="form-group"><p class="row-p"><label for="timePeriod" class="col-sm-3 col-form-label">Time Period:</label></p><div class="row"><p class="col-md-6"><input type="text" class="form-control" id="startDate" placeholder="Start Date yyyy/mm"></p><p class="col-md-6"><input type="text" class="form-control" id="endDate" placeholder="End Date yyyy/mm"></p></div></div></div></td>';
+			cells += '<td style="vertical-align: top;"><div class="row mb-3"><p class="row-p"><label for="role" class="col-sm-3 col-form-label">Role</label></p><p class="row-p"><input type="text" id="role" /></p></div></td>';
+			cells += '<td style="vertical-align: top;"><div class="row mb-3"><p class="row-p"><label for="noOfPeople" class="col-sm-3 col-form-label">No.of People</label></p><p class="row-p"><input type="text" id="noOfPeople" /></p></div></td>';
+			cells += '<td style="vertical-align: top;"><div class="row mb-3" style="margin-top: 0px;"><p class="row-p"><label for="workPlace" class="col-sm-3 col-form-label">Work Place</label></p><p class="row-p"><input type="text" id="workPlace" /></p></div></td>';
+			cells += '<td><div><p class="row-p"><label for="noOfPeople" class="col-sm-3 col-form-label">Project details/technical Details</label></p><div><textarea placeholder="Enter Project details/technical Details" rows="3" style="width: 500px;"></textarea></div></div></td>';
+
+			newRow.innerHTML = cells;
+			tableBody.appendChild(newRow);
+		}
+	</script>
+
+	<script>
+
+		function formatDate() {
+			const dateInput = document.getElementById('dateInput');
+			const formattedDateDisplay = document.getElementById('dateOfBirth');
+			const selectedDate = new Date(dateInput.value);
+
+			if (!isNaN(selectedDate.getTime())) {
+				const formattedDate = selectedDate.getFullYear()
+						+ '/'
+						+ (selectedDate.getMonth() + 1).toString().padStart(2,
+								'0') + '/'
+						+ selectedDate.getDate().toString().padStart(2, '0');
+				formattedDateDisplay.value = formattedDate;
+				multierror()
+			}
+		}
+		
+		$(document).ready(function() {
+		    var failerMessageElement = $(".error-message1");
+		    function removeTextAfter5Seconds() {
+		    	failerMessageElement.text("");
+		    }
+
+		    setTimeout(removeTextAfter5Seconds, 5000);
+		  });
+	</script>
+
+	<script th:inline="javascript">
+		document.getElementById("male").setAttribute("checked", "checked");
+	    var contextPath = /*[[${#httpServletRequest.contextPath}]]*/ '/';
+
+		async function checkDuplicate(prop){
+			let mobilenum = document.getElementById("mobileNumber");
+			let email = document.getElementById("EmailId");
+			let empid = 0;
+			console.log('email '+email.value)
+			 let x = await fetch(contextPath+"/checkduplicates?mobileNumber="+mobilenum.value+"&personalEmail="+email.value+"&empid="+empid+"&type=1")
+			.then(response => response.json())  // Convert the fetched response to a blob
+			.then(response => {
+				const errorMessage = document.getElementById('mobileNumberError');
+				console.log('response '+response)
+				let flagx = 0
+				let flagy = 0
+			    if(response=="1"){
+			    	for(let k = 0;k<prop.length;k++){
+			    		if(prop[k].includes('Mobile Number is already exists'))
+			    			flagx = 1
+			    		if(prop[k].includes('Email Id already exists'))
+			    			flagy = 1
+			    	}
+			    	if(flagx == 0){
+			    		prop.push("Mobile Number is already exists");
+			    	}
+			    	if(flagy == 0){
+			    		prop.push("Email Id already exists");
+			    	}
+			    	errorMessage.style.color = "red";
+					mobilenum.classList.add("error-fields");
+					email.classList.add("error-fields");
+			    }else if(response=="2"){
+			    	console.log("AAAAAAAAAAAAAAAAAAAAA2")
+			    	for(let k = 0;k<prop.length;k++){
+			    		if(prop[k].includes('Mobile Number is already exists'))
+			    			flagx = 1
+			    	}
+			    	if(flagx == 0){
+			    		prop.push("Mobile Number is already exists");
+			    	}
+			    	errorMessage.style.color = "red";
+					mobilenum.classList.add("error-fields");
+					if(flagerroronsubmit == 0 && email.classList.contains("error-fields"))
+					email.classList.remove("error-fields");
+			    }else if(response=="3"){
+			    	console.log("AAAAAAAAAAAAAAAAAAAAA3")
+			    	for(let k = 0;k<prop.length;k++){
+			    		if(prop[k].includes('Email Id already exists'))
+			    			flagy = 1
+			    	}
+			    	if(flagy == 0){
+			    		prop.push("Email Id already exists");
+			    	}
+			    	errorMessage.style.color = "red";
+					email.classList.add("error-fields");
+					if(flagerroronsubmit == 0 && mobilenum.classList.contains("error-fields"))
+					mobilenum.classList.remove("error-fields");
+			    }else if(response=="0"){
+			    	if (flagerroronsubmit == 0) {
+			    		if(email.classList.contains("error-fields"))
+							email.classList.remove("error-fields");
+			    		if(mobilenum.classList.contains("error-fields"))
+							mobilenum.classList.remove("error-fields");
+			    	}
+			    }
+			    });
+			}
+	</script>
+
+	<script th:inline="javascript">
+		document.getElementById("single").setAttribute("checked", "checked");
+	</script>
+
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+
+
+	<script th:src="@{/assets/vendor/apexcharts/apexcharts.min.js}"></script>
+	<script th:src="@{/assets/vendor/bootstrap/js/bootstrap.bundle.min.js}"></script>
+	<script th:src="@{/assets/vendor/chart.js/chart.min.js}"></script>
+	<script th:src="@{/assets/vendor/echarts/echarts.min.js}"></script>
+	<script th:src="@{/assets/vendor/quill/quill.min.js}"></script>
+	<script
+		th:src="@{/assets/vendor/simple-datatables/simple-datatables.js}"></script>
+	<script th:src="@{/assets/vendor/tinymce/tinymce.min.js}"></script>
+	<script th:src="@{/assets/vendor/php-email-form/validate.js}"></script>
+	<script th:src="@{/assets/js/outerRegist.js}"></script>
+	<script th:src="@{/assets/js/main.js}"></script>
+
+
+</body>
+</html>

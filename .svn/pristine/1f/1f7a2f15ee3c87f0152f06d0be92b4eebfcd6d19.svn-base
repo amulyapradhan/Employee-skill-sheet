@@ -1,0 +1,114 @@
+
+const submitButton = document.getElementById("regBtnRegister");
+const form = document.getElementById("myForm");
+let x = 1
+$("#btn-addProjectWorkExpRow1").click(function() {
+	let clients1 = document.getElementById('client-list').value.split(/[,[\]]+/);
+	let clients=clients1.filter(item => item.trim() !== '');
+	console.log(clients)
+	var salesManagers1 = document.getElementById('salesmanager-list').value.split(/[,[\]]+/);
+    var salesManagers = salesManagers1.filter(item => item.trim() !== '');
+    console.log(salesManagers)
+    var salesManagersids1 = document.getElementById('sales-ids').value.split(/[,[\]]+/);
+    var salesManagersids = salesManagersids1.filter(item => item.trim() !== '');
+    console.log(salesManagersids)
+    var clientsids1 = document.getElementById('client-ids').value.split(/[,[\]]+/);
+    var clientsids = clientsids1.filter(item => item.trim() !== '');
+    console.log(clientsids)
+    
+	var newRowContent = `<tr><td><div class="row mb-4 rowFirstDiv"><p class="row-p"> <label for="bulletLabel" class="col-form-label " style=" font-size: 20px; color: firebrick;"> » </label> <label for="projectName" class="col-sm-3 col-form-label"> Project Name </label></p><p class="row-p"><input type="text" id="projectName-${x}" name="projectName"  onblur="projectNameCheck(${x})"}"></p></div></td><td><div class="row mb-3"><p class="row-p"><label for="clientName"class="col-sm-3 col-form-label">Client Name</label></p><p class="row-p"><select id="client-${x}" name="clientName" class = "check-${x}" disabled="disabled">`
+	newRowContent+=`<option value = "" >--Choose--</option>`
+	for (let i = 0; i < clients.length; i++) {
+		console.log(clients[i])
+		newRowContent+=`<option value = ${clientsids[i]} > ${clients[i]} </option>`		
+	}
+	newRowContent += `</select></p></div></td><td><div class="row mb-3"><label for="domain"class="col-sm-3 col-form-label">Industry/Domain</label></p><p class="row-p"><input type="text" name ="industry" id="" class="check-${x}" style="margin-left: 20px" disabled="disabled"/></p></div></td>'`;
+	newRowContent += `<td><div class="row mb-3"><p class="row-p"><label for="salesManager"class="col-sm-3 col-form-label">Sales Manager</label></p><p class="row-p"><select name="salesManagerId" id="select-selectSalesManager-${x}"class="selectField check-${x}" disabled="disabled"><option value="">Select Sales Manager</option>`
+	for (let i = 0; i < salesManagers.length; i++) {
+		console.log(salesManagers[i])
+		newRowContent+=`<option value = ${salesManagersids[i]} > ${salesManagers[i]} </option>`		
+	}
+	newRowContent+=`</select></p></div></td><td><div class="" style="margin-top: 15px;"><p class="row-p"><label for="timePeriod"class="col-sm-3 col-form-label">Time Period</label></p><p class="row-p"><input type="text" placeholder = "yyyy/mm/dd" class="dobField timePeriodFrom check-${x} datepicker-input" id="" name="projectTimeFrom" onchange="multierror()"  disabled="disabled"/> ~<input type="text" placeholder="yyyy/mm/dd" class="dobField timePeriodTo check-${x} datepicker-input" id="" name="projectTimeTo" onchange="multierror()" disabled="disabled"/></p></div></td><td><div><button type="button" class="btn btn-primary btn-prjExpdelete" style="background-color: #062d73; border: double;float: right;" id="btn-delete">delete</button></div></td></tr>`
+	newRowContent += `<tr><td><div class="row mb-3 rowFirstDiv"><p class="row-p"><label for="projectRole"class="col-sm-3 col-form-label">Role</label></p><p class="row-p"><input type="text" id="" name="role" class ="check-${x}"}" disabled="disabled"></p></div></td><td><div class="row mb-3"><p class="row-p"><label for="noOfPeople"class="col-sm-3 col-form-label">No. of People</label></p><p class="row-p"><input type="text" id="" name="numberOfPeople" class="check-${x}"}" disabled="disabled"></p></div></td><td><div class="row mb-3"><p class="row-p"><label for="workPlace"class="col-sm-3 col-form-label">Work Place</label></p><p class="row-p"><input type="text" id="" name="workPlace" class="check-${x}" disabled="disabled"></p></div></td><td><div class="row mb-3"><p class="row-p" style="margin-top: 35px;"><label for="projectDetails"class="col-sm-3 col-form-label">Project Details</label></p><p class="row-p"><textarea id="prjDescription" rows="2" cols="" class="check-${x}" style="height: 60px;width: 300px;" name="projectDetail" disabled="disabled"></textarea></p></div></td><td><div class="row mb-3"><p class="row-p" style="margin-top: 35px;"><label for="technicalDescri"class="col-sm-3 col-form-label ">TechnicalDescription</label></p><p class="row-p"><textarea id="techDescription" name="technicalDescription" rows="4" cols="50" class="check-${x}"style="height: 60px;width: 300px;" disabled="disabled"></textarea></p></div></td></tr>`
+	x++
+	$(".projectExpDetailsTable #newTable").append(newRowContent);
+	initializeDatepickersForNewRow()
+	
+	/*var selectList = document.getElementById('client-'+x);
+	for (var i = 0; i < clients; i++) {
+		console.log("option")
+		var option = document.createElement("option");
+		option.value = clients[i];
+		option.text =  clients[i];
+		selectList.appendChild(option);
+	}*/
+
+});
+
+
+function multierror() {
+	console.log("ON BLUR")
+	document.getElementById("errorBox").textContent = ''
+	let error = []
+	validateTimePeriod(error);
+	for (let k = 0; k < error.length; k++) {
+		let errorMessageElement = document.createElement('p');
+		errorMessageElement.textContent = error[k];
+		document.getElementById("errorBox").appendChild(errorMessageElement);
+	}
+	if (error.length != 0)
+		window.scrollTo(0, 0);
+}
+function initializeDatepickersForNewRow() {
+	$(".datepicker-input").datepicker({
+		dateFormat: "yy/mm/dd"
+	});
+}
+
+submitButton.addEventListener("click", function() {
+	multierror()
+	const errorMessages = document.querySelectorAll("#errorBox");
+	let hasErrors = false;
+
+	errorMessages.forEach(message => {
+		if (message.textContent != "") {
+			hasErrors = true;
+			window.scrollTo(0, 0);
+		}
+	});
+
+	if (!hasErrors) {
+		// If no errors, submit the form
+		form.submit();
+		/*console.log("WORKING")
+		document.addEventListener("DOMContentLoaded", function() {
+			if (document.getElementById('message').value != null && document.getElementById('message').value != '') {
+				let errorMessageElement = document.createElement('p');
+				errorMessageElement.textContent = document.getElementById('message').value;
+				document.getElementById("errorBox").appendChild(errorMessageElement);
+				window.scrollTo(0, 0);
+				setTimeout(function() { document.getElementById("errorBox").value = "" }, 6000)
+			}
+		});*/
+
+	}
+});
+
+function validateTimePeriod(prop) {
+	const timePeriodFromInput = document.getElementsByClassName("timePeriodFrom");
+	const timePeriodToInput = document.getElementsByClassName("timePeriodTo");
+	// const timePeriodFrom = timePeriodFromInput.value;
+	// const timePeriodTo = timePeriodFromInput.value;
+	for (let k = 0; k < timePeriodFromInput.length; k++) {
+		console.log("FROM " + timePeriodFromInput[k].value)
+		console.log("TO " + timePeriodToInput[k].value)
+		if (timePeriodFromInput[k].value != null && timePeriodToInput[k].value != null && new Date(timePeriodFromInput[k].value)
+			> new Date(timePeriodToInput[k].value)) {
+			console.log("ERROR")
+			prop.push("The 'From' date must be earlier than 'To' date . Please adjust your date range.");
+			break;
+
+		}
+	}
+
+}

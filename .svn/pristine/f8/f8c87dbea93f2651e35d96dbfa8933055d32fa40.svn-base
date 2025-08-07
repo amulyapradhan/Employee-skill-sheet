@@ -1,0 +1,185 @@
+//ADD[S]Gayatri_mobileNo_Validation
+
+function validateMobileNumber(prop) {
+	var mobileNumberInput = document.getElementById("mobileNumber");
+	var mobileNumber = mobileNumberInput.value;
+	console.log(mobileNumber)
+	// Basic validation: Check if the input is a valid mobile number (10 digits)
+	if (mobileNumberInput.value != null && mobileNumberInput.value != '' && !(/^\d{10}$/.test(mobileNumber))) {
+		prop.push('Invalid mobile number')
+
+	}
+}
+
+//ADD[E]Gayatri_mobileNo_Validation
+
+//ADD[S]Gayatri_Email_Validation
+function validateEmailId(prop) {
+	var EmailInput = document.getElementById("EmailId");
+	var emailId = EmailInput.value;
+	console.log(emailId)
+	if (EmailInput.value != null && EmailInput.value != '' && !(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailId))) {
+		prop.push('Invalid Email Id')
+
+	}
+}
+
+//ADD[E]Gayatri_Email_Validation
+
+
+//ADD[E]Gayatri_Validation
+const errorContainer = document.getElementById("mobileNumberError");
+const submitButton = document.getElementById("regBtnRegister");
+const form = document.getElementById("myForm");
+const timePeriodFromInput = document.getElementsByClassName("timePeriodFrom");
+
+const timePeriodToInput = document.getElementsByClassName("timePeriodTo");
+
+const pastDateOfJoiningInput = document.getElementsByClassName("pastDateOfJoining");
+const pastReleaseDateInput = document.getElementsByClassName("pastReleaseDate");
+const currentJoiningDateInput = document.getElementById("joiningDate");
+const currentReleaseDateInput = document.getElementById("releaseDate");
+const visafromInput = document.getElementById("validFrom");
+const visaToInput = document.getElementById("validTo");
+function multierror() {
+	document.getElementById("mobileNumberError").textContent = ''
+	let error = []
+	validateMobileNumber(error);
+	validateEmailId(error);
+	validateTimePeriod(error);
+	validatePastReleaseDate(error);
+	validateCurrentReleaseDate(error);
+	validatevisa(error);
+	for (let k = 0; k < error.length; k++) {
+		let errorMessageElement = document.createElement('p');
+		errorMessageElement.textContent = error[k];
+		document.getElementById("mobileNumberError").appendChild(errorMessageElement);
+	}
+
+}
+//ADD[S]Gayatri_to prevent form from sumitting when error occure
+form.addEventListener("submit", function(event) {
+	event.preventDefault(); // Prevent the form from submitting
+	let error = [];
+	validateMobileNumber(error);
+	validateEmailId(error);
+	validateTimePeriod(error);
+	validatePastReleaseDate(error);
+	validateCurrentReleaseDate(error);
+	validatevisa(error);
+
+	// Check if any error messages are present
+	const errorMessages = document.querySelectorAll("#mobileNumberError");
+	let hasErrors = false;
+
+	errorMessages.forEach(message => {
+		if (message.textContent !== "") {
+			hasErrors = true;
+		}
+	});
+
+	if (!hasErrors) {
+		// If no errors, submit the form
+		form.submit();
+	}
+});
+
+// ADD[E]Gayatri_to prevent form from sumitting when error occure
+for(let i = 0; i < timePeriodFromInput.length; i++) {
+	timePeriodFromInput[i].addEventListener("blur", function() {
+	multierror();
+});
+}
+for(let k = 0 ; k<timePeriodToInput.length;k++){
+
+timePeriodToInput[k].addEventListener("blur", function() {
+	multierror();
+
+});
+}
+for(let x = 0; x < pastDateOfJoiningInput.length; x++){
+pastDateOfJoiningInput[x].addEventListener("blur", function() {
+	multierror();
+});
+}
+
+for(let y = 0; y < pastReleaseDateInput.length; y++){
+pastReleaseDateInput[y].addEventListener("blur", function() {
+	multierror();
+});
+}
+
+currentJoiningDateInput.addEventListener("blur", function() {
+	multierror();
+});
+
+currentReleaseDateInput.addEventListener("blur", function() {
+	multierror();
+});
+
+visafromInput.addEventListener("blur", function() {
+	multierror();
+});
+
+visaToInput.addEventListener("blur", function() {
+	multierror();
+});
+
+
+
+function displayErrorMessage(message) {
+	let errorMessageElement = document.createElement('p');
+	errorMessageElement.textContent = message;
+	document.getElementById("mobileNumberError").appendChild(errorMessageElement);
+}
+
+function clearErrorMessage() {
+	errorContainer.textContent = "";
+}
+
+
+function validateTimePeriod(prop) {
+	
+	// const timePeriodFrom = timePeriodFromInput.value;
+	// const timePeriodTo = timePeriodFromInput.value;
+	for(let k = 0;k<timePeriodFromInput.length;k++){
+		console.log(timePeriodFromInput[k].value)
+	if (timePeriodFromInput[k].value != null && timePeriodToInput[k].value != null && new Date(timePeriodFromInput[k].value) 
+	> new Date(timePeriodToInput[k].value)) {
+		prop.push("The 'From' date must be earlier than 'To' date . Please adjust your date range.");
+		break;
+	}
+}
+}
+
+function validatePastReleaseDate(prop) {
+	//const pastDateOfJoining = new Date(pastDateOfJoiningInput.value);
+	//const pastReleaseDate = new Date(pastReleaseDateInput.value);
+    for(let j = 0;j<pastDateOfJoiningInput.length;j++){
+	if (pastDateOfJoiningInput[j].value != null && pastReleaseDateInput[j].value != null && new Date (pastDateOfJoiningInput[j].value) > new Date(pastReleaseDateInput[j].value)) {
+		prop.push("The 'Pastjoining' date must be earlier than 'pastRealease' date . Please adjust your date range.");
+		break;
+	}
+}
+}
+function validateCurrentReleaseDate(prop) {
+	const currentJoiningDate = new Date(currentJoiningDateInput.value);
+	const currentReleaseDate = new Date(currentReleaseDateInput.value);
+
+	if (currentReleaseDate <= currentJoiningDate) {
+		prop.push("The 'joining' date must be earlier than 'Realease' date . Please adjust your date range.");
+	}
+}
+
+
+function validatevisa(prop) {
+	const validFrom = new Date(visafromInput.value);
+	const validTo = new Date(visaToInput.value);
+
+	if (validFrom != null && validTo != null && validFrom > validTo) {
+		prop.push("The 'validfrom' date must be earlier than 'validto' date . Please adjust your date range.");
+
+	}
+}
+
+//ADD[E]Gayatri_Validation

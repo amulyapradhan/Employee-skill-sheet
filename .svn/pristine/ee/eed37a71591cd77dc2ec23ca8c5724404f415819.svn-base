@@ -1,0 +1,16 @@
+package com.indosakura.employeeskillsheet.service;
+
+import java.io.ByteArrayOutputStream;
+
+import org.springframework.stereotype.Service;
+
+import com.indosakura.employeeskillsheet.model.EmployeeMaster;
+
+@Service
+public interface WordResService {
+
+	public ByteArrayOutputStream generateWordReportWithTablesforNewFormat(String employeeId);
+
+	public ByteArrayOutputStream generateWordReportWithTablesForOuterEmpforNewFormat(EmployeeMaster e);
+
+}

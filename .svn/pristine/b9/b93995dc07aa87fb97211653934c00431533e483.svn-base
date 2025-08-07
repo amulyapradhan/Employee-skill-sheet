@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org/">
+<head>
+<script src="/assets/js/jquery-3.6.0.js"></script>
+<script
+	src="https://unpkg.com/paginationjs@2.6.0/dist/pagination.min.js"
+	crossorigin="anonymous">
+	console.log(true);
+</script>
+<script
+	src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+<title>Profile</title>
+<meta content="" name="description">
+<meta content="" name="keywords">
+
+<!-- Favicons -->
+<link href="/assets/img/favicons.png" rel="icon">
+<link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+<!-- Google Fonts -->
+<link href="https://fonts.gstatic.com" rel="preconnect">
+<link
+	href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Nunito:300,300i,400,400i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i"
+	rel="stylesheet">
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.css">
+
+
+<!-- Vendor CSS Files -->
+<link rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+<link href="/assets/vendor/bootstrap/css/bootstrap.min.css"
+	rel="stylesheet">
+<link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css"
+	rel="stylesheet">
+<link href="/assets/vendor/boxicons/css/boxicons.min.css"
+	rel="stylesheet">
+<link href="/assets/vendor/quill/quill.snow.css" rel="stylesheet">
+<link href="/assets/vendor/quill/quill.bubble.css" rel="stylesheet">
+<link href="/assets/vendor/remixicon/remixicon.css" rel="stylesheet">
+<link href="/assets/vendor/simple-datatables/style.css" rel="stylesheet">
+
+<!-- Template Main CSS File -->
+<link href="/assets/css/style.css" rel="stylesheet">
+<link href="/assets/css/pagination.css" rel="stylesheet">
+
+<style>
+.form-container {
+	display: flex;
+	align-items: flex-start;
+	justify-content: flex-end;
+}
+
+.form-group {
+	display: flex;
+	align-items: center;
+	margin-right: 10px;
+}
+
+.form-group select, .form-group button {
+	margin-left: 0px;
+	border-radius: 0px;
+}
+/* Adjust the size of the calendar */
+.ui-datepicker {
+	font-size: 12px;
+}
+</style>
+
+
+</head>
+<body>
+
+	<header id="header" class="header fixed-top d-flex align-items-center">
+
+		<div class="d-flex align-items-center justify-content-between">
+			<a href="/login_details" class="logo d-flex align-items-center">
+				<img src="/assets/img/favicons.png" alt="">
+			</a> <i class="bi bi-list toggle-sidebar-btn"></i>
+
+
+		</div>
+		<!-- End Logo -->
+
+		<nav class="header-nav ms-auto" id="main-nav">
+			<ul class="d-flex align-items-center">
+				<li class="nav-item d-block d-lg-none"><a
+					class="nav-link nav-icon search-bar-toggle " href="#"> <i
+						class="bi bi-search"></i>
+				</a></li>
+				<!-- End Search Icon-->
+
+
+				<!-- End Notification Nav -->
+
+
+				<!-- End Messages Nav -->
+
+				<li class="nav-item dropdown pe-3"><a
+					class="nav-link nav-profile d-flex align-items-center pe-0"
+					href="#" data-bs-toggle="dropdown"> <img
+						src="/assets/img/profile-img.jpg" alt="Profile"
+						class="rounded-circle">
+				</a> <!-- End Profile Iamge Icon -->
+
+					<ul
+						class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
+						<li class="dropdown-header">
+							<h6></h6>
+
+						</li>
+						<li>
+							<hr class="dropdown-divider">
+						</li>
+
+						<li>
+							<div class="dropdown-item d-flex align-items-center">
+								<i class="bi bi-person"></i> <span>My Profile</span>
+							</div>
+						</li>
+						<li>
+							<hr class="dropdown-divider">
+						</li>
+
+
+						<li>
+							<hr class="dropdown-divider">
+						</li>
+
+						<li><a class="dropdown-item d-flex align-items-center"
+							href="/login"> <i class="bi bi-box-arrow-right"></i> <span>Sign
+									Out</span>
+						</a></li>
+
+					</ul> <!-- End Profile Dropdown Items --></li>
+				<!-- End Profile Nav -->
+
+			</ul>
+		</nav>
+	</header>
+
+	<!-- ======= Sidebar ======= -->
+	<aside id="sidebar" class="sidebar">
+
+		<ul class="sidebar-nav" id="sidebar-nav">
+
+			<li class="nav-item"><a class="nav-link collapsed"
+				data-bs-target="#components-nav" data-bs-toggle="collapse" href="#">
+					<i class="bi bi-menu-button-wide"></i><span
+					class="nav-font-size">DashBord</span><i
+					class="bi bi-chevron-down ms-auto"></i>
+			</a>
+				<ul id="components-nav" class="nav-content collapse "
+					data-bs-parent="#sidebar-nav">
+					<li><a href="components-alerts.html" th:href="@{/salesSearch(id=${id})}">
+							<i class="bi bi-circle"></i><span>ISS Employee</span>
+					</a></li>
+					<li><a href="components-accordion.html"
+						th:href="@{/OuterEmpForSales(id=${id})}"> <i class="bi bi-circle"></i><span>Outer
+								Employee</span>
+					</a>
+				</ul></li>
+
+			<li class="nav-item"><a class="nav-link "
+				th:href="@{/addNewClient(id=${id})}"> <i class="bi bi-person-fill"></i> <span
+					class="nav-font-size">Add /Update Client</span>
+			</a></li>
+		</ul>
+
+	</aside>
+	<!-- End Sidebar-->
+
+	<main id="main" class="main">
+		<div class="col-md-12" style="text-align: center;">
+			<h3>Profile View</h3>
+			<!-- Example single danger button -->
+			<div class="form-container">
+				<form
+					th:action="@{/export/{employeeId}(employeeId=${employee.emp_id})}"
+					method="get">
+					<div class="form-group">
+						<select class="form-control form-select" id="exportType"
+							name="format">
+							<option value="excel">Excel</option>
+							<option value="pdf">PDF</option>
+						</select>
+						<button type="submit" class="btn btn-primary">Export</button>
+					</div>
+				</form>
+			</div>
+		</div>
+		<div class="error-message" id="errorBox"
+			style="color: red; overflow: hidden; resize: none;"
+			th:text='${message}'></div>
+		<div class="tab-content pt-1" id="myTabContent">
+			<form id="myForm"
+				th:action="@{/update_employeedetails/{empid}(empid=${employee.emp_id})}"
+				th:object="${employee}" method="post">
+
+				<div class="tab-pane fade show active" id="pills-home"
+					role="tabpanel" aria-labelledby="home-tab">
+					<input type="hidden" id="id" name="id" th:value="${id}" />
+					<div class="card">
+						<div class="card-body">
+							<div>
+								<div>
+									<div style="margin-bottom: 20px;">
+										<p class="row-p">
+											<label for="Education Details"
+												class="col-sm-3 col-form-label text-nowrap">Employee
+												:</label>
+										</p>
+
+
+										<table class="basicDetailsTable">
+											<tbody>
+												<tr style="margin: 10px;">
+													<td class="rowFirstTd">
+														<div>
+															<p class="row-p">
+																<label for="postal"
+																	class="col-sm-3 col-form-label text-nowrap">Name(Furigana)
+																	:</label>
+															</p>
+														</div>
+
+													</td>
+
+													<td>
+														<p class="row-p">
+															<input type="text" id="instituteName"
+																th:value="${employee.name}" disabled="disabled" />
+														</p>
+
+													</td>
+
+													<td>
+														<div style="margin-left: 15px;">
+															<p class="row-p">
+																<label for="postal"
+																	class="col-sm-3 col-form-label text-nowrap">Gender
+																	:</label>
+															</p>
+														</div>
+
+													</td>
+													<td>
+														<p class="row-p text-nowrap">
+															<input type="radio" id="gender" name="gender"
+																value="male" th:checked="${employee.gender == 'male'}"
+																checked disabled="disabled"> <label for="male">Male</label>
+															<input type="radio" id="gender" name="gender"
+																th:checked="${employee.gender == 'female'}"
+																value="female" disabled="disabled"> <label
+																for="female">Female</label>
+														</p>
+													</td>
+
+													<td>
+														<div style="margin-left: 15px;">
+															<p class="row-p">
+																<label for="instituteName"
+																	class="col-sm-3 col-form-label text-nowrap">Nationality
+																	:</label>
+															</p>
+														</div>
+
+													</td>
+													<td>
+														<p class="row-p">
+															<input type="text" id="instituteName"
+																style="width: 100px;" th:value="${employee.nationality}"
+																disabled="disabled" />
+														</p>
+													</td>
+
+													<td>
+														<div style="margin-left: 15px;">
+															<p class="row-p">
+																<label for="instituteName"
+																	class="col-sm-3 col-form-label text-nowrap">In
+																	Japan :</label>
+															</p>
+														</div>
+
+													</td>
+													<td>
+														<p class="row-p">
+															<input type="text" id="instituteName"
+																th:value="${employee.inJapan}" style="width: 130px;"
+																disabled="disabled" />
+														</p>
+													</td>
+
+
+													<td style="margin: 100px">
+														<div style="margin-left: 15px;">
+															<p class="row-p">
+																<label for="instituteName"
+																	class="col-sm-3 col-form-label text-nowrap">Address
+																	:</label>
+															</p>
+														</div>
+
+													</td>
+													<td>
+														<div
+															style="padding-right: 30px; padding-bottom: 20px; padding-top: 30px">
+
+															<p class="row-p">
+																<input type="text" id="instituteName"
+																	th:value="${employee.Address}" disabled="disabled" />
+															</p>
+														</div>
+													</td>
+
+
+												</tr>
+												<tr style="margin: 10px;">
+													<td class="rowFirstTd">
+														<div>
+															<p class="row-p">
+																<label for="instituteName"
+																	class="col-sm-3 col-form-label text-nowrap">Name
+																	:</label>
+															</p>
+														</div>
+													</td>
+													<td>
+														<p class="row-p">
+															<input type="text" id="instituteName"
+																th:value="${employee.name}" disabled="disabled" />
+														</p>
+
+													</td>
+
+													<td>
+														<div style="margin-left: 15px;">
+															<p class="row-p">
+																<label for="instituteName"
+																	class="col-sm-3 col-form-label text-nowrap">Age
+																	:</label>
+															</p>
+														</div>
+
+													</td>
+													<td>
+														<p class="row-p">
+															<input type="text" id="instituteName"
+																th:value="${employee.age}" style="width: 100px;"
+																disabled="disabled" />
+														</p>
+													</td>
+
+													<td>
+														<div style="margin-left: 15px;">
+															<p class="row-p">
+																<label for="instituteName"
+																	class="col-sm-3 col-form-label text-nowrap">Experience
+																	:</label>
+															</p>
+														</div>
+
+													</td>
+													<td>
+														<p class="row-p">
+															<input type="text" id="instituteName"
+																th:value="${employee.experience}" style="width: 100px;"
+																disabled="disabled" />
+														</p>
+													</td>
+
+													<td>
+														<div style="margin-left: 15px;">
+															<p class="row-p">
+																<label for="instituteName"
+																	class="col-sm-3 col-form-label text-nowrap">Available
+																	From :</label>
+															</p>
+														</div>
+
+													</td>
+													<td>
+														<p class="row-p">
+															<input type="text" class="dobField" id=""
+																style="width: 130px;" disabled="disabled"
+																th:value="${employee.availableFrom}" />
+														</p>
+													</td>
+
+													<td>
+														<div style="margin-left: 15px;">
+															<p class="row-p">
+																<label for="instituteName"
+																	class="col-sm-3 col-form-label text-nowrap">Nearest
+																	Station :</label>
+															</p>
+														</div>
+
+													</td>
+													<td
+														style="padding-right: 30px; padding-bottom: 30px; padding-top: 30px">
+														<div>
+
+															<p class="row-p">
+																<input type="text" id="instituteName"
+																	th:value="${employee.nearestStation}"
+																	disabled="disabled" />
+															</p>
+
+														</div>
+													</td>
+
+												</tr>
+
+
+											</tbody>
+										</table>
+
+
+
+
+									</div>
+									<p class="row-p">
+										<label for="Education Details" class="col-sm-3 col-form-label">Profile
+											Summary:</label>
+									</p>
+									<p class="row-p">
+										<textarea id="profileSummaryArea" rows="4"
+											class="textAreaField"
+											style="border-color: #062d73; width: 100%"
+											th:text="${employee.profileSummary}" disabled="disabled">
+									</textarea>
+									</p>
+
+									<p class="row-p">
+										<label for="Education Details" class="col-sm-3 col-form-label">Educational
+											Details :</label>
+									</p>
+									<table class="employmentTables educationTable">
+										<tbody>
+											<tr th:each="employee: ${employee.educationalDetails}">
+												<td>
+													<div class="row mb-3 rowFirstDiv">
+														<p class="row-p">
+															<label for="postal" class="col-sm-3 col-form-label">Name
+																of Institute</label>
+														</p>
+														<p class="row-p">
+															<input type="text" id="postal"
+																th:value="${employee.instituteName}" disabled="disabled" />
+														</p>
+													</div>
+												</td>
+												<td>
+													<div class="row mb-3 rowFirstDiv">
+														<p class="row-p">
+															<label for="postal" class="col-sm-3 col-form-label">Degree</label>
+														</p>
+														<p class="row-p">
+															<input type="text" id="postal"
+																th:value="${employee.degree}" disabled="disabled" />
+														</p>
+													</div>
+												</td>
+												<td>
+													<div class="row mb-3">
+														<p class="row-p">
+															<label for="postal" class="col-sm-3 col-form-label">Major</label>
+														</p>
+														<p class="row-p">
+															<input type="text" id="postal"
+																th:value="${employee.major}" disabled="disabled" />
+														</p>
+													</div>
+
+												</td>
+												<td>
+													<div class="row mb-3 rowFirstDiv ">
+														<p class="row-p">
+															<label for="postal" class="col-sm-3 col-form-label">Year
+																of passing</label>
+														</p>
+														<p class="row-p">
+															<input type="text" class="dobField"
+																th:value="${employee.yearOfPassing}" id="yearOfPassing"
+																disabled="disabled" />
+														</p>
+													</div>
+												</td>
+												<!-- <td>
+												<div>
+													<button type="button" class="btn btn-primary addBtn"
+														style="background-color: #062d73; border: double; float: right;"
+														id="btn-addEducationRow">Add</button>
+												</div>
+											</td> -->
+											</tr>
+										</tbody>
+									</table>
+
+									<div>
+										<p class="row-p tableHeading">
+											<label for="Education Details"
+												class="col-sm-3 col-form-label"> Language Skills </label> <label
+												for="projectWorkExperience" class="col-sm-3 col-form-label"
+												style="color: firebrick;">
+												(0-NA、1-Beginner、2-Intermediate、3-Advanced) </label>
+										</p>
+										<table class="employmentTables languageSkillsTable">
+											<tbody>
+												<tr th:each="employee: ${employee.languageSkills}">
+													<td>
+														<div class="row mb-3 rowFirstDiv">
+															<p class="row-p">
+																<label for="postal" class="col-sm-3 col-form-label">Language</label>
+															</p>
+															<p class="row-p">
+																<input type="text" id="" th:value="${employee.language}"
+																	disabled="disabled" />
+															</p>
+														</div>
+													</td>
+													<td>
+														<div class="row mb-3">
+															<p class="row-p">
+																<label for="postal" class="col-sm-3 col-form-label">Speaking</label>
+															</p>
+															<p class="row-p">
+																<input type="text" id="" th:value="${employee.speaking}"
+																	disabled="disabled" />
+															</p>
+														</div>
+
+													</td>
+													<td>
+														<div class="row mb-3">
+															<p class="row-p">
+																<label for="postal" class="col-sm-3 col-form-label">Reading</label>
+															</p>
+															<p class="row-p">
+																<input type="text" id="" th:value="${employee.reading}"
+																	disabled="disabled" />
+															</p>
+														</div>
+													</td>
+													<td>
+														<div class="row mb-3">
+															<p class="row-p">
+																<label for="postal" class="col-sm-3 col-form-label">Writing</label>
+															</p>
+															<p class="row-p">
+																<input type="text" id="" th:value="${employee.writing}"
+																	disabled="disabled" />
+															</p>
+														</div>
+													</td>
+													<td>
+														<div class="row mb-3">
+															<p class="row-p">
+																<label for="postal" class="col-sm-3 col-form-label">Degree/Certification</label>
+															</p>
+															<p class="row-p">
+																<input type="text" id="" th:value="${employee.cert}"
+																	disabled="disabled" />
+															</p>
+														</div>
+													</td>
+													<td>
+														<div class="row mb-3">
+															<p class="row-p">
+																<label for="postal" class="col-sm-3 col-form-label">Year
+																	of passing</label>
+															</p>
+															<p class="row-p">
+																<input type="text" class="dobField" id="yearOfPassing"
+																	th:value="${employee.yearOfPassing}"
+																	disabled="disabled" />
+															</p>
+														</div>
+													</td>
+												</tr>
+												<!-- <tr>
+												<td>
+													<div class="row mb-3 rowFirstDiv">
+														<p class="row-p">
+															<label for="postal" class="col-sm-3 col-form-label">Language</label>
+														</p>
+														<p class="row-p">
+															<input type="text" id="" value="Japanese"
+																disabled="disabled" />
+														</p>
+													</div>
+												</td>
+												<td>
+													<div class="row mb-3">
+														<p class="row-p">
+															<label for="postal" class="col-sm-3 col-form-label">Speaking</label>
+														</p>
+														<p class="row-p">
+															<input type="text" id="" disabled="disabled" />
+														</p>
+													</div>
+
+												</td>
+												<td>
+													<div class="row mb-3">
+														<p class="row-p">
+															<label for="postal" class="col-sm-3 col-form-label">Reading</label>
+														</p>
+														<p class="row-p">
+															<input type="text" id="" disabled="disabled" />
+														</p>
+													</div>
+												</td>
+												<td>
+													<div class="row mb-3">
+														<p class="row-p">
+															<label for="postal" class="col-sm-3 col-form-label">Writing</label>
+														</p>
+														<p class="row-p">
+															<input type="text" id="" disabled="disabled" />
+														</p>
+													</div>
+												</td>
+												<td>
+													<div class="row mb-3">
+														<p class="row-p">
+															<label for="postal" class="col-sm-3 col-form-label">Degree/Certification</label>
+														</p>
+														<p class="row-p">
+															<input type="text" id="" disabled="disabled" />
+														</p>
+													</div>
+												</td>
+												<td>
+													<div class="row mb-3">
+														<p class="row-p">
+															<label for="postal" class="col-sm-3 col-form-label">Year
+																of passing</label>
+														</p>
+														<p class="row-p">
+															<input type="date" class="dobField" id="yearOfPassing"
+																disabled="disabled" />
+														</p>
+													</div>
+												</td>
+											</tr> -->
+											</tbody>
+										</table>
+									</div>
+								</div>
+								<div>
+									<p class="row-p tableHeading">
+										<label for="Education Details" class="col-sm-3 col-form-label">
+											Technicals Skills </label> <label for="projectWorkExperience"
+											class="col-sm-3 col-form-label" style="color: firebrick;">
+											(0-No Work Exp.、1-Beginner、2-Intermediate、3-Advanced) </label>
+									</p>
+									<table class="employmentTables languageSkillsTable">
+										<tbody>
+											<tr th:each="employee: ${employee.technicalSkills}">
+												<td>
+													<div class="row mb-3 rowFirstDiv">
+														<p class="row-p">
+															<label for="postal" class="col-sm-3 col-form-label">Type</label>
+														</p>
+														<p class="row-p">
+															<input type="text" id="" disabled="disabled"
+																th:value="${employee.type}" />
+														</p>
+													</div>
+												</td>
+												<td>
+													<div class="row mb-3">
+														<p class="row-p">
+															<label for="postal" class="col-sm-3 col-form-label">Skill
+																Name</label>
+														</p>
+														<p class="row-p">
+															<input type="text" id="" disabled="disabled"
+																th:value="${employee.skillName}" />
+														</p>
+													</div>
+
+												</td>
+												<td>
+													<div class="row mb-3">
+														<p class="row-p">
+															<label for="postal" class="col-sm-3 col-form-label">Level</label>
+														</p>
+														<p class="row-p">
+															<input type="text" id="" disabled="disabled"
+																th:value="${employee.level}" />
+														</p>
+													</div>
+												</td>
+												<td>
+													<div class="row mb-3">
+														<p class="row-p">
+															<label for="postal" class="col-sm-3 col-form-label">Experience</label>
+														</p>
+														<p class="row-p">
+															<input type="text" id="" disabled="disabled"
+																th:value="${employee.experience}" />
+														</p>
+													</div>
+												</td>
+												<td>
+													<div class="row mb-3">
+														<p class="row-p">
+															<label for="postal" class="col-sm-3 col-form-label">Degree/Certification</label>
+														</p>
+														<p class="row-p">
+															<input type="text" id="" disabled="disabled"
+																th:value="${employee.cert}" />
+														</p>
+													</div>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+
+								</div>
+								<p class="row-p tableHeading" style="display: flex">
+
+									<label for="projectWorkExperience"
+										class="col-sm-3 col-form-label"> Project work
+										Experience </label> <label for="projectWorkExperience"
+										class="col-sm-3 col-form-label" style="color: firebrick;">
+										(Listed in order from the newest in Top) </label>
+
+
+									<button type="button" class="btn btn-primary addBtn"
+										style="background-color: #062d73; border: double; margin-left: auto;"
+										id="btn-addProjectWorkExpRow1">Add</button>
+
+								</p>
+
+								<table class="employmentTables projectExpDetailsTable">
+									<tbody id="newTable">
+									</tbody>
+									<tbody th:each="employee,emp: ${employee.projectViewExp}">
+
+										<tr class="projectExpRow">
+											<td>
+												<div class="row mb-3 rowFirstDiv">
+													<p class="row-p">
+														<label for="projectName" class="col-sm-3 col-form-label">
+															Project Name </label>
+													</p>
+													<p class="row-p">
+														<input type="hidden"
+															th:value="*{projectViewExp[__${emp.index}__].id}"
+															th:field="*{projectViewExp[__${emp.index}__].id}" />
+														<th:block
+															th:if="*{projectViewExp[__${emp.index}__].projectName} !=null">
+
+															<input type="text" id="projectName" disabled="disabled"
+																th:value="*{projectViewExp[__${emp.index}__].projectName}" />
+
+														</th:block>
+														<th:block
+															th:unless="*{projectViewExp[__${emp.index}__].projectName} !=null ">
+
+															<input type="text" id=""
+																th:field="*{projectViewExp[__${emp.index}__].projectName}"
+																onblur="projectNameCheck(0)" />
+
+														</th:block>
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="clientName" class="col-sm-3 col-form-label">Client
+															Name</label>
+													</p>
+													<p class="row-p">
+														<th:block
+															th:if="*{projectViewExp[__${emp.index}__].projectName} !=null">
+															<input type="text" id="clientName" disabled="disabled"
+																th:field="*{projectViewExp[__${emp.index}__].clientName}" />
+
+														</th:block>
+														<th:block
+															th:unless="*{projectViewExp[__${emp.index}__].projectName} !=null">
+
+															<select class="branch-select" id="clientName"
+																th:field="*{projectViewExp[__${emp.index}__].clientId}"
+																disabled="disabled">
+																<option value="">--Choose--</option>
+																<option th:each="client : ${clientdetails}"
+																	th:value="${client.id}" th:text="${client.name}"></option>
+															</select>
+														</th:block>
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="domain" class="col-sm-3 col-form-label">Industry/Domain</label>
+													</p>
+													<p class="row-p">
+														<th:block
+															th:if="*{projectViewExp[__${emp.index}__].industry} !=null">
+															<input type="text" id="" disabled="disabled"
+																th:value="*{projectViewExp[__${emp.index}__].industry}" />
+														</th:block>
+														<th:block
+															th:unless="*{projectViewExp[__${emp.index}__].industry} !=null">
+															<input type="text" id=""
+																th:field="*{projectViewExp[__${emp.index}__].industry}"
+																disabled="disabled" />
+														</th:block>
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="salesManager" class="col-sm-3 col-form-label">Sales
+															Manager</label>
+													</p>
+													<p class="row-p">
+														<th:block
+															th:if="*{projectViewExp[__${emp.index}__].projectName} !=null">
+															<input id="salesManager"
+																th:field="*{projectViewExp[__${emp.index}__].salesManager}"
+																disabled="disabled">
+														</th:block>
+														<th:block
+															th:unless="*{projectViewExp[__${emp.index}__].projectName} !=null">
+															<select class="branch-select" id="salesManager"
+																th:field="*{projectViewExp[__${emp.index}__].salesManagerId}"
+																disabled="disabled">
+																<option value="">--Choose--</option>
+																<option th:each="client : ${eligibleSalesManagers}"
+																	th:value="${client.id}" th:text="${client.name}"></option>
+															</select>
+														</th:block>
+
+
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="" style="margin-top: 15px;">
+													<p class="row-p">
+														<label for="timePeriod" class="col-sm-3 col-form-label">Time
+															Period</label>
+													</p>
+													<p class="row-p">
+
+														<th:block
+															th:if="*{projectViewExp[__${emp.index}__].startTimePeriodString} !=null">
+															<input type="text"
+																class="dobField timePeriodFrom datepicker-input"
+																disabled="disabled" placeholder="yyyy/mm/dd"
+																th:field="*{projectViewExp[__${emp.index}__].startTimePeriodString}"
+																onchange="multierror()" />
+														</th:block>
+														<th:block
+															th:unless="*{projectViewExp[__${emp.index}__].startTimePeriodString} !=null">
+															<input type="text"
+																class="dobField timePeriodFrom datepicker-input"
+																th:field="*{projectViewExp[__${emp.index}__].startTimePeriodString}"
+																disabled="disabled" placeholder="yyyy/mm/dd"
+																onchange="multierror()" />
+														</th:block>
+														<th:block
+															th:if="*{projectViewExp[__${emp.index}__].projectName} !=null">
+														~ <input type="text"
+																class="dobField timePeriodTo datepicker-input"
+																th:field="*{projectViewExp[__${emp.index}__].endTimePeriodString}"
+																placeholder="yyyy/mm/dd" onchange="multierror()" />
+														</th:block>
+														<th:block
+															th:unless="*{projectViewExp[__${emp.index}__].projectName} !=null">
+															<input type="text"
+																class="dobField timePeriodTo datepicker-input"
+																th:field="*{projectViewExp[__${emp.index}__].endTimePeriodString}"
+																placeholder="yyyy/mm/dd" onchange="multierror()"
+																disabled="disabled" />
+														</th:block>
+
+													</p>
+												</div>
+											</td>
+
+										</tr>
+										<tr>
+											<!-- th:each = "employee: ${employee.projectViewExp}" -->
+											<td>
+												<div class="row mb-3 rowFirstDiv">
+													<p class="row-p">
+														<label for="projectRole" class="col-sm-3 col-form-label">Role</label>
+													</p>
+													<p class="row-p">
+														<th:block
+															th:if="*{projectViewExp[__${emp.index}__].role} !=null">
+
+															<input type="text" id=""
+																th:value="*{projectViewExp[__${emp.index}__].role}"
+																disabled="disabled">
+														</th:block>
+														<th:block
+															th:unless="*{projectViewExp[__${emp.index}__].role} !=null">
+
+															<input type="text" id=""
+																th:field="*{projectViewExp[__${emp.index}__].role}"
+																disabled="disabled">
+														</th:block>
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="noOfPeople" class="col-sm-3 col-form-label">No.
+															of People</label>
+													</p>
+													<p class="row-p">
+														<th:block
+															th:if="*{projectViewExp[__${emp.index}__].noOfPeople} !=null">
+															<input type="text" id="" disabled="disabled"
+																th:value="*{projectViewExp[__${emp.index}__].noOfPeople}">
+														</th:block>
+														<th:block
+															th:unless="*{projectViewExp[__${emp.index}__].noOfPeople} !=null">
+															<input type="text" id=""
+																th:field="*{projectViewExp[__${emp.index}__].noOfPeople}"
+																disabled="disabled">
+														</th:block>
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p">
+														<label for="workPlace" class="col-sm-3 col-form-label">Work
+															Place</label>
+													</p>
+													<p class="row-p">
+														<th:block
+															th:if="*{projectViewExp[__${emp.index}__].workplace} !=null">
+															<input type="text" id="" disabled="disabled"
+																th:value="*{projectViewExp[__${emp.index}__].workplace}">
+														</th:block>
+														<th:block
+															th:unless="*{projectViewExp[__${emp.index}__].workplace} !=null">
+															<input type="text" id=""
+																th:field="*{projectViewExp[__${emp.index}__].workplace}"
+																disabled="disabled">
+														</th:block>
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p" style="margin-top: 35px;">
+														<label for="projectDetails"
+															class="col-sm-3 col-form-label">Project Details</label>
+													</p>
+													<p class="row-p">
+														<th:block
+															th:if="*{projectViewExp[__${emp.index}__].projectDetails} !=null">
+															<textarea id="prjDescription" rows="2" cols="" class=""
+																style="height: 60px; width: 300px;" disabled="disabled"
+																th:text="*{projectViewExp[__${emp.index}__].projectDetails}"></textarea>
+														</th:block>
+														<th:block
+															th:unless="*{projectViewExp[__${emp.index}__].projectDetails} !=null">
+															<textarea id="prjDescription" rows="2" cols="" class=""
+																style="height: 60px; width: 300px;"
+																th:field="*{projectViewExp[__${emp.index}__].projectDetails}"
+																th:text="*{projectViewExp[__${emp.index}__].projectDetails}"
+																disabled="disabled"></textarea>
+														</th:block>
+													</p>
+												</div>
+											</td>
+											<td>
+												<div class="row mb-3">
+													<p class="row-p" style="margin-top: 35px;">
+														<label for="technicalDescri"
+															class="col-sm-3 col-form-label">Technical
+															Description</label>
+													</p>
+													<p class="row-p">
+														<th:block
+															th:if="*{projectViewExp[__${emp.index}__].techDesc} !=null">
+															<textarea id="" rows="4" cols="50" class=""
+																style="height: 60px; width: 300px;" disabled="disabled"
+																th:text="*{projectViewExp[__${emp.index}__].techDesc}">
+													</textarea>
+														</th:block>
+														<th:block
+															th:unless="*{projectViewExp[__${emp.index}__].techDesc} !=null">
+															<textarea id="" rows="4" cols="50" class=""
+																style="height: 60px; width: 300px;"
+																th:field="*{projectViewExp[__${emp.index}__].techDesc}"
+																th:text="*{projectViewExp[__${emp.index}__].techDesc}"
+																disabled="disabled">
+													</textarea>
+														</th:block>
+													</p>
+												</div>
+											</td>
+										</tr>
+
+									</tbody>
+
+								</table>
+
+
+							</div>
+						</div>
+						<hr>
+						<div>
+							<button type="button" class="btn btn-warning"
+								style="border: double; margin: 15px; background-color: darkorange;"
+								id="regBtnRegister">Update</button>
+							<!-- Modify[s] Amulya For Clear Button -->
+							<button style="border: double; float: right; margin: 15px;"
+								class="btn btn-danger" id="regBtnClear" data-bs-toggle="pill"
+								data-bs-target="#pills-profileView" type="button" role="tab"
+								aria-controls="pills-home" aria-selected="true">Clear</button>
+							<!-- Modify[E] Amulya For Clear Button -->
+							<br>
+						</div>
+					</div>
+				</div>
+				<input type="hidden" th:value=${message} /> <input type="hidden"
+					id="client-ids" th:value='${listClientIds}'> <input
+					type="hidden" id="sales-ids" th:value='${salesIds}'> <input
+					type="hidden" id="client-list" th:value='${listClient}' /> <input
+					type="hidden" id="salesmanager-list" th:value='${salesmanager}' />
+			</form>
+		</div>
+	</main>
+
+	</script>
+
+	<script>
+		$(function() {
+			$(".datepicker-input").datepicker({
+				dateFormat : "yy/mm/dd"
+			});
+		});
+	</script>
+
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	<script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+
+	<script>
+		function projectNameCheck(prop) {
+			if (prop == 0) {
+				if (document.getElementById('projectViewExp0.projectName').value == null
+						|| document
+								.getElementById('projectViewExp0.projectName').value == '') {
+					document.getElementById('clientName').value = ''
+					document.getElementById('clientName').disabled = true
+					document.getElementById('projectViewExp0.industry').value = ''
+					document.getElementById('projectViewExp0.industry').disabled = true
+					document
+							.getElementById('projectViewExp0.startTimePeriodString').value = ''
+					document
+							.getElementById('projectViewExp0.startTimePeriodString').disabled = true
+					document
+							.getElementById('projectViewExp0.endTimePeriodString').value = ''
+					document
+							.getElementById('projectViewExp0.endTimePeriodString').disabled = true
+					document.getElementById('salesManager').value = ''
+					document.getElementById('salesManager').disabled = true
+					document.getElementById('projectViewExp0.role').value = ''
+					document.getElementById('projectViewExp0.role').disabled = true
+					document.getElementById('projectViewExp0.noOfPeople').value = ''
+					document.getElementById('projectViewExp0.noOfPeople').disabled = true
+					document.getElementById('projectViewExp0.workplace').value = ''
+					document.getElementById('projectViewExp0.workplace').disabled = true
+					document.getElementById('prjDescription').value = ''
+					document.getElementById('prjDescription').disabled = true
+					document.getElementById('projectViewExp0.techDesc').value = ''
+					document.getElementById('projectViewExp0.techDesc').disabled = true
+				} else {
+					document.getElementById('clientName').disabled = false
+					document.getElementById('projectViewExp0.industry').disabled = false
+					document.getElementById('salesManager').disabled = false
+					document
+							.getElementById('projectViewExp0.startTimePeriodString').disabled = false
+					document
+							.getElementById('projectViewExp0.endTimePeriodString').disabled = false
+					document.getElementById('projectViewExp0.role').disabled = false
+					document.getElementById('projectViewExp0.noOfPeople').disabled = false
+					document.getElementById('projectViewExp0.workplace').disabled = false
+					document.getElementById('prjDescription').disabled = false
+					document.getElementById('projectViewExp0.techDesc').disabled = false
+				}
+			} else {
+				if (document.getElementById('projectName-' + prop).value == null
+						|| document.getElementById('projectName-' + prop).value == '') {
+					let x = document.getElementsByClassName('check-' + prop)
+					for (let k = 0; k < x.length; k++) {
+						x[k].value = ''
+						x[k].disabled = true
+					}
+				} else {
+					let x = document.getElementsByClassName('check-' + prop)
+					for (let k = 0; k < x.length; k++) {
+						x[k].disabled = false
+					}
+				}
+			}
+		}
+	</script>
+
+	<!-- End #main -->
+
+	<!-- ======= Footer ======= -->
+	<footer id="footer" class="footer">
+		<div class="credits">
+			<!-- All the links in the footer should remain intact. -->
+			<!-- You can delete the links only if you purchased the pro version. -->
+			<!-- Licensing information: https://bootstrapmade.com/license/ -->
+			<!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/nice-admin-bootstrap-admin-html-template/ -->
+			<!-- Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> -->
+		</div>
+	</footer>
+	<!-- End Footer -->
+
+
+	<!-- Vendor JS Files -->
+	<script src="/assets/vendor/apexcharts/apexcharts.min.js"></script>
+	<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+	<script src="/assets/vendor/chart.js/chart.umd.js"></script>
+	<script src="/assets/vendor/echarts/echarts.min.js"></script>
+	<script src="/assets/vendor/quill/quill.min.js"></script>
+	<script src="/assets/vendor/simple-datatables/simple-datatables.js"></script>
+	<script src="/assets/vendor/tinymce/tinymce.min.js"></script>
+	<script src="/assets/vendor/php-email-form/validate.js"></script>
+
+	<!-- Template Main JS File -->
+	<script src="/assets/js/main.js"></script>
+	<script src="/assets/js/profileView.js"></script>
+</body>
+</html>

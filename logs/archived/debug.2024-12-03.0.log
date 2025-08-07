@@ -1,0 +1,48 @@
+2024-12-03 11:50:54 [restartedMain] INFO  c.i.e.EmployeeSkillSheetApplication - Starting EmployeeSkillSheetApplication on Amulya-ISS0027 with PID 10104 (D:\employeeskill\target\classes started by Amulya in D:\employeeskill)
+2024-12-03 11:50:54 [restartedMain] DEBUG c.i.e.EmployeeSkillSheetApplication - Running with Spring Boot v2.1.5.RELEASE, Spring v5.1.7.RELEASE
+2024-12-03 11:50:54 [restartedMain] INFO  c.i.e.EmployeeSkillSheetApplication - The following profiles are active: local
+2024-12-03 11:51:00 [restartedMain] INFO  c.i.e.EmployeeSkillSheetApplication - Started EmployeeSkillSheetApplication in 5.448 seconds (JVM running for 6.253)
+2024-12-03 11:51:28 [http-nio-8080-exec-9] INFO  c.i.e.c.RegistrationController - Successfully logged in as HR
+2024-12-03 12:57:24 [http-nio-8080-exec-9] INFO  c.i.e.c.RegistrationController - Successfully logged in as HR
+2024-12-03 15:08:34 [http-nio-8080-exec-9] INFO  c.i.e.c.RegistrationController - Successfully logged in as HR
+2024-12-03 15:08:45 [http-nio-8080-exec-6] INFO  c.i.e.c.RegistrationController - Outer employee details succesfully collected
+2024-12-03 15:08:55 [http-nio-8080-exec-3] INFO  c.i.e.c.RegistrationController - Started Word report generation for outer employee....
+2024-12-03 15:08:55 [http-nio-8080-exec-3] INFO  c.i.e.c.RegistrationController - Completed report generation for outer employee
+2024-12-03 17:24:05 [restartedMain] INFO  c.i.e.EmployeeSkillSheetApplication - Starting EmployeeSkillSheetApplication on Amulya-ISS0027 with PID 10104 (D:\employeeskill\target\classes started by Amulya in D:\employeeskill)
+2024-12-03 17:24:05 [restartedMain] DEBUG c.i.e.EmployeeSkillSheetApplication - Running with Spring Boot v2.1.5.RELEASE, Spring v5.1.7.RELEASE
+2024-12-03 17:24:05 [restartedMain] INFO  c.i.e.EmployeeSkillSheetApplication - The following profiles are active: local
+2024-12-03 17:24:07 [restartedMain] INFO  c.i.e.EmployeeSkillSheetApplication - Started EmployeeSkillSheetApplication in 2.221 seconds (JVM running for 19993.569)
+2024-12-03 17:24:16 [restartedMain] INFO  c.i.e.EmployeeSkillSheetApplication - Starting EmployeeSkillSheetApplication on Amulya-ISS0027 with PID 20000 (D:\employeeskill\target\classes started by Amulya in D:\employeeskill)
+2024-12-03 17:24:16 [restartedMain] DEBUG c.i.e.EmployeeSkillSheetApplication - Running with Spring Boot v2.1.5.RELEASE, Spring v5.1.7.RELEASE
+2024-12-03 17:24:16 [restartedMain] INFO  c.i.e.EmployeeSkillSheetApplication - The following profiles are active: local
+2024-12-03 17:24:21 [restartedMain] INFO  c.i.e.EmployeeSkillSheetApplication - Started EmployeeSkillSheetApplication in 5.079 seconds (JVM running for 5.773)
+2024-12-03 17:24:48 [http-nio-8080-exec-9] INFO  c.i.e.c.RegistrationController - Successfully logged in as HR
+2024-12-03 17:24:57 [http-nio-8080-exec-1] INFO  c.i.e.c.RegistrationController - Outer employee details succesfully collected
+2024-12-03 17:25:02 [http-nio-8080-exec-3] INFO  c.i.e.c.RegistrationController - Started Word report generation for outer employee....
+2024-12-03 17:25:03 [http-nio-8080-exec-3] INFO  c.i.e.c.RegistrationController - Completed report generation for outer employee
+2024-12-03 17:33:22 [http-nio-8080-exec-2] INFO  c.i.e.c.RegistrationController - Started Word report generation for inner employee
+2024-12-03 17:33:22 [http-nio-8080-exec-2] INFO  c.i.e.c.RegistrationController - Completed report generation for inner employee
+2024-12-03 17:56:03 [restartedMain] INFO  c.i.e.EmployeeSkillSheetApplication - Starting EmployeeSkillSheetApplication on Amulya-ISS0027 with PID 20000 (D:\employeeskill\target\classes started by Amulya in D:\employeeskill)
+2024-12-03 17:56:03 [restartedMain] DEBUG c.i.e.EmployeeSkillSheetApplication - Running with Spring Boot v2.1.5.RELEASE, Spring v5.1.7.RELEASE
+2024-12-03 17:56:03 [restartedMain] INFO  c.i.e.EmployeeSkillSheetApplication - The following profiles are active: local
+2024-12-03 17:56:04 [restartedMain] INFO  c.i.e.EmployeeSkillSheetApplication - Started EmployeeSkillSheetApplication in 1.312 seconds (JVM running for 1909.179)
+2024-12-03 17:56:26 [restartedMain] INFO  c.i.e.EmployeeSkillSheetApplication - Starting EmployeeSkillSheetApplication on Amulya-ISS0027 with PID 14384 (D:\employeeskill\target\classes started by Amulya in D:\employeeskill)
+2024-12-03 17:56:26 [restartedMain] DEBUG c.i.e.EmployeeSkillSheetApplication - Running with Spring Boot v2.1.5.RELEASE, Spring v5.1.7.RELEASE
+2024-12-03 17:56:26 [restartedMain] INFO  c.i.e.EmployeeSkillSheetApplication - The following profiles are active: local
+2024-12-03 17:56:31 [restartedMain] INFO  c.i.e.EmployeeSkillSheetApplication - Started EmployeeSkillSheetApplication in 5.022 seconds (JVM running for 5.722)
+2024-12-03 17:56:44 [http-nio-8080-exec-8] INFO  c.i.e.c.RegistrationController - Outer employee details succesfully collected
+2024-12-03 17:56:51 [http-nio-8080-exec-6] INFO  c.i.e.c.RegistrationController - Started Word report generation for outer employee....
+2024-12-03 17:57:44 [restartedMain] INFO  c.i.e.EmployeeSkillSheetApplication - Starting EmployeeSkillSheetApplication on Amulya-ISS0027 with PID 14384 (D:\employeeskill\target\classes started by Amulya in D:\employeeskill)
+2024-12-03 17:57:44 [restartedMain] DEBUG c.i.e.EmployeeSkillSheetApplication - Running with Spring Boot v2.1.5.RELEASE, Spring v5.1.7.RELEASE
+2024-12-03 17:57:44 [restartedMain] INFO  c.i.e.EmployeeSkillSheetApplication - The following profiles are active: local
+2024-12-03 17:57:45 [restartedMain] INFO  c.i.e.EmployeeSkillSheetApplication - Started EmployeeSkillSheetApplication in 1.298 seconds (JVM running for 79.304)
+2024-12-03 17:57:45 [http-nio-8080-exec-1] INFO  c.i.e.c.RegistrationController - Outer employee details succesfully collected
+2024-12-03 17:57:47 [http-nio-8080-exec-4] INFO  c.i.e.c.RegistrationController - Outer employee details succesfully collected
+2024-12-03 17:57:52 [http-nio-8080-exec-1] INFO  c.i.e.c.RegistrationController - Started Word report generation for outer employee....
+2024-12-03 17:58:35 [restartedMain] INFO  c.i.e.EmployeeSkillSheetApplication - Starting EmployeeSkillSheetApplication on Amulya-ISS0027 with PID 14384 (D:\employeeskill\target\classes started by Amulya in D:\employeeskill)
+2024-12-03 17:58:35 [restartedMain] DEBUG c.i.e.EmployeeSkillSheetApplication - Running with Spring Boot v2.1.5.RELEASE, Spring v5.1.7.RELEASE
+2024-12-03 17:58:35 [restartedMain] INFO  c.i.e.EmployeeSkillSheetApplication - The following profiles are active: local
+2024-12-03 17:58:36 [restartedMain] INFO  c.i.e.EmployeeSkillSheetApplication - Started EmployeeSkillSheetApplication in 1.12 seconds (JVM running for 130.164)
+2024-12-03 17:58:49 [http-nio-8080-exec-3] INFO  c.i.e.c.RegistrationController - Started Word report generation for outer employee....
+2024-12-03 17:58:50 [http-nio-8080-exec-3] INFO  c.i.e.c.RegistrationController - Completed report generation for outer employee
+2024-12-03 17:59:05 [http-nio-8080-exec-2] INFO  c.i.e.c.RegistrationController - Outer employee details succesfully collected
